@@ -524,12 +524,20 @@ const GO={
    body:`<p>정규 시즌 MVP: <b>${esc(abbr((list.find(x=>x.name===mvp)||list[0]).team)+' '+mvp)}</b></p>${(()=>{const n=S.mvpNote||'';S.mvpNote='';return n})()}<div class="scroll"><table><tr><th>올 ${S.lg} ${POS[S.pos]}</th><th>선수</th><th>팀</th></tr>${rows}</table></div>${S.starter&&mine>2?`<p class="dim">내 순위 ${mine+1}위</p>`:''}<div>${tags(got)}</div>`,
    opts:[{id:'next',label:S.rank34<=6?'플레이오프로':'시즌 마무리',main:1}]});
  },
- poStart(){S.poLast=null;S.po={node:S.rank34<=2?'U2':'R1'};GO.po()},
- po(){const n=BR[S.po.node];const o=domOpp(S.poLast);S.poLast=o.n;match(S.lg+' 플레이오프',n.n,o,S.po.node==='GF'?1:0,'poWin','poLose')},
+ poStart(){S.poLast=null;S.po={node:S.rank34<=2?'U2':'R1',log:[]};GO.po()},
+ po(){const n=BR[S.po.node];
+  /* 결승전 전의 경기는 선택지 없이 시뮬레이션하고 결과만 보여준다 */
+  if(S.po.node==='GF'){const o=domOpp(S.poLast);S.poLast=o.n;S.po.opp=o;const lg=S.po.log||[];S.po.log=[];
+   if(lg.length){S.step='flow';S.next='poGo';return show({eyebrow:`${S.year} ${S.lg} 플레이오프`,title:'결승 진출',timeline:[...lg,{t:`결승 상대는 ${o.n}.`,k:'ev'}]})}
+   return GO.poGo()}
+  const o=domOpp(S.poLast);S.poLast=o.n;const[x,y]=series(wp(myPower(),o.s),3);(S.po.log=S.po.log||[]).push(line(n.n,o.n,x,y));
+  return x>y?GO.poWin():GO.poLose()},
+ poGo(){match(S.lg+' 플레이오프','결승전',S.po.opp,1,'poWin','poLose')},
  poWin(){S.po.node=BR[S.po.node].w;if(S.po.node==='champ')return GO.worlds();GO.po()},
  poLose(){const at=S.po.node,next=BR[at].l;if(next){S.po.node=next;return GO.po()}
-  const q=at==='GF'||at==='LF'||S.rank34<=4||chance(.35);if(q)return GO.worlds();
-  S.step='flow';S.next='yearEnd';show({eyebrow:`${S.year} 월즈 선발`,title:'월즈 티켓을 놓쳤다',body:'<p>올해의 여정은 여기까지다.</p>'})},
+  const q=at==='GF'||at==='LF'||S.rank34<=4||chance(.35);const lg=S.po.log||[];S.po.log=[];
+  if(q){if(!lg.length||at==='GF')return GO.worlds();S.step='flow';S.next='worlds';return show({eyebrow:`${S.year} ${S.lg} 플레이오프`,title:'월즈 티켓을 확보했다',timeline:lg,body:'<p>플레이오프 여정은 여기까지다. 월즈에 출전한다.</p>'})}
+  S.step='flow';S.next='yearEnd';show({eyebrow:`${S.year} 월즈 선발`,title:'월즈 티켓을 놓쳤다',timeline:lg.length?lg:undefined,body:'<p>올해의 여정은 여기까지다.</p>'})},
  worlds(){S.seen=[];buildWq();const tl=[{t:'월드 챔피언십에 출전한다. 스위스 스테이지 시작.',k:'ev'}];
   S.wp=S.st[5]>=75?0:Math.min(4,Math.ceil((75-S.st[5])/5));
   tl.push({t:S.wp?`중압감에 멘탈이 흔들린다. 능력치가 -${S.wp} 감소한 채 월즈를 치른다.`:S.st[5]>=90?'큰 무대에서도 흔들리지 않는 강철 멘탈.':'멘탈은 안정적이다. 월즈 무대에 선다.',k:'ev'});let w=0,l=0;
