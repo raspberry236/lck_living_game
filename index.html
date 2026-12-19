@@ -473,6 +473,7 @@ const GO={
   ibStart('msiBR','MSI',t,[['A','승자조 1라운드',0,6],['B','승자조 1라운드',1,7],['C','승자조 1라운드',2,4],['D','승자조 1라운드',3,5],['E','승자조 4강','W:A','W:D'],['F','승자조 4강','W:B','W:C'],['G','승자조 결승','W:E','W:F'],['H','패자조 1라운드','L:A','L:B'],['K','패자조 1라운드','L:C','L:D'],['I','패자조 2라운드','W:H','L:F'],['J','패자조 2라운드','W:K','L:E'],['L','패자조 3라운드','W:I','W:J'],['M','패자조 결승','W:L','L:G'],['N','결승','W:G','W:M']],'N','halfEnd');
  },
  msiFinal(){GO.msi()},
+ ibGo(){const ib=S.ib,o=ib.teams[ib.opp];match(ib.comp,ib.cur[1],{n:o.n,s:o.s},1,'ibWin','ibLose',1)},
  ibWin(){const ib=S.ib,nd=ib.cur;ib.res[nd[0]]={w:ib.me,l:ib.opp};ib.i++;ibRun()},
  ibLose(){const ib=S.ib,nd=ib.cur;ib.res[nd[0]]={w:ib.opp,l:ib.me};if(ibOut(nd[0]))ib.dead=true;ib.i++;ibRun()},
  halfEnd(){
@@ -485,7 +486,7 @@ const GO={
  },
  ewc(){
   S.seen=[];if(S.ewcYear!==S.year)return GO.r34();
-  S.step='flow';S.next='ewcQF';show({eyebrow:`${S.year} 후반기 · EWC`,title:'Esports World Cup 개막',timeline:[{t:'전반기 성적으로 EWC 초청장을 받았다.',k:'ev'},flavor(),{t:'8강 대진이 발표됐다.'}],opts:[{id:'next',label:'8강 경기 준비',main:1}]});
+  return intlRun('EWC',3,'r34','ewcF');
  },
  ewcQF(){match('EWC','8강',intlOpp(),0,'ewcSF','r34')},
  ewcSF(){match('EWC','4강',intlOpp(),0,'ewcF','r34')},
@@ -614,14 +615,20 @@ function ibRun(){
  const ib=S.ib;
  while(ib.i<ib.nodes.length){
   const nd=ib.nodes[ib.i],a=ibSrc(nd[2]),b=ibSrc(nd[3]),ta=ib.teams[a],tb=ib.teams[b];
-  if(!ib.dead&&(a===ib.me||b===ib.me)){ib.cur=nd;ib.opp=a===ib.me?b:a;const o=ib.teams[ib.opp];return match(ib.comp,nd[1],{n:o.n,s:o.s},ib.finalId===nd[0]?1:0,'ibWin','ibLose',1)}
+  if(!ib.dead&&(a===ib.me||b===ib.me)){ib.cur=nd;ib.opp=a===ib.me?b:a;const o=ib.teams[ib.opp];
+   if(ib.finalId===nd[0]||ib.comp==='월즈'){
+    if(ib.log&&ib.log.length){const tl=ib.log;ib.log=[];S.step='flow';S.next='ibGo';return show({eyebrow:`${S.year} 전반기 · ${ib.comp}`,title:'결승 진출',timeline:[...tl,{t:`결승 상대는 ${o.n}.`,k:'ev'}]})}
+    return match(ib.comp,nd[1],{n:o.n,s:o.s},ib.finalId===nd[0]?1:0,'ibWin','ibLose',1)}
+   /* 결승 전의 경기는 선택지 없이 바로 시뮬레이션한다 */
+   const[x,y]=series(wp(myPower(),o.s),3);(ib.log=ib.log||[]).push(line(nd[1],o.n,x,y));
+   ib.res[nd[0]]=x>y?{w:ib.me,l:ib.opp}:{w:ib.opp,l:ib.me};if(x<y&&ibOut(nd[0]))ib.dead=true;ib.i++;continue}
   const[x,y]=series(wp(ta.s,tb.s),3);ib.res[nd[0]]=x>y?{w:a,l:b}:{w:b,l:a};ib.i++;
  }
  ibDone();
 }
 function ibDone(){
  const ib=S.ib,r=ib.res;
- const wrap=(c,title)=>{S.step='flow';S.next=ib.after;show({eyebrow:`${S.year} 전반기 · ${ib.comp}`,title,body:`<p>우승: ${badge(c.n,'s')}<b>${c.n}</b></p>`})};
+ const wrap=(c,title)=>{S.step='flow';S.next=ib.after;const lg=ib.log||[];ib.log=[];show({eyebrow:`${S.year} 전반기 · ${ib.comp}`,title,timeline:lg.length?lg:undefined,body:`<p>우승: ${badge(c.n,'s')}<b>${c.n}</b></p>`})};
  if(ib.kind==='fsKO'){
   const c=ib.teams[r.F.w];S.fsWin=['LCK','LPL','LEC','LCP'].includes(c.lg)?c.lg:'LCP';S.fsY=S.year;
   return ib.dead?wrap(c,'대회 종료'):GO[ib.after]();
@@ -652,8 +659,8 @@ function regular(h,weeks,label){
 function tableHtml(tb){return`<div class="scroll"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>득실</th></tr>${tb.map((x,i)=>`<tr class="${x.me?'me':''}"><td>${i+1}</td><td>${badge(x.n,'s')}${x.n}</td><td>${x.w}</td><td>${x.l}</td><td>${(x.d||0)>0?'+':''}${x.d||0}</td></tr>`).join('')}</table></div>`}
 function intlRun(name,need,out,final){
  S.seen=[];const tl=[{t:`${name} 개막. 세계의 강팀이 모였다.`,k:'ev'},flavor()];let ok=true;
- for(const r of ['첫 경기','4강']){const o=intlOpp();S.seen.push(o.n);const[a,b]=series(wp(myPower(),o.s),need);tl.push(line(r,o.n,a,b));if(a<b){ok=false;break}tl.push(flavor())}
- S.step='flow';S.next=ok?final:out;show({eyebrow:`${S.year} 전반기 · ${name}`,title:ok?'결승 진출':'국제 무대 탈락',timeline:tl,body:ok?'':react(name,'out')});
+ for(const r of name==='EWC'?['8강','4강']:['첫 경기','4강']){const o=intlOpp();S.seen.push(o.n);const[a,b]=series(wp(myPower(),o.s),need);tl.push(line(r,o.n,a,b));if(a<b){ok=false;break}tl.push(flavor())}
+ S.step='flow';S.next=ok?final:out;show({eyebrow:`${S.year} 전반기 · ${name}`,title:ok?'결승 진출':'국제 무대 탈락',timeline:tl,body:ok?`<p class="dim">결승 상대가 정해졌다.</p>`:react(name,'out')});
 }
 
 /* ───── 한 경기(시리즈) ───── */
