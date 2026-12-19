@@ -936,7 +936,7 @@ function golden0(){
  const t=`골든로더 ${S.year}`;S.titles.push(t);S.title=t;S.fans=Math.round(S.fans*1.25);addFans(40);
  return`<p><b>칭호 획득: ${t}</b> · 한 해에 컵, 퍼스트 스탠드, MSI, EWC, 리그, 월즈를 모두 들어 올렸다.</p>`;
 }
-function tenureUp(){S.tenure++;const t=`${tn()} 원클럽맨`;if(S.tenure>=7&&!S.titles.includes(t)){S.titles.push(t);S.title=t;return`<p><b>칭호 획득: ${t}</b> · 7년을 한 팀에서 뛰었다.</p>`}return''}
+function tenureUp(){S.tenure++;const t=`${tn()} 프랜차이즈스타`;if(S.tenure>=7&&!S.titles.includes(t)){const up=R(6,10);S.fans=Math.round(S.fans*(1+up/100));S.titles.push(t);S.title=t;return`<p><b>칭호 획득: ${t}</b> · 7년을 한 팀에서 뛰었다. 팬 +${up}%</p>`}return''}
 /* 손목·허리에 피로가 쌓인다 */
 /* 식스맨의 2군 일정, 그리고 1군에서 뛴 만큼의 성장 */
 function experience(){
@@ -981,6 +981,8 @@ function docu(score,y){
 }
 function retire(){
  S.before=null;if(S.lifer){const t=`${tn()} 종신 선언 완수`;if(!S.titles.includes(t))S.titles.push(t)}
+ /* 입단부터 은퇴까지 한 팀에서만 뛰면 원클럽맨 */
+ if(!S.moves&&(S.past||[]).every(x=>x===tn())&&(S.hist||[]).length>=6){const t=`${tn()} 원클럽맨`;if(!S.titles.includes(t))S.titles.push(t)}
  const t=k=>count(S.trophies,k),a=k=>count(S.awards,k),n=f=>S.trophies.filter(x=>f(x.k)).length,m=f=>S.awards.filter(x=>f(x.k)).length;
  const fm=S.awards.filter(x=>x.k.endsWith('파이널 MVP')).length,ap=w=>m(k=>k.startsWith('올 ')&&k.endsWith(w));
  const score=t('월즈 우승')*30+t('MSI 우승')*14+t('EWC 우승')*10+n(isLeague)*10+t('퍼스트 스탠드 우승')*6+n(isCup)*4+t('아시안게임 금메달')*15+fm*6+a('정규 시즌 MVP')*8+ap('퍼스트')*5+ap('세컨드')*3+ap('서드')*2+S.titles.length*5+Math.floor(S.fans/20000);
@@ -1218,7 +1220,7 @@ function upgrade(){
  S.ros=S.ros||null;if(!S.sq&&!S.ros){S.ros={};for(const k in LG){S.ros[k]=roster(k);if(k==='LCK'&&S.rivals)S.ros[k].forEach((p,i)=>p.adj=S.rivalAdj[i])}}
  initSquads();
  {const seen=new Set([S.name]);for(const k in S.sq)S.sq[k].forEach(t=>t.forEach(p=>{if(seen.has(p.n))p.n=uniqNick([...seen]);seen.add(p.n)}))}
- S.past=S.past||[...new Set([...(S.hist||[]),...(S.seasons||[])].map(h=>String(h.team).replace(/ CL$/,'')))];S.shield=S.shield||0;S.moves=S.moves||0;S.evHist=S.evHist||[];S.av=fixAv(S.av);S.two=S.two||0;S.curTwo=S.curTwo||0;S.halfG=S.halfG??(S.kda?S.kda.g:0);S.gear=S.gear||[0,0,0,0,0,0];S.medals=S.medals||[];S.kda=S.kda||zero();S.cur=S.cur||zero();S.seasons=S.seasons||[];S.tenure=S.tenure||0;S.titles=S.titles||[];S.back=S.back||0;S.drop=S.drop||0;
+ S.past=S.past||[...new Set([...(S.hist||[]),...(S.seasons||[])].map(h=>String(h.team).replace(/ CL$/,'')))];S.shield=S.shield||0;S.moves=S.moves||0;S.evHist=S.evHist||[];S.av=fixAv(S.av);S.two=S.two||0;S.curTwo=S.curTwo||0;S.halfG=S.halfG??(S.kda?S.kda.g:0);S.gear=S.gear||[0,0,0,0,0,0];S.medals=S.medals||[];S.kda=S.kda||zero();S.cur=S.cur||zero();S.seasons=S.seasons||[];S.tenure=S.tenure||0;S.titles=(S.titles||[]).map(t=>S.step!=='end'?t.replace(/ 원클럽맨$/,' 프랜차이즈스타'):t);S.back=S.back||0;S.drop=S.drop||0;
  if(!S.fv){S.fv=1;S.fans=Math.min(400000,S.fans*150)}
  if(S.po&&!S.po.node)S.po={node:'R1'};
 }
