@@ -174,7 +174,7 @@ const full=()=>`${abbr(tn())} ${S.name}`;
 function myPower(){const t=T()[S.team];const me=S.starter?ovr():t-1;return t*.75+me*.25+S.form-(S.wrist>=4?1.5:0)-(S.back>=4?1.5:0)}
 function domOpp(avoid){const t=T(),top=Math.max(...t);let i,g=0;do{i=R(0,t.length-1)}while((i===S.team||(avoid&&L()[i][0]===avoid)||(t[i]<top-9&&chance(.75)))&&g++<400);return{n:L()[i][0],s:t[i]+R(-2,2)}}
 /* 탈락한 팀(S.seen)은 다시 만나지 않는다 */
-function intlOpp(){const seen=S.seen||[];const pool=[];for(const k in LG){if(k===S.lg)continue;const n={LCK:4,LPL:5,LEC:4,LCS:3,LCP:3}[k];S.str[k].map((v,i)=>[LG[k][i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach((t,r)=>{const w=k==='LCK'||k==='LPL'?4:k==='LEC'?2:1;for(let x=0;x<w;x++)pool.push(t)})}
+function intlOpp(same){const seen=S.seen||[];const pool=[];for(const k in LG){const own=k===S.lg;if(own&&!same)continue;const n={LCK:4,LPL:5,LEC:4,LCS:3,LCP:3}[k];S.str[k].map((v,i)=>[LG[k][i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach((t,r)=>{if(own&&t[0]===tn())return;const w=k==='LCK'||k==='LPL'?4:k==='LEC'?2:1;for(let x=0;x<w;x++)pool.push(t)})}
  pool.push([ETC[0][0],ETC[0][2]]);let cand=pool.filter(x=>!seen.includes(x[0]));if(!cand.length)cand=pool;const t=pick(cand);return{n:t[0],s:t[1]+R(-2,3)}}
 function series(p,need){let a=0,b=0;while(a<need&&b<need){chance(p)?a++:b++}return[a,b]}
 
@@ -507,12 +507,12 @@ const GO={
  worlds(){S.seen=[];const tl=[{t:'월드 챔피언십에 출전한다. 스위스 스테이지 시작.',k:'ev'}];
   S.wp=S.st[5]>=75?0:Math.min(4,Math.ceil((75-S.st[5])/5));
   tl.push({t:S.wp?`중압감에 멘탈이 흔들린다. 능력치가 -${S.wp} 감소한 채 월즈를 치른다.`:S.st[5]>=90?'큰 무대에서도 흔들리지 않는 강철 멘탈.':'멘탈은 안정적이다. 월즈 무대에 선다.',k:'ev'});let w=0,l=0;
-  while(w<3&&l<3){const o=intlOpp();S.seen.push(o.n);const ok=chance(wp(myPower(),o.s));ok?w++:l++;record(ok?1:0,ok?0:1);tl.push({t:`스위스 vs ${o.n} ${ok?'승':'패'} (${w}-${l})`,k:ok?'win':'lose'});if((w+l)%2===0)tl.push(flavor())}
+  while(w<3&&l<3){const o=intlOpp(w+l>0);S.seen.push(o.n);const ok=chance(wp(myPower(),o.s));ok?w++:l++;record(ok?1:0,ok?0:1);tl.push({t:`스위스 vs ${o.n} ${ok?'승':'패'} (${w}-${l})`,k:ok?'win':'lose'});if((w+l)%2===0)tl.push(flavor())}
   S.step='flow';S.next=w===3?'qf':'yearEnd';show({eyebrow:`${S.year} 월드 챔피언십`,title:w===3?'8강 진출':'스위스 스테이지 탈락',timeline:tl,body:w===3?'':react('월즈','out')});
  },
- qf(){match('월즈','8강',intlOpp(),0,'sf','yearEnd')},
- sf(){match('월즈','4강',intlOpp(),0,'wf','yearEnd')},
- wf(){match('월즈','결승',intlOpp(),1,'yearEnd','yearEnd')},
+ qf(){match('월즈','8강',intlOpp(1),0,'sf','yearEnd')},
+ sf(){match('월즈','4강',intlOpp(1),0,'wf','yearEnd')},
+ wf(){match('월즈','결승',intlOpp(1),1,'yearEnd','yearEnd')},
  yearEnd(){
   S.wp=0;const o=ovr();const d=S.age<=19?R(1,2):S.age<=22?R(0,1):S.age<=23?0:S.age<cliff()?-(chance(.35)?1:0):-R(3,5);
   bumpAll(S.starter?d:d-1);const exp=experience();wear();if(S.wrist>=4){bump(0,-4);S.wrist-=2}if(S.back>=4){bump(2,-3);bump(3,-2);S.back-=2}const broke=collapse();S.drop=0;
@@ -648,6 +648,7 @@ const PICKS=[{id:'f0',label:'시그니처 픽으로 캐리',sub:'피지컬·라�
 const CTRY={LCK:'한국',LPL:'중국',LEC:'유럽',LCS:'북미',LCP:'동남아·오세아니아'};
 function seedTag(name,mine){
  const intl=['월즈','MSI','퍼스트 스탠드','EWC'].includes(S.m.comp);if(!intl)return'';
+ if(S.m.comp==='퍼스트 스탠드'){for(const k in LG){if(!LG[k].some(t=>t[0]===name))continue;const si=S.fs&&S.fs.seeds?S.fs.seeds.findIndex(t=>t.n===name):-1;return`<div class="dim seed">${CTRY[k]}(${k}) · ${si>=0?(si+1)+'시드':'지역 대표'}</div>`}return'<div class="dim seed">타 지역 초청팀</div>'}
  for(const k in LG){const i=LG[k].findIndex(t=>t[0]===name);if(i<0)continue;
   const r=[...S.str[k]].map((v,x)=>[v,x]).sort((a,b)=>b[1]-a[1]||0).sort((a,b)=>b[0]-a[0]).findIndex(x=>x[1]===i)+1;
   const cap=S.m.comp==='월즈'?{LCK:4,LPL:4,LEC:3,LCS:2,LCP:2}[k]:S.m.comp==='MSI'?2:S.m.comp==='EWC'?4:5;
@@ -937,7 +938,8 @@ function docu(score,y){
  const abroad=S.seasons.some(x=>!LCK.some(t=>x.team.startsWith(t[0])));
  let th;
  if(S.titles.some(t=>t.startsWith('골든로더')||t==='커리어 그랜드슬램'))th='special';else if(count(S.trophies,'월즈 우승')>=2)th='dynasty';else if(score>=100)th='special';else if(S.titles.length)th='loyal';else if(S.served&&y>=6)th='back';else if(abroad)th='challenge';else if((S.moves||0)>=4)th='wander';else if(y>=9)th='steady';else if(y<=4)th='flash';else th=score>=40?'steady':'challenge';
- const lines={dynasty:'트로피가 쌓일수록 그의 이름은 하나의 시대가 되었다.',special:'기록으로도, 기억으로도 특별한 선수였다.',loyal:'한 팀의 유니폼을 오래 지킨 그를 팬들은 잊지 않는다.',back:'공백을 건너 다시 돌아온 선수. 그 기다림이 이야기를 만들었다.',challenge:'안주하지 않고 새로운 무대를 찾아 나섰다.',wander:'여러 유니폼을 입었지만 어디서나 최선을 다했다.',steady:'화려하진 않아도 매 시즌 자리를 지킨 이름이었다.',flash:'짧았지만 그 장면들은 오래 남는다.'};
+ const LN={dynasty:['트로피가 쌓일수록 그의 이름은 하나의 시대가 되었다.','그가 뛰던 시절을 사람들은 "그때"라고 부른다.','우승 장면마다 그가 있었다. 이제는 역사가 된 이름.','한 시대의 기준이 되었던 선수가 무대를 내려온다.'],special:['기록으로도, 기억으로도 특별한 선수였다.','숫자로 다 담기지 않는 선수였다. 그래서 더 오래 남는다.','누군가의 첫 응원 선수였고, 누군가의 마지막 응원 선수였다.','그가 있던 협곡은 조금 더 반짝였다.'],loyal:['한 팀의 유니폼을 오래 지킨 그를 팬들은 잊지 않는다.','떠날 수 있었지만 남았던 선수. 그 선택이 곧 그의 이야기였다.','구단의 역사에서 그의 이름은 지워지지 않는다.','같은 색 유니폼으로 끝까지. 팬들은 그 의리를 기억한다.'],back:['공백을 건너 다시 돌아온 선수. 그 기다림이 이야기를 만들었다.','멈춰 있던 시간을 지나 돌아와 다시 마우스를 잡았다.','돌아온다는 약속을 지킨 선수였다.'],challenge:['안주하지 않고 새로운 무대를 찾아 나섰다.','익숙함 대신 낯선 무대를 고른 선수였다.','어디서든 도전했고, 어디서든 이름을 남겼다.'],wander:['여러 유니폼을 입었지만 어디서나 최선을 다했다.','팀은 바뀌어도 플레이는 한결같았다.','떠돌았다고 말하지만, 그는 매번 새로 증명했다.'],steady:['화려하진 않아도 매 시즌 자리를 지킨 이름이었다.','조용히, 그러나 꾸준히. 로스터에서 그의 이름은 빠지지 않았다.','스포트라이트 밖에서도 제 몫을 해낸 선수였다.'],flash:['짧았지만 그 장면들은 오래 남는다.','잠깐 타오른 불꽃이 가장 선명할 때가 있다.','오래 뛰진 못했지만, 기억되는 순간은 분명했다.']};
+ const lines={};for(const k in LN)lines[k]=pick(LN[k]);
  return{title:DOCU[th][tier].replace('{y}',y),rar:['일반','희귀','영웅','전설'][tier],line:lines[th]};
 }
 function retire(){
@@ -945,7 +947,7 @@ function retire(){
  const t=k=>count(S.trophies,k),a=k=>count(S.awards,k),n=f=>S.trophies.filter(x=>f(x.k)).length,m=f=>S.awards.filter(x=>f(x.k)).length;
  const fm=S.awards.filter(x=>x.k.endsWith('파이널 MVP')).length,ap=w=>m(k=>k.startsWith('올 ')&&k.endsWith(w));
  const score=t('월즈 우승')*30+t('MSI 우승')*14+t('EWC 우승')*10+n(isLeague)*10+t('퍼스트 스탠드 우승')*6+n(isCup)*4+t('아시안게임 금메달')*15+fm*6+a('정규 시즌 MVP')*8+ap('퍼스트')*5+ap('세컨드')*3+ap('서드')*2+S.titles.length*5+Math.floor(S.fans/20000);
- const g=score>=170?['불멸의 전설','협곡의 역사는 당신 전과 후로 나뉜다.']:score>=100?['명예의 전당','누구나 이름을 아는 선수였다.']:score>=50?['리그 스타','팬들이 오래 기억할 커리어다.']:score>=18?['프로의 이름','치열한 리그에서 자기 자리를 만들었다.']:['도전자','짧았지만 진심이었다.'];
+ const g=score>=170?['불멸의 전설',pick(['협곡의 역사는 당신 전과 후로 나뉜다.','다음 세대는 당신의 영상을 보며 자랄 것이다.','이 이름 앞에서는 누구도 비교를 꺼낸다.'])]:score>=100?['명예의 전당',pick(['누구나 이름을 아는 선수였다.','경기장 밖에서도 팬들은 그의 이름을 불렀다.','명예의 전당에 자리가 있다면 이 선수의 것이다.'])]:score>=50?['리그 스타',pick(['팬들이 오래 기억할 커리어다.','한 시즌 한 시즌이 하이라이트였다.','리그의 한 시절을 채운 선수였다.'])]:score>=18?['프로의 이름',pick(['치열한 리그에서 자기 자리를 만들었다.','프로로 버틴 시간 자체가 훈장이다.','매 시즌 살아남은 사람만이 가질 수 있는 이름이다.'])]:['도전자',pick(['짧았지만 진심이었다.','결과보다 도전이 먼저 기억되는 선수.','무대에 섰다는 사실만으로 충분히 대단했다.'])];
  const years=[...new Set([...S.hist,...S.trophies,...S.awards].map(h=>h.y))].sort();
  const tl=years.map(y=>{const hs=S.hist.filter(h=>h.y===y);const got=[...S.trophies,...S.awards].filter(x=>x.y===y).map(x=>x.k);return{t:`${y} · ${S.age-(S.year-y)}세 · ${hs.length?hs[hs.length-1].team:tn()} · ${got.join(', ')||'묵묵히 뛴 해'}`,k:got.length?'ev':''}});
  const dc=docu(score,years.length);
