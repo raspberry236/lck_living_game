@@ -232,7 +232,8 @@ function community(rank){
  else if(rank<=6)pool=['플옵권이면 선방했지',`${me}는 잘했는데 합이 아쉽다`,'밴픽만 다듬으면 더 올라간다','희망고문 그만하고 우승하자'];
  else pool=[`${t} 팬 그만두고 싶은데 못 그만둠`,`${me} 혼자 힘으로는 한계가 있다`,`${me}만 고군분투하더라`,'스토브리그에 전부 바꿔야 함','다음 시즌에는 웃자 제발'];
  const extra=[...(a.length?[`${a[0]} 받을 만했다 인정`]:[]),...(S.age<=18?['이 나이에 저 플레이가 된다고?']:[]),...(S.age>=27?[`${me} 아직 현역인 게 감동`]:[]),...(S.tenure>=4?[`${me}는 이제 ${t} 그 자체`]:[])];
- const list=[...pool].sort(()=>Math.random()-.5);list.push(...extra.sort(()=>Math.random()-.5).slice(0,2));if(!w.length&&!(S.starter&&rank<=3))list.push(...[...NEG].sort(()=>Math.random()-.5).slice(0,3));list.push(...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0)));
+ const exp=T().filter(v=>v>T()[S.team]).length+1,under=S.status==='lck'&&!w.includes('월즈 우승')&&rank-exp>=3;
+ const list=[...pool].sort(()=>Math.random()-.5);if(under){const u=UNDER(me,t).sort(()=>Math.random()-.5);list.unshift(...u.slice(0,2));list.push(...u.slice(2,5))}list.push(...extra.sort(()=>Math.random()-.5).slice(0,2));if(!w.length&&!(S.starter&&rank<=3))list.push(...[...NEG].sort(()=>Math.random()-.5).slice(0,3));list.push(...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0)));
  return talk(list);
 }
 
@@ -249,7 +250,9 @@ FRIENDS['바드랑얼음땡'].push('차임 하나만 더 있었으면 살았다 
 FRIENDS['삐지꼬우'].push('오늘 이겨서 안 삐짐 ㅋㅋ','졌어도 응원하는 팬이다');
 FRIENDS['전세사기'].push('오늘 경기력 보고 재계약 확정이다','집에서 새벽까지 달렸다');
 FRIENDS['세린아나'].push('중계 보다가 소리 질렀다','오늘 경기 하이라이트 저장했다');
-const NEG=['오늘 경기력 보고 실망했다','이 성적에 연봉이 맞냐','이럴 거면 왜 올라왔냐','집중력이 없어 보인다','중요한 순간마다 사라진다','솔랭 열심히 하면 뭐하냐 대회에서 못하는데','팬들 속 터지게 하는 데 재능 있다','코치진은 뭐 하는 거냐','같은 실수가 또 반복된다','기대했던 내가 문제다','이 경기력이면 로스터 교체해야 한다','오늘도 시청 후회 중'];
+const NEG=['오늘 경기력 보고 실망했다','이 성적에 연봉이 맞냐','이럴 거면 왜 올라왔냐','집중력이 없어 보인다','중요한 순간마다 사라진다','솔랭 열심히 하면 뭐하냐 대회에서 못하는데','팬들 속 터지게 하는 데 재능 있다','코치진은 뭐 하는 거냐','같은 실수가 또 반복된다','기대했던 내가 문제다','이 경기력이면 로스터 교체해야 한다','오늘도 시청 후회 중','팬 하라고 해놓고 경기를 이렇게 하면 어쩌자는 거냐','연습 때는 잘한다더니 실전은 왜 이러냐','매번 다음 시즌 타령 이제 지겹다','해설도 말을 잃은 경기였다','하이라이트에 나올 장면이 하나도 없다','응원가 부르다가 목소리 잠겼다 이게 뭐냐','이 정도면 팬서비스가 아니라 팬 고문이다','스크림 때 보여준 건 다 어디 갔냐','내 시간 돌려줘 두 시간 날렸다','월급 루팡이라는 말이 나올 만하다'];
+const UNDER=(me,t)=>[`${t} 전력이면 이 성적은 말이 안 된다`,`${t} 이 로스터로 이 순위가 맞냐`,`전력은 상위권인데 성적은 하위권 아니냐`,`${me} 포함해서 다들 몸값을 못 하고 있다`,`체급이 아깝다 이 팀이 왜 이러냐`,`${t} 이 전력으로 이 성적이면 감독 책임이다`,`이 체급으로 플옵도 못 가면 팬들 뭐가 되냐`,`${me} 몸값 대비 성적이 너무 아쉽다`,`${t} 선수들 이름값 다 어디 갔냐`,`전력 분석에서는 우승 후보였는데 지금 뭐하는 거냐`];
+const UPSET=(t,op)=>[`${op}한테 지는 건 진짜 아니다`,`전력이 훨씬 위인데 ${op}한테 왜 지냐`,`${t} 체급이 아깝다 ${op} 상대로 이러면 안 된다`,`${op}한테 지고 우승 후보라고 할 수 있냐`,`이건 전력 문제가 아니라 정신력 문제다`,`${op}한테 이렇게 지면 팬들 얼굴을 어떻게 보냐`];
 function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...list.slice(0,2),pick(list.slice(2))];
  /* 이스터에그: 친구들이 가끔 댓글을 단다 (50%, 가끔 두 명) */
  if(chance(.5)){const fr=Object.keys(FRIENDS).sort(()=>Math.random()-.5).slice(0,chance(.2)?2:1),ids=[...list.keys()].sort(()=>Math.random()-.5);
@@ -264,8 +267,9 @@ function react(comp,res){
   win:[`${comp} 우승!! ${who} 오늘 잠 못 잔다`,`${who} 우승 소감 듣다가 같이 울었다`,`이 우승 영상은 평생 소장한다`,`${t} 우승 세리머니 무한 반복 중`,`${who} 폼이 그냥 미쳤음`,`${comp} 트로피 색깔 잘 어울린다`,'결승 보다가 소리 질러서 옆집에서 찾아옴','이게 바로 내가 응원하는 이유'],
   final:[`결승에서 왜 이렇게 소극적이냐`,`준우승도 잘한 거다 ${who} 고개 들어`,`${who} 표정 보니까 마음이 아프다`,`결승까지 온 것만으로 충분하다 진심`,`한 끗 차이라 더 아프다`,`${comp} 결승 5세트 다시 못 보겠음`,'다음 결승은 반드시 가져오자','은메달 수집은 이제 그만'],
   out:[`${who} 오늘 왜 이렇게 못하냐`,`이 정도 경기력으로 ${comp}를 왜 나왔냐`,`${comp} 여기서 끝이라니`,`아직 믿기지 않는다 다시 보고 싶지도 않다`,`${who} 고생했다 푹 쉬어`,`${who} 다음엔 꼭 보여줘`,'밴픽 누가 짰냐 진짜',`${t} 경기는 심장에 안 좋다`,'져도 응원한다. 내일부터 다시','상대가 너무 잘했다 인정']}[res];
- const neg=res==='win'?[]:[...NEG].sort(()=>Math.random()-.5).slice(0,3);
- return talk([...[...pool].sort(()=>Math.random()-.5),...neg,...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0))]);
+ let neg=res==='win'?[]:[...NEG].sort(()=>Math.random()-.5).slice(0,3);
+ let up=[];if(res!=='win'&&S.m&&!nat&&S.m.op&&S.m.s<myPower()-3)up=UPSET(t,S.m.op).sort(()=>Math.random()-.5).slice(0,3);
+ return talk([...up,...[...pool].sort(()=>Math.random()-.5),...neg,...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0))]);
 }
 function show(c){S.card=Object.assign({timeline:null,seen:false,body:'',opts:[{id:'next',label:'계속',main:1}]},c);save();draw()}
 function trophy(k){S.trophies.push({y:S.year,k});S.half.won.push(k)}
