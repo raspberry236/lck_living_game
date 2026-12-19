@@ -87,7 +87,7 @@ span.title{border:1px solid var(--gold);border-radius:99px;display:inline-block}
   <main id="main"></main>
   <div id="hist"></div>
   <div id="dex"></div>
-  <p class="dim">LCK, LPL, LEC, LCS, LCP, Riot Games, 각 구단과 관계없는 팬 제작 게임입니다. 엠블럼은 게임용으로 새로 그린 것이며 공식 로고가 아닙니다. 팀 색도 비슷하게 맞춘 근사값입니다. 팀 전력, 선수, 수상 결과는 모두 가상 설정입니다. 진행 상황은 이 브라우저에만 저장됩니다.</p>
+  <p class="dim">LCK, LPL, LEC, LCS, LCP, CBLOL, Riot Games, 각 구단과 관계없는 팬 제작 게임입니다. 엠블럼은 게임용으로 새로 그린 것이며 공식 로고가 아닙니다. 팀 색도 비슷하게 맞춘 근사값입니다. 팀 전력, 선수, 수상 결과는 모두 가상 설정입니다. 진행 상황은 이 브라우저에만 저장됩니다.</p>
 </div>
 
 <script>
@@ -98,22 +98,22 @@ const LPL=[['Bilibili Gaming','BLG',86],['Top Esports','TES',83],["Anyone's Lege
 const LEC=[['G2 Esports','G2',81],['Karmine Corp','KC',77],['Movistar KOI','MKOI',77],['Fnatic','FNC',76],['Team Vitality','VIT',72],['Team Heretics','TH',71],['GIANTX','GX',70],['NAVI','NAVI',70],['Shifters','SHFT',69],['SK Gaming','SK',68]];
 const LCS=[['FlyQuest','FLY',76],['Team Liquid','TL',75],['Cloud9','C9',74],['LYON','LYON',73],['Shopify Rebellion','SR',69],['Sentinels','SEN',68],['OpTic','OG',67],['Disguised','DSG',66]];
 const LCP=[['CTBC Flying Oyster','CFO',77],['Team Secret Whales','TSW',75],['GAM Esports','GAM',73],['SoftBank Hawks','SHG',71],['DetonatioN FocusMe','DFM',68],['Ground Zero Gaming','GZ',68],['MVK Esports','MVK',67],['Deep Cross Gaming','DCG',66]];
-const ETC=[['CBLOL 1번 시드','CBL',71]];
+const CBLOL=[['LOUD','LLD',73],['paiN Gaming','PNG',72],['FURIA','FUR',70],['RED Canids Kalunga','RED',69],['Vivo Keyd Stars','VKS',67],['Fluxo W7M','FX',66],['Los Grandes','LOS',65],['Isurus','ISU',64]];
 const NAT=[['대한민국','KOR',86],['중국','CHN',84],['대만','TPE',77],['베트남','VIE',76],['홍콩','HKG',70]];
 /* 2026 나고야 이후는 e스포츠가 유지된다고 가정한 일정 */
 const ASIAD={2030:'도하',2034:'리야드',2038:'개최지 미정'};
-const ALL=[...LCK,...LPL,...LEC,...LCS,...LCP,...ETC,...NAT];
+const ALL=[...LCK,...LPL,...LEC,...LCS,...LCP,...CBLOL,...NAT];
 const POS=['탑','정글','미드','원딜','서폿'];
 const SN=['피지컬','라인전','한타','운영','챔프폭','멘탈'];
 const STYLE={캐리형:[5,3,1,-3,-1,-1],운영형:[-3,0,0,6,1,2],한타형:[0,-2,6,1,0,1]};
 /* 가상 선수 이름 조합 */
 const SYL=[['Aro','Bex','Cyn','Dor','Elm','Fen','Gal','Hux','Ivo','Jor','Kel','Lum','Mox','Nev','Orin','Pax','Qui','Rav','Sol','Tae','Ulo','Vex','Wyn','Xan','Yor','Zed','Ark','Bru','Cal','Dax','Eon','Fiz','Gro','Hal','Ino','Jax','Kai','Lex'],['vik','ten','lo','mir','dex','ran','zy','nox','bel','quin','rix','sha','tor','van','wen','zel']];
 const nick=()=>pick(SYL[0])+pick(SYL[1]);
-const LG={LCK,LPL,LEC,LCS,LCP};
-const PAYX={LCK:1,LPL:1.5,LEC:1,LCS:1.25,LCP:.7};
+const LG={LCK,LPL,LEC,LCS,LCP,CBLOL};
+const PAYX={LCK:1,LPL:1.5,LEC:1,LCS:1.25,LCP:.7,CBLOL:.6};
 const L=()=>LG[S.lg], T=()=>S.str[S.lg];
 const RIVAL={'T1':['Gen.G','KT 롤스터','Dplus KIA'],'Gen.G':['T1','한화생명 e스포츠'],'KT 롤스터':['T1'],'한화생명 e스포츠':['Gen.G'],'Dplus KIA':['T1'],'Bilibili Gaming':['Top Esports'],'Top Esports':['Bilibili Gaming','JD Gaming'],'JD Gaming':['Top Esports'],'G2 Esports':['Fnatic','Karmine Corp'],'Fnatic':['G2 Esports'],'Karmine Corp':['G2 Esports'],'Cloud9':['Team Liquid'],'Team Liquid':['Cloud9']};
-const isLeague=k=>/^(LCK|LPL|LEC|LCS|LCP) 우승$/.test(k), isCup=k=>/컵 우승$/.test(k);
+const isLeague=k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k), isCup=k=>/컵 우승$/.test(k);
 const cliff=()=>S.sty==='운영형'?33:S.sty==='한타형'?29:30;
 function lowIdx(n){return S.st.map((v,i)=>[v,i]).slice(0,5).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,n).map(x=>x[1])}
 function mind(d){if(d<0)d-=1;S.st[5]=clamp(S.st[5]+d);if(d<0)S.drop-=d}
@@ -174,8 +174,8 @@ const full=()=>`${abbr(tn())} ${S.name}`;
 function myPower(){const t=T()[S.team];const me=S.starter?ovr():t-1;return t*.75+me*.25+S.form-(S.wrist>=4?1.5:0)-(S.back>=4?1.5:0)}
 function domOpp(avoid){const t=T(),top=Math.max(...t);let i,g=0;do{i=R(0,t.length-1)}while((i===S.team||(avoid&&L()[i][0]===avoid)||(t[i]<top-9&&chance(.75)))&&g++<400);return{n:L()[i][0],s:t[i]+R(-2,2)}}
 /* 탈락한 팀(S.seen)은 다시 만나지 않는다 */
-function intlOpp(same){const seen=S.seen||[];const pool=[];for(const k in LG){const own=k===S.lg;if(own&&!same)continue;const n={LCK:4,LPL:5,LEC:4,LCS:3,LCP:3}[k];S.str[k].map((v,i)=>[LG[k][i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach((t,r)=>{if(own&&t[0]===tn())return;const w=k==='LCK'||k==='LPL'?4:k==='LEC'?2:1;for(let x=0;x<w;x++)pool.push(t)})}
- pool.push([ETC[0][0],ETC[0][2]]);let cand=pool.filter(x=>!seen.includes(x[0]));if(!cand.length)cand=pool;const t=pick(cand);return{n:t[0],s:t[1]+R(-2,3)}}
+function intlOpp(same){const seen=S.seen||[];const pool=[];for(const k in LG){const own=k===S.lg;if(own&&!same)continue;const n={LCK:4,LPL:5,LEC:4,LCS:3,LCP:3,CBLOL:2}[k];S.str[k].map((v,i)=>[LG[k][i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach((t,r)=>{if(own&&t[0]===tn())return;const w=k==='LCK'||k==='LPL'?4:k==='LEC'?2:1;for(let x=0;x<w;x++)pool.push(t)})}
+ let cand=pool.filter(x=>!seen.includes(x[0]));if(!cand.length)cand=pool;const t=pick(cand);return{n:t[0],s:t[1]+R(-2,3)}}
 function series(p,need){let a=0,b=0;while(a<need&&b<need){chance(p)?a++:b++}return[a,b]}
 
 /* 팬 수(명). 인기 구단, 높은 순위, 긴 근속일수록 빨리 늘고 많아질수록 증가가 둔해진다 */
@@ -250,7 +250,7 @@ function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...li
   fr.forEach((f,k)=>{const j=ids[k];names[j]=f;list[j]=pick(FRIENDS[f])})}
  return`<h3>커뮤니티 반응</h3><ul class="talk">${list.map((x,i)=>`<li><span><small>${names[i]}</small>${x}</span><b>▲ ${R(5,S.fans>100000?900:200)}</b></li>`).join('')}</ul>`}
 function react(comp,res){
- const lgWon=S.half&&S.half.won.some(k=>/^(LCK|LPL|LEC|LCS|LCP) 우승$/.test(k));
+ const lgWon=S.half&&S.half.won.some(k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k));
  if(comp==='월즈'&&res==='out'&&lgWon){const t=tn(),who=S.starter?esc(S.name):t;return talk([`리그 우승하면 뭐하냐 월즈에서 이러는데`,`${who} 국내용이라는 말 또 나온다`,`${t} 월즈만 오면 왜 이러냐`,'리그 우승 기뻐했던 내가 바보지','국제전 경험 부족이 또 드러났다','이 성적으로 우승이라 부르기 민망하다',...[...GEN].sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5))}
  const nat=comp==='아시안게임',t=nat?'대표팀':tn(),who=(nat?S.agStarter:S.starter)?esc(S.name):t;
  const pool={
@@ -406,7 +406,7 @@ const GO={
  first(){
   /* 퍼스트 스탠드: 5개 지역 대표가 풀리그(3판 2선승), 상위 4팀이 5판 3선승 단판 토너먼트 */
   const teams=[{n:tn(),s:myPower(),me:1,lg:S.lg}];
-  Object.keys(LG).filter(k=>k!==S.lg).forEach(k=>teams.push(regionRep(k)));
+  Object.keys(LG).filter(k=>k!=='CBLOL'&&k!==S.lg&&!(S.lg==='CBLOL'&&k==='LCS')).forEach(k=>teams.push(regionRep(k)));
   const rows=teams.map(t=>({n:t.n,me:!!t.me,w:0,l:0,d:0,t}));
   const tl=[{t:'퍼스트 스탠드 개막. 5개 지역 대표가 모두 한 번씩 맞붙는다.',k:'ev'},{t:'상위 4팀이 5판 3선승 토너먼트에 오른다.'},flavor()];
   const upd=(x,y,a,b)=>{const W=a>b?rows[x]:rows[y],L=a>b?rows[y]:rows[x];W.w++;L.l++;W.d+=Math.abs(a-b);L.d-=Math.abs(a-b)};
@@ -434,7 +434,7 @@ const GO={
    seeds[k]=k===S.lg?(S.rank12<=2||n===1?[me,...rest.slice(0,n-1)]:[...rest.slice(0,1),me]):rest.slice(0,n)});
   S.msiSeed={};for(const k in seeds)seeds[k].forEach((t,i)=>{S.msiSeed[t.n]=i+1});
   const direct=[...lgs,'LCS'].map(k=>seeds[k][0]);direct.push(seeds[fs][1]);
-  const pi=lgs.filter(k=>k!==fs).map(k=>seeds[k][1]);pi.push({n:ETC[0][0],s:ETC[0][2]+R(-2,3),lg:'LTA'});
+  const pi=lgs.filter(k=>k!==fs).map(k=>seeds[k][1]);pi.push(S.lg==='CBLOL'?me:topTeams('CBLOL',1)[0]);
   direct.sort((a,b)=>b.s-a.s);
   S.msi={direct:direct.map(x=>x),pi,fs};
   const mePI=pi.some(t=>t.me),tl=[{t:'MSI 개막. 10개 팀, 모든 시리즈는 5판 3선승이다.',k:'ev'},flavor()];
@@ -467,7 +467,7 @@ const GO={
   const g=S.age<=19?R(1,2):S.age<=22?R(0,1):S.age<=26?0:-R(0,1);bumpAll(g);
   const exp=experience();wear();const broke=collapse();S.drop=Math.floor(S.drop/2);S.half1=S.half.won.concat(S.half.aw);const fanUp=seasonFans(S.rank12);
   S.hist.push({y:S.year,h:1,age:S.age,team:tn(),o:ovr(),res:S.half.won.join(', ')||`${S.rank12}위`});
-  const news=[['LPL',LPL],['LEC',LEC],['LCS',LCS],['LCP',LCP]].map(([n,l])=>{const t=pick(l.slice(0,3))[0];return`${n} ${badge(t,'s')}${t}`}).join(' · ');
+  const news=[['LPL',LPL],['LEC',LEC],['LCS',LCS],['LCP',LCP],['CBLOL',CBLOL]].map(([n,l])=>{const t=pick(l.slice(0,3))[0];return`${n} ${badge(t,'s')}${t}`}).join(' · ');
   S.step='flow';S.next='plan2';show({eyebrow:`${S.year} 전반기 결산`,title:S.half.won.length?'트로피가 있는 봄':'전반기 종료',
    body:`${exp}${broke}<div>${tags(S.half1)||'<p>아직 손에 잡힌 것은 없다.</p>'}</div><p class="dim">팬 ${fmt(S.fans)} (${fanUp>=0?'+':''}${fanUp.toLocaleString()})</p>${S.ewcYear===S.year?'<p>1·2라운드 4위 안에 들어 <b>EWC</b>에 출전한다.</p>':''}${community(S.rank12)}<p class="dim">해외 리그 1위: ${news}</p>`});
  },
@@ -645,17 +645,17 @@ function intlRun(name,need,out,final){
 /* ───── 한 경기(시리즈) ───── */
 function match(comp,round,o,isFinal,win,lose,ib){const nat=comp==='아시안게임';if(comp==='월즈'||comp==='EWC')(S.seen=S.seen||[]).push(o.n);S.m={ib:!!ib,comp,round,asked:0,op:o.n,s:o.s,a:0,b:0,isFinal,win,lose,nat,my:nat?'대한민국':tn(),starter:nat?S.agStarter:S.starter};matchPick()}
 const PICKS=[{id:'f0',label:'시그니처 픽으로 캐리',sub:'피지컬·라인전 승부, 변수가 크다'},{id:'f1',label:'팀 조합에 맞춘다',sub:'한타·운영 승부'},{id:'f2',label:'깜짝 픽을 꺼낸다',sub:'챔프폭·멘탈 승부'}];
-const CTRY={LCK:'한국',LPL:'중국',LEC:'유럽',LCS:'북미',LCP:'동남아·오세아니아'};
+const CTRY={LCK:'한국',LPL:'중국',LEC:'유럽',LCS:'북미',LCP:'동남아·오세아니아',CBLOL:'브라질'};
 function seedTag(name,mine){
  const intl=['월즈','MSI','퍼스트 스탠드','EWC'].includes(S.m.comp);if(!intl)return'';
  if(S.m.comp==='퍼스트 스탠드'){for(const k in LG){if(!LG[k].some(t=>t[0]===name))continue;const si=S.fs&&S.fs.seeds?S.fs.seeds.findIndex(t=>t.n===name):-1;return`<div class="dim seed">${CTRY[k]}(${k}) · ${si>=0?(si+1)+'시드':'지역 대표'}</div>`}return'<div class="dim seed">타 지역 초청팀</div>'}
  for(const k in LG){const i=LG[k].findIndex(t=>t[0]===name);if(i<0)continue;
   const r=[...S.str[k]].map((v,x)=>[v,x]).sort((a,b)=>b[1]-a[1]||0).sort((a,b)=>b[0]-a[0]).findIndex(x=>x[1]===i)+1;
-  const cap=S.m.comp==='월즈'?{LCK:4,LPL:4,LEC:3,LCS:2,LCP:2}[k]:S.m.comp==='MSI'?2:S.m.comp==='EWC'?4:5;
+  const cap=S.m.comp==='월즈'?{LCK:4,LPL:4,LEC:3,LCS:2,LCP:2,CBLOL:1}[k]:S.m.comp==='MSI'?2:S.m.comp==='EWC'?4:5;
   let seed=r;
   if(S.m.comp==='MSI'&&S.msiSeed&&S.msiSeed[name])seed=S.msiSeed[name];
   else if(mine&&S.m.comp==='MSI')seed=S.rank12<=2?1:2;
-  else if(mine&&S.m.comp==='월즈'){const lw=S.half.won.some(x=>/^(LCK|LPL|LEC|LCS|LCP) 우승$/.test(x))||S.trophies.some(x=>x.y===S.year&&/^(LCK|LPL|LEC|LCS|LCP) 우승$/.test(x.k));seed=lw?1:(S.yr&&S.yr.l?2:(S.rank34<=3?3:4))}
+  else if(mine&&S.m.comp==='월즈'){const lw=S.half.won.some(x=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(x))||S.trophies.some(x=>x.y===S.year&&/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(x.k));seed=lw?1:(S.yr&&S.yr.l?2:(S.rank34<=3?3:4))}
   seed=Math.max(1,Math.min(seed,cap));return`<div class="dim seed">${CTRY[k]}(${k}) · ${seed}시드</div>`}
  return'<div class="dim seed">타 지역 초청팀</div>'}
 function board(){const m=S.m;return`<div class="score"><div>${badge(m.my,'l')}<div>${m.my}</div>${m.nat?'':seedTag(m.my,1)}<div class="n">${m.a}</div></div><div>VS</div><div>${badge(m.op,'l')}<div>${m.op}</div>${m.nat?'':seedTag(m.op,0)}<div class="n">${m.b}</div></div></div>`}
@@ -929,7 +929,7 @@ const kdaOf=c=>c.g?((c.k+c.a)/Math.max(1,c.d)).toFixed(2):0;
 /* 직접 그린 트로피 */
 function cupSvg(col){return`<svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path fill="${col}" d="M10 4h20v12c0 7-4 12-8 13v7h6v4H12v-4h6v-7c-4-1-8-6-8-13z"/><path fill="none" stroke="${col}" stroke-width="3" d="M10 8H4c0 8 3 11 8 11M30 8h6c0 8-3 11-8 11"/><rect fill="${col}" x="9" y="42" width="22" height="4"/></svg>`}
 function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>{const t=TROPHY.find(y=>y[1](x.k));return`<figure>${cupSvg(t?t[2]:'#dfe6f5')}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`}).join('')}</div>`}
-const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
+const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
 function cab(items){return`<div class="cab">${items.map(([l,n])=>`<div class="${n?'':'zero'}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
 /* 연차, 이력, 팬 수에 맞춘 헌정 다큐 제목. 팬이 많을수록 희귀한 표현 */
 const DOCU={dynasty:['{y}년의 왕조','{y}년, 왕좌에 앉은 이름','협곡을 지배한 {y}년','시대의 이름, {y}년의 왕조'],special:['{y}년의 특별함','{y}년, 특별했던 이름','모두가 기억하는 {y}년의 특별함','단 하나뿐이었던 {y}년'],loyal:['{y}년의 헌신','{y}년, 한 팀의 얼굴','깃발을 지킨 {y}년','구단의 심장, {y}년의 헌신'],back:['{y}년의 귀환','군 복무를 건너온 {y}년','돌아온 에이스, {y}년의 귀환','기다림이 만든 {y}년의 전설'],challenge:['{y}년의 도전','{y}년, 도전을 멈추지 않은 이름','국경을 넘은 {y}년의 도전','세계가 지켜본 {y}년의 도전'],wander:['{y}년의 방랑','{y}년, 여러 유니폼을 입은 이름','어디서든 빛난 {y}년','유랑 에이스, {y}년의 기록'],steady:['{y}년의 꾸준함','{y}년, 한결같은 이름','리그를 버틴 {y}년의 꾸준함','협곡의 등대, {y}년의 꾸준함'],flash:['짧았던 {y}년의 열정','{y}년, 반짝였던 유망주','{y}년 만에 남긴 인상','너무 짧아 더 선명한 {y}년']};
@@ -1228,7 +1228,7 @@ function draw(){
 }
 function drawDex(){
  const list=(name,ts)=>`<h3>${name}</h3><ul>${ts.map(t=>`<li><span>${badge(t[0],'s')}${t[0]}</span><b>${t[2]}</b></li>`).join('')}</ul>`;
- $('dex').innerHTML=`<details class="panel"><summary>팀 도감 · LCK, LPL, LEC, LCS, LCP</summary><p class="dim">숫자는 게임용으로 정한 팀 전력입니다.</p>${list('LCK',LCK)}${list('LPL',LPL)}${list('LEC',LEC)}${list('LCS',LCS)}${list('LCP',LCP)}</details>`;
+ $('dex').innerHTML=`<details class="panel"><summary>팀 도감 · LCK, LPL, LEC, LCS, LCP, CBLOL</summary><p class="dim">숫자는 게임용으로 정한 팀 전력입니다.</p>${list('LCK',LCK)}${list('LPL',LPL)}${list('LEC',LEC)}${list('LCS',LCS)}${list('LCP',LCP)}${list('CBLOL',CBLOL)}</details>`;
 }
 drawDex();S=load();if(S)upgrade();draw();
 </script>
