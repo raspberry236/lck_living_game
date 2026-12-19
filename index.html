@@ -258,8 +258,8 @@ function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...li
  if(chance(.5)){const fr=Object.keys(FRIENDS).sort(()=>Math.random()-.5).slice(0,chance(.2)?2:1),ids=[...list.keys()].sort(()=>Math.random()-.5);
   fr.forEach((f,k)=>{const j=ids[k];names[j]=f;list[j]=pick(FRIENDS[f])})}
  return`<h3>커뮤니티 반응</h3><ul class="talk">${list.map((x,i)=>`<li><span><small>${names[i]}</small>${x}</span><b>▲ ${R(5,S.fans>100000?900:200)}</b></li>`).join('')}</ul>`}
-const SOLO=n=>['또 혼자 튀다가 던졌다 팀플은 어디 갔냐','독단적인 플레이로 경기 말아먹은 거 인정하자','그 타이밍에 왜 혼자 들어가냐 진짜','팀원들 표정 봤냐 저건 답이 없다','안전하게 갔으면 이겼을 경기였다','캐리 욕심 때문에 팀이 무너졌다','혼자 영웅 되려다 다 같이 졌다','콜 무시하고 들어간 게 제일 큰 패착','실력 있어도 저런 플레이는 못 감싸준다','오늘은 변명이 안 된다 팬 입장에서도 화난다'].sort(()=>Math.random()-.5).slice(0,5);
-const SOLOWIN=n=>['믿고 있었다 믿고 있었다고','그 크랙 플레이 나올 줄 알았다 역시 우리 선수','저걸 해내네 소름 돋았다','혼자 들어갈 때 심장 멎는 줄 알았는데 결국 해냈다','이래서 내가 팬을 못 끊는다','이 장면 하나로 오늘 경기 다 용서된다','독단이 아니라 확신이었다 인정','그 판단 하나로 시리즈가 뒤집혔다','믿어서 응원한 보람이 있다','클립 만들어서 친구들한테 다 돌렸다'].sort(()=>Math.random()-.5).slice(0,5);
+const SOLO=n=>['또 혼자 튀다가 던졌다 팀플은 어디 갔냐','독단적인 플레이로 경기 말아먹은 거 인정하자','그 타이밍에 왜 혼자 들어가냐 진짜','팀원들 표정 봤냐 저건 답이 없다','안전하게 갔으면 이겼을 경기였다','캐리 욕심 때문에 팀이 무너졌다','혼자 영웅 되려다 다 같이 졌다','콜 무시하고 들어간 게 제일 큰 패착','실력 있어도 저런 플레이는 못 감싸준다','오늘은 변명이 안 된다 팬 입장에서도 화난다','또 크랙 플레이 병이 도졌다','그건 크랙이 아니라 객기다','팀 합 맞추자고 몇 번을 말했냐','저 판단에 박수 치던 사람들 다 어디 갔냐','하이라이트 노리다 로우라이트 찍었다','맞는 선택 한번 하는 게 그렇게 어렵냐','솔로 캐리는 이긴 다음에나 인정해준다','쓸데없는 도전에 팀원만 죽어난다','팬으로서 한숨밖에 안 나온다',...(S.m&&S.m.crackPlay?[`${S.m.crackPlay} 시도 자체가 무리수였다`,`${S.m.crackPlay} 하려다 경기 끝났다 진짜`,`왜 하필 그 상황에서 ${S.m.crackPlay} 시도냐`,`${S.m.crackPlay} 성공률 몇 퍼라고 생각하고 간 거냐`]:[])].sort(()=>Math.random()-.5).slice(0,6);
+const SOLOWIN=n=>['믿고 있었다 믿고 있었다고','그 크랙 플레이 나올 줄 알았다 역시 우리 선수','저걸 해내네 소름 돋았다','혼자 들어갈 때 심장 멎는 줄 알았는데 결국 해냈다','이래서 내가 팬을 못 끊는다','이 장면 하나로 오늘 경기 다 용서된다','독단이 아니라 확신이었다 인정','그 판단 하나로 시리즈가 뒤집혔다','믿어서 응원한 보람이 있다','클립 만들어서 친구들한테 다 돌렸다','이게 바로 에이스의 플레이다','저 순간 숨도 못 쉬었다 진짜','역시 큰 경기에 강한 선수','해설도 소리 지르는 거 처음 봤다','이 장면 올해의 플레이 후보다','팀원들이 달려와서 안아주는 거 보고 울컥했다','실패했으면 욕 먹었을 텐데 그걸 해내다니','그래 이 맛에 이 선수 응원한다','두 눈으로 보고도 믿기지 않는다','이 팀의 심장은 역시 얘다',...(S.m&&S.m.crackPlay?[`${S.m.crackPlay} 성공시키다니 실화냐`,`${S.m.crackPlay} 하나로 시리즈 끝냈다 미쳤다`,`${S.m.crackPlay} 보고 소리 질러서 가족들이 깼다`,`그 상황에서 ${S.m.crackPlay} 선택하는 배짱 인정`]:[])].sort(()=>Math.random()-.5).slice(0,6);
 function react(comp,res){
  const lgWon=S.half&&S.half.won.some(k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k));
  if(comp==='월즈'&&res==='out'&&lgWon){const t=tn(),who=S.starter?esc(S.name):t;return talk([`리그 우승하면 뭐하냐 월즈에서 이러는데`,`${who} 국내용이라는 말 또 나온다`,`${t} 월즈만 오면 왜 이러냐`,'리그 우승 기뻐했던 내가 바보지','국제전 경험 부족이 또 드러났다','이 성적으로 우승이라 부르기 민망하다',...[...GEN].sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5))}
@@ -749,8 +749,8 @@ function playMatch(k){S.m.k=k;S.m.decider=S.m.a===2&&S.m.b===2;runSets([])}
 function clutchChoice(crack){
  const m=S.m,no=m.a+m.b+1,play=CLUTCH[m.clutch][1],tl=[];
  if(crack){const car=S.sty==='한타형',ok=chance(Math.max(.2,Math.min(car?.65:.6,.38+(eff()[0]-75)/80+(car?.05:0))));
-  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:'fight',ok:true}});mind(2);m.crackWin=1;setEnd(true,tl)}
-  else{tl.push({t:`${no}세트 · ${play} 실패. 팀원들의 표정이 굳었다`,k:'lose',mp:{ph:2,ev:'fight',ok:false}});mind(-3);S.form-=1;m.crackFail=1;setEnd(false,tl)}
+  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:'fight',ok:true}});mind(2);m.crackWin=1;m.crackPlay=play;setEnd(true,tl)}
+  else{tl.push({t:`${no}세트 · ${play} 실패. 팀원들의 표정이 굳었다`,k:'lose',mp:{ph:2,ev:'fight',ok:false}});mind(-3);S.form-=1;m.crackFail=1;m.crackPlay=play;setEnd(false,tl)}
  }else{const ok=chance(.2);tl.push({t:`${no}세트 · 안전하게 버텼다. ${ok?'상대의 실수로 역전!':'격차를 뒤집지는 못했다'}`,k:ok?'ev':''});setEnd(ok,tl)}
  if(!m.decider&&m.a===2&&m.b===2)return endMatch(tl);
  runSets(tl);
