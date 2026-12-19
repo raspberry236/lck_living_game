@@ -725,7 +725,7 @@ function riftSvg(st){
 let RIFT_TOK=0;
 function riftAnim(mp){
  const pos=mp.ok?['87.5%','11%']:['11%','89%'];
- const actor=mp.ok?`<div class="rift-hero"><b>나</b></div>`:`<div class="rift-foe"><b>적</b></div>`;
+ const actor=mp.ok?`<div class="rift-hero"><b>${S.m&&S.m.starter===false?'':'나'}</b></div>`:`<div class="rift-foe"><b>적</b></div>`;
  const parts=[...Array(12)].map((_,k)=>{const a=k/12*6.283;return`<i style="--dx:${Math.round(Math.cos(a)*(k%2?36:24))}px;--dy:${Math.round(Math.sin(a)*(k%2?36:24))}px;background:${k%3?'#ffd27a':'#ff6a4a'}"></i>`}).join('');
  return`${actor}<div class="rift-flash" style="left:${pos[0]};top:${pos[1]}"></div><div class="rift-boom" style="left:${pos[0]};top:${pos[1]}">${parts}</div>`;
 }
