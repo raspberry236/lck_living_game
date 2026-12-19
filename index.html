@@ -259,6 +259,7 @@ function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...li
   fr.forEach((f,k)=>{const j=ids[k];names[j]=f;list[j]=pick(FRIENDS[f])})}
  return`<h3>커뮤니티 반응</h3><ul class="talk">${list.map((x,i)=>`<li><span><small>${names[i]}</small>${x}</span><b>▲ ${R(5,S.fans>100000?900:200)}</b></li>`).join('')}</ul>`}
 const SOLO=n=>['또 혼자 튀다가 던졌다 팀플은 어디 갔냐','독단적인 플레이로 경기 말아먹은 거 인정하자','그 타이밍에 왜 혼자 들어가냐 진짜','팀원들 표정 봤냐 저건 답이 없다','안전하게 갔으면 이겼을 경기였다','캐리 욕심 때문에 팀이 무너졌다','혼자 영웅 되려다 다 같이 졌다','콜 무시하고 들어간 게 제일 큰 패착','실력 있어도 저런 플레이는 못 감싸준다','오늘은 변명이 안 된다 팬 입장에서도 화난다'].sort(()=>Math.random()-.5).slice(0,5);
+const SOLOWIN=n=>['믿고 있었다 믿고 있었다고','그 크랙 플레이 나올 줄 알았다 역시 우리 선수','저걸 해내네 소름 돋았다','혼자 들어갈 때 심장 멎는 줄 알았는데 결국 해냈다','이래서 내가 팬을 못 끊는다','이 장면 하나로 오늘 경기 다 용서된다','독단이 아니라 확신이었다 인정','그 판단 하나로 시리즈가 뒤집혔다','믿어서 응원한 보람이 있다','클립 만들어서 친구들한테 다 돌렸다'].sort(()=>Math.random()-.5).slice(0,5);
 function react(comp,res){
  const lgWon=S.half&&S.half.won.some(k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k));
  if(comp==='월즈'&&res==='out'&&lgWon){const t=tn(),who=S.starter?esc(S.name):t;return talk([`리그 우승하면 뭐하냐 월즈에서 이러는데`,`${who} 국내용이라는 말 또 나온다`,`${t} 월즈만 오면 왜 이러냐`,'리그 우승 기뻐했던 내가 바보지','국제전 경험 부족이 또 드러났다','이 성적으로 우승이라 부르기 민망하다',...[...GEN].sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5))}
@@ -748,7 +749,7 @@ function playMatch(k){S.m.k=k;S.m.decider=S.m.a===2&&S.m.b===2;runSets([])}
 function clutchChoice(crack){
  const m=S.m,no=m.a+m.b+1,play=CLUTCH[m.clutch][1],tl=[];
  if(crack){const car=S.sty==='한타형',ok=chance(Math.max(.2,Math.min(car?.65:.6,.38+(eff()[0]-75)/80+(car?.05:0))));
-  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:'fight',ok:true}});mind(2);setEnd(true,tl)}
+  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:'fight',ok:true}});mind(2);m.crackWin=1;setEnd(true,tl)}
   else{tl.push({t:`${no}세트 · ${play} 실패. 팀원들의 표정이 굳었다`,k:'lose',mp:{ph:2,ev:'fight',ok:false}});mind(-3);S.form-=1;m.crackFail=1;setEnd(false,tl)}
  }else{const ok=chance(.2);tl.push({t:`${no}세트 · 안전하게 버텼다. ${ok?'상대의 실수로 역전!':'격차를 뒤집지는 못했다'}`,k:ok?'ev':''});setEnd(ok,tl)}
  if(!m.decider&&m.a===2&&m.b===2)return endMatch(tl);
@@ -805,7 +806,8 @@ function endMatch(tl){
   const over=m.nat?(m.round==='결승'||m.round==='동메달 결정전'):m.ib?(m.isFinal||(!won&&ibOut(S.ib.cur[0]))):m.comp.endsWith(' 플레이오프')?(m.isFinal||(!won&&!BR[S.po.node].l)):knock?(m.isFinal||!won):true;
   const top=Math.max(...T());if(m.isFinal&&!won&&!m.nat&&T()[S.team]>=top-3)S.interview=true;
   if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈')S.yr.w=1;else if(m.comp.endsWith(' 플레이오프'))S.yr.l=1}
-  if(!won&&m.crackFail&&!m.nat)body+=talk([...SOLO(),...[...NEG].sort(()=>Math.random()-.5).slice(0,2)]);
+  if(won&&m.crackWin&&!m.nat)body+=talk([...SOLOWIN(),...[...GEN].sort(()=>Math.random()-.5).slice(0,2)]);
+  else if(!won&&m.crackFail&&!m.nat)body+=talk([...SOLO(),...[...NEG].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(over)body+=react(m.nat?'아시안게임':m.comp,won&&(m.isFinal||m.nat)?'win':m.isFinal?'final':'out');
  }
  S.step=done?'flow':'mid';if(done)S.next=won?m.win:m.lose;
