@@ -982,7 +982,7 @@ function docu(score,y){
 function retire(){
  S.before=null;if(S.lifer){const t=`${tn()} 종신 선언 완수`;if(!S.titles.includes(t))S.titles.push(t)}
  /* 입단부터 은퇴까지 한 팀에서만 뛰면 원클럽맨 */
- if(!S.moves&&(S.past||[]).every(x=>x===tn())&&(S.hist||[]).length>=6){const t=`${tn()} 원클럽맨`;if(!S.titles.includes(t))S.titles.push(t)}
+ if(!S.moves&&(S.past||[]).every(x=>x===tn())&&S.tenure>=7){const t=`${tn()} 원클럽맨`;if(!S.titles.includes(t))S.titles.push(t)}
  const t=k=>count(S.trophies,k),a=k=>count(S.awards,k),n=f=>S.trophies.filter(x=>f(x.k)).length,m=f=>S.awards.filter(x=>f(x.k)).length;
  const fm=S.awards.filter(x=>x.k.endsWith('파이널 MVP')).length,ap=w=>m(k=>k.startsWith('올 ')&&k.endsWith(w));
  const score=t('월즈 우승')*30+t('MSI 우승')*14+t('EWC 우승')*10+n(isLeague)*10+t('퍼스트 스탠드 우승')*6+n(isCup)*4+t('아시안게임 금메달')*15+fm*6+a('정규 시즌 MVP')*8+ap('퍼스트')*5+ap('세컨드')*3+ap('서드')*2+S.titles.length*5+Math.floor(S.fans/20000);
