@@ -583,7 +583,7 @@ const GO={
   const bt=buddyTeam();const offers=[...home,...away];if(bt&&chance(.8)&&!offers.some(x=>x.lg===bt.lg&&x.i===bt.i))offers.unshift(bt);const opts=[];S.pay={};
   if(S.status==='lck'&&(S.trophies.some(t=>t.k==='월즈 우승'&&t.y===S.year)||need>=T()[S.team]-10-tierAdj()))offerSet(S.lg,S.team,'재계약',1,true).forEach(x=>opts.push(x));
   else if(S.status==='cl'&&(S.academy||ovr()>=T()[S.team]-12)){const o=offer(S.lg,S.team,'1군 주전 경쟁 도전 · 재계약',1,{role:'comp',renew:true});if(S.academy)o.sub='아카데미 계약 종료 시 단 한 번 주어지는 기회 · '+o.sub;opts.push(o)}
-  if(S.lifer&&S.status==='cl'&&!opts.some(x=>String(x.id).endsWith(':r'))){const o=offer(S.lg,S.team,'종신 선언 · 2군 재계약',.6,{role:'cl',renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
+  if(S.lifer&&!opts.some(x=>String(x.id).endsWith(':r'))){const o=offer(S.lg,S.team,'종신 선언 · '+(S.status==='cl'?'2군 ':'')+'재계약',.6,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
   offers.forEach(x=>offerSet(x.lg,x.i,x.lg==='LCK'?'이적':x.lg+' 진출').forEach(o=>opts.push(o)));
   S.noRenew=!opts.some(x=>String(x.id).endsWith(':r'));
   const called=opts.length;
