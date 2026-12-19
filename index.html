@@ -563,9 +563,10 @@ const GO={
   show({eyebrow:`${S.year} 오프시즌 상점`,title:`잔액 ${won(S.money)}억 원`,body:`<p>연봉으로 장비를 맞춘다. 장비 효과는 은퇴까지 유지된다.</p><p class="dim">${GEAR.map((g,i)=>`${g[0]} ${S.gear[i]?TIER[S.gear[i]-1]:'기본'}`).join(' · ')}</p>`,opts});
  },
  discharge(){
-  S.lg='LCK';const o=ovr()-Math.max(0,S.age-28);const teams=LCK.map((t,i)=>i).filter(i=>o>=S.str.LCK[i]-10).sort(()=>Math.random()-.5).slice(0,3);
-  if(!teams.length){S.team=0;S.step='released';return show({eyebrow:`${S.year} 전역`,title:'불러주는 팀이 없었다',body:'<p>공백 이후 테스트를 받았지만 연락은 오지 않았다.</p>',opts:[{id:'retire',label:'커리어 돌아보기',main:1}]})}
-  S.team=teams[0];S.pay={};S.step='tryout';show({eyebrow:`${S.year} 전역 · 후반기 복귀`,title:'다시 부르는 팀이 있다',body:'<p>후반기에 합류할 팀을 고른다.</p>',opts:[...teams.map(i=>offer('LCK',i,'복귀')),{id:'retire',label:'은퇴한다'}]});
+  /* 입대 전 소속팀은 항상 복귀 제안을 한다. 소속팀 정보(S.team/S.lg)는 그대로 두어 원클럽 기록이 끊기지 않는다 */
+  const o=ovr()-Math.max(0,S.age-28);S.pay={};
+  const teams=LCK.map((t,i)=>i).filter(i=>!(S.lg==='LCK'&&i===S.team)&&o>=S.str.LCK[i]-10).sort(()=>Math.random()-.5).slice(0,2);
+  S.step='tryout';show({eyebrow:`${S.year} 전역 · 후반기 복귀`,title:'다시 부르는 팀이 있다',body:`<p>${esc(tn())}이(가) 전역을 기다리고 있었다. 후반기에 합류할 팀을 고른다.</p>`,opts:[offer(S.lg,S.team,'원소속팀 복귀'),...teams.map(i=>offer('LCK',i,'복귀')),{id:'retire',label:'은퇴한다'}]});
  },
  plan2(){
   S.pay={};const calls=poach(.3);if(!calls.length)return plan(2);
@@ -1044,7 +1045,7 @@ function act(id){
   if(id==='g0')S.form+=3;else if(id==='g1'){bump(0,2);bump(1,2);S.wrist+=1}else{bump(3,2);bump(4,2)}
   return GO.agGroup();
  }
- if(st==='tryout'){const x=id.split(':');return moveCard(joinTeam('LCK',+x[2],x[3],+x[4]||1,x.slice(1,5).join(':')),'half2')}
+ if(st==='tryout'){const x=id.split(':');return moveCard(joinTeam(x[1],+x[2],x[3],+x[4]||1,x.slice(1,5).join(':')),'half2')}
  if(st==='army'){
   S.served=true;S.cur=zero();S.year+=2;S.age+=2;bumpAll(-4);S.wrist=0;S.back=0;S.starter=false;S.contract=0;S.h=2;drift();
   S.step='flow';S.next='discharge';
