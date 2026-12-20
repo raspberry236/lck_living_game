@@ -31,17 +31,17 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 .skip{display:block;width:100%;margin:0 0 10px}
 .rift{max-width:300px;margin:0 auto 12px;border:2px solid var(--line);border-radius:4px;overflow:hidden;background:#0b0c16}.rift svg{display:block;width:100%;height:auto;image-rendering:pixelated}.rift-map{position:relative}
 .rift-hero,.rift-foe{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-85%)}
-.rift-hero,.rift-foe{width:8%;aspect-ratio:1}.rift-hero{animation:heroRun 1.4s ease-in-out forwards}.rift-foe{animation:foeRun 1.4s ease-in-out forwards}
-.rift-hero b,.rift-foe b{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font:700 12px var(--body);color:#0b0c16;animation:heroHit .22s steps(2) 1.5s 3}
-.rift-hero b{background:#5aa9ff;border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{background:#ff5a6e;border:3px solid #0b0c16}
+.rift-hero,.rift-foe{width:8%;aspect-ratio:1}.go-tr{animation:heroRun 1s ease-in-out forwards}.go-bl{animation:foeRun 1s ease-in-out forwards}
+.rift-hero b,.rift-foe b{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font:700 12px var(--body);color:#0b0c16;animation:heroHit .22s steps(2) 1.05s 3}
+.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
 @keyframes heroRun{0%{left:42%;top:62%}100%{left:82.5%;top:19%}}
 @keyframes foeRun{0%{left:58%;top:38%}100%{left:17%;top:81%}}
 @keyframes heroHit{50%{transform:translate(3px,-3px) rotate(8deg)}}
-.rift-flash{position:absolute;z-index:2;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;opacity:0;animation:riftFlash .2s steps(2) 1.5s 3}
+.rift-flash{position:absolute;z-index:2;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;opacity:0;animation:riftFlash .2s steps(2) 1.05s 3}
 @keyframes riftFlash{50%{opacity:.9}}
-.rift-boom{position:absolute;z-index:4;width:0;height:0}.rift-boom i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;opacity:0;animation:riftBoom .8s ease-out 1.95s forwards}
+.rift-boom{position:absolute;z-index:4;width:0;height:0}.rift-boom i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;opacity:0;animation:riftBoom .8s ease-out 1.3s forwards}
 @keyframes riftBoom{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl{animation:none;opacity:0}}
 .rift-score{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;gap:8px;padding:6px 10px;background:var(--panel2,#141b31);font-size:13px}.rift-score b{font-size:20px;color:var(--gold)}.rift-score span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rift-cap{margin:0;padding:4px 8px;text-align:center;font-size:11.5px}.rift-cap i{display:inline-block;width:9px;height:9px;margin:0 4px 0 6px;vertical-align:-1px}.rift-cap .rb{background:#5aa9ff}.rift-cap .rr{background:#ff5a6e}
 .prog{height:12px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none!important}}
@@ -191,10 +191,11 @@ function buildWq(){
   top.forEach(x=>{S.wSeed[x.n]=x.seed;ent.push(x)})}
  S.wq=ent;S.wqY=S.year;return ent}
 function wq(){return S.wq&&S.wqY===S.year?S.wq:buildWq()}
-function intlOpp(same,w){const seen=S.seen||[];
- if(w){const all=wq().filter(x=>!x.me);let cand=all.filter(x=>(same||x.lg!==S.lg)&&!seen.includes(x.n));if(!cand.length)cand=all.filter(x=>same||x.lg!==S.lg);if(!cand.length)cand=all;const t=pick(cand);return{n:t.n,s:t.s+R(-2,3)}}
+/* strong: 4강 이후에는 남은 진출팀 중 전력이 높은 팀 위주로 만난다 */
+function intlOpp(same,w,strong){const seen=S.seen||[];
+ if(w){const all=wq().filter(x=>!x.me);let cand=all.filter(x=>(same||x.lg!==S.lg)&&!seen.includes(x.n));if(!cand.length)cand=all.filter(x=>same||x.lg!==S.lg);if(!cand.length)cand=all;if(strong)cand=[...cand].sort((a,b)=>b.s-a.s).slice(0,Math.min(4,cand.length));const t=pick(cand);return{n:t.n,s:t.s+R(-2,3)}}
  const pool=[];for(const k in LG){const own=k===S.lg;if(own&&!same)continue;const n={LCK:4,LPL:5,LEC:4,LCS:3,LCP:3,CBLOL:2}[k];S.str[k].map((v,i)=>[LG[k][i][0],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach((t,r)=>{if(own&&t[0]===tn())return;const w=k==='LCK'||k==='LPL'?4:k==='LEC'?2:1;for(let x=0;x<w;x++)pool.push(t)})}
- let cand=pool.filter(x=>!seen.includes(x[0]));if(!cand.length)cand=pool;const t=pick(cand);return{n:t[0],s:t[1]+R(-2,3)}}
+ let cand=pool.filter(x=>!seen.includes(x[0]));if(!cand.length)cand=pool;if(strong){const u=[...new Map(cand.map(x=>[x[0],x])).values()].sort((a,b)=>b[1]-a[1]).slice(0,4);cand=u}const t=pick(cand);return{n:t[0],s:t[1]+R(-2,3)}}
 function series(p,need){let a=0,b=0;while(a<need&&b<need){chance(p)?a++:b++}return[a,b]}
 
 /* 팬 수(명). 인기 구단, 높은 순위, 긴 근속일수록 빨리 늘고 많아질수록 증가가 둔해진다 */
@@ -273,7 +274,7 @@ function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...li
  return`<h3>커뮤니티 반응</h3><ul class="talk">${list.map((x,i)=>`<li><span><small>${names[i]}</small>${x}</span><b>▲ ${R(5,S.fans>100000?900:200)}</b></li>`).join('')}</ul>`}
 const SOLO=n=>['또 혼자 튀다가 던졌다 팀플은 어디 갔냐','독단적인 플레이로 경기 말아먹은 거 인정하자','그 타이밍에 왜 혼자 들어가냐 진짜','팀원들 표정 봤냐 저건 답이 없다','안전하게 갔으면 이겼을 경기였다','캐리 욕심 때문에 팀이 무너졌다','혼자 영웅 되려다 다 같이 졌다','콜 무시하고 들어간 게 제일 큰 패착','실력 있어도 저런 플레이는 못 감싸준다','오늘은 변명이 안 된다 팬 입장에서도 화난다','또 크랙 플레이 병이 도졌다','그건 크랙이 아니라 객기다','팀 합 맞추자고 몇 번을 말했냐','저 판단에 박수 치던 사람들 다 어디 갔냐','하이라이트 노리다 로우라이트 찍었다','맞는 선택 한번 하는 게 그렇게 어렵냐','솔로 캐리는 이긴 다음에나 인정해준다','쓸데없는 도전에 팀원만 죽어난다','팬으로서 한숨밖에 안 나온다',...(S.m&&S.m.crackPlay?[`${S.m.crackPlay} 시도 자체가 무리수였다`,`${S.m.crackPlay} 하려다 경기 끝났다 진짜`,`왜 하필 그 상황에서 ${S.m.crackPlay} 시도냐`,`${S.m.crackPlay} 성공률 몇 퍼라고 생각하고 간 거냐`]:[])].sort(()=>Math.random()-.5).slice(0,6);
 const SOLOWIN=n=>['믿고 있었다 믿고 있었다고','그 크랙 플레이 나올 줄 알았다 역시 우리 선수','저걸 해내네 소름 돋았다','혼자 들어갈 때 심장 멎는 줄 알았는데 결국 해냈다','이래서 내가 팬을 못 끊는다','이 장면 하나로 오늘 경기 다 용서된다','독단이 아니라 확신이었다 인정','그 판단 하나로 시리즈가 뒤집혔다','믿어서 응원한 보람이 있다','클립 만들어서 친구들한테 다 돌렸다','이게 바로 에이스의 플레이다','저 순간 숨도 못 쉬었다 진짜','역시 큰 경기에 강한 선수','해설도 소리 지르는 거 처음 봤다','이 장면 올해의 플레이 후보다','팀원들이 달려와서 안아주는 거 보고 울컥했다','실패했으면 욕 먹었을 텐데 그걸 해내다니','그래 이 맛에 이 선수 응원한다','두 눈으로 보고도 믿기지 않는다','이 팀의 심장은 역시 얘다',...(S.m&&S.m.crackPlay?[`${S.m.crackPlay} 성공시키다니 실화냐`,`${S.m.crackPlay} 하나로 시리즈 끝냈다 미쳤다`,`${S.m.crackPlay} 보고 소리 질러서 가족들이 깼다`,`그 상황에서 ${S.m.crackPlay} 선택하는 배짱 인정`]:[])].sort(()=>Math.random()-.5).slice(0,6);
-function react(comp,res){
+function react(comp,res,opp){
  const lgWon=S.half&&S.half.won.some(k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k));
  if(comp==='월즈'&&res==='out'&&lgWon){const t=tn(),who=S.starter?esc(S.name):t;return talk([`리그 우승하면 뭐하냐 월즈에서 이러는데`,`${who} 국내용이라는 말 또 나온다`,`${t} 월즈만 오면 왜 이러냐`,'리그 우승 기뻐했던 내가 바보지','국제전 경험 부족이 또 드러났다','이 성적으로 우승이라 부르기 민망하다',...[...GEN].sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5))}
  const nat=comp==='아시안게임',t=nat?'대표팀':tn(),who=(nat?S.agStarter:S.starter)?esc(S.name):t;
@@ -282,7 +283,7 @@ function react(comp,res){
   final:[`결승에서 왜 이렇게 소극적이냐`,`준우승도 잘한 거다 ${who} 고개 들어`,`${who} 표정 보니까 마음이 아프다`,`결승까지 온 것만으로 충분하다 진심`,`한 끗 차이라 더 아프다`,`${comp} 결승 5세트 다시 못 보겠음`,'다음 결승은 반드시 가져오자','은메달 수집은 이제 그만'],
   out:[`${who} 오늘 왜 이렇게 못하냐`,`이 정도 경기력으로 ${comp}를 왜 나왔냐`,`${comp} 여기서 끝이라니`,`아직 믿기지 않는다 다시 보고 싶지도 않다`,`${who} 고생했다 푹 쉬어`,`${who} 다음엔 꼭 보여줘`,'밴픽 누가 짰냐 진짜',`${t} 경기는 심장에 안 좋다`,'져도 응원한다. 내일부터 다시','상대가 너무 잘했다 인정']}[res];
  let neg=res==='win'?[]:[...NEG].sort(()=>Math.random()-.5).slice(0,3);
- let up=[];if(res!=='win'&&S.m&&!nat&&S.m.op&&S.m.s<myPower()-3)up=UPSET(t,S.m.op).sort(()=>Math.random()-.5).slice(0,3);
+ let up=[];if(res!=='win'&&opp&&!nat&&opp.n&&opp.s<myPower()-3)up=UPSET(t,opp.n).sort(()=>Math.random()-.5).slice(0,3);
  return talk([...up,...[...pool].sort(()=>Math.random()-.5),...neg,...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0))]);
 }
 function show(c){S.card=Object.assign({timeline:null,seen:false,body:'',opts:[{id:'next',label:'계속',main:1}]},c);save();draw()}
@@ -503,7 +504,7 @@ const GO={
  },
  ewcQF(){match('EWC','8강',intlOpp(),0,'ewcSF','r34')},
  ewcSF(){match('EWC','4강',intlOpp(),0,'ewcF','r34')},
- ewcF(){match('EWC','결승',intlOpp(),1,'r34','r34')},
+ ewcF(){match('EWC','결승',intlOpp(0,0,1),1,'r34','r34')},
  r34(){regular(2,7,'3·4라운드');S.rank34=S.rank;S.step='flow';S.next='allpro';
   show({eyebrow:`${S.year} 후반기 · 정규 시즌 3·4라운드`,title:`정규 시즌 최종 ${S.rank}위`,timeline:S.tl,body:tableHtml(S.tb),opts:[{id:'next',label:'정규 시즌 시상식',main:1}]});
  },
@@ -516,12 +517,16 @@ const GO={
   if(S.starter&&mine<3){const k=`올 ${S.lg} ${['퍼스트','세컨드','서드'][mine]}`;award(k);got.push(k)}
   if(S.starter&&mine===0&&ovr()>=83&&S.rank34<=4&&chance(.65)){award('정규 시즌 MVP');got.push('정규 시즌 MVP');const mg=lowIdx(2);mg.forEach(i=>{S.st[i]=Math.min(99,S.st[i]+1)});S.mvpNote=`<p class="dim">정규 시즌 MVP 보상: ${mg.map(i=>SN[i]).join('·')} +1</p>`}
   if(S.age<=20&&S.starter&&mine<5&&!S.awards.some(x=>x.k==='올해의 루키')){award('올해의 루키');got.push('올해의 루키')}
-  const mvp=got.includes('정규 시즌 MVP')?S.name:(list.find(x=>!x.me)||list[0]).name;
+  /* 내 포지션 1팀이 나라면 MVP를 같은 포지션 2팀에게 줄 수 없으니 다른 포지션에서 뽑는다 */
+  let mvp,mvpTeam;
+  if(got.includes('정규 시즌 MVP')){mvp=S.name}
+  else if(mine===0&&S.sq&&S.sq[S.lg]){const cs=[];L().forEach((t,i)=>(S.sq[S.lg][i]||[]).forEach(pl=>{if(pl.pos!==S.pos&&!(i===S.team))cs.push({team:t[0],name:pl.n,sc:pl.ovr+(11-rankOf(t[0]))*.8+R(-3,3)})}));cs.sort((a,b)=>b.sc-a.sc);const c=cs[0]||{team:list.find(x=>!x.me).team,name:list.find(x=>!x.me).name};mvp=c.name;mvpTeam=c.team}
+  else{const c=list.find(x=>!x.me)||list[0];mvp=c.name}
   
   const rows=list.slice(0,3).map((x,i)=>`<tr class="${x.me?'me':''}"><td>${['퍼스트','세컨드','서드'][i]}</td><td>${esc(abbr(x.team)+' '+x.name)}</td><td>${badge(x.team,'s')}${x.team}</td></tr>`).join('');
   S.step='flow';S.next=S.rank34<=6?'poStart':'yearEnd';
   show({eyebrow:`${S.year} ${S.lg} 어워드`,title:got.length?'이름이 불렸다':'올해의 시상식',
-   body:`<p>정규 시즌 MVP: <b>${esc(abbr((list.find(x=>x.name===mvp)||list[0]).team)+' '+mvp)}</b></p>${(()=>{const n=S.mvpNote||'';S.mvpNote='';return n})()}<div class="scroll"><table><tr><th>올 ${S.lg} ${POS[S.pos]}</th><th>선수</th><th>팀</th></tr>${rows}</table></div>${S.starter&&mine>2?`<p class="dim">내 순위 ${mine+1}위</p>`:''}<div>${tags(got)}</div>`,
+   body:`<p>정규 시즌 MVP: <b>${esc(abbr(mvpTeam||(list.find(x=>x.name===mvp)||list[0]).team)+' '+mvp)}</b></p>${(()=>{const n=S.mvpNote||'';S.mvpNote='';return n})()}<div class="scroll"><table><tr><th>올 ${S.lg} ${POS[S.pos]}</th><th>선수</th><th>팀</th></tr>${rows}</table></div>${S.starter&&mine>2?`<p class="dim">내 순위 ${mine+1}위</p>`:''}<div>${tags(got)}</div>`,
    opts:[{id:'next',label:S.rank34<=6?'플레이오프로':'시즌 마무리',main:1}]});
  },
  poStart(){S.poLast=null;S.po={node:S.rank34<=2?'U2':'R1',log:[]};GO.po()},
@@ -545,8 +550,8 @@ const GO={
   S.step='flow';S.next=w===3?'qf':'yearEnd';show({eyebrow:`${S.year} 월드 챔피언십`,title:w===3?'8강 진출':'스위스 스테이지 탈락',timeline:tl,body:w===3?'':react('월즈','out')});
  },
  qf(){match('월즈','8강',intlOpp(1,1),0,'sf','yearEnd')},
- sf(){match('월즈','4강',intlOpp(1,1),0,'wf','yearEnd')},
- wf(){match('월즈','결승',intlOpp(1,1),1,'yearEnd','yearEnd')},
+ sf(){match('월즈','4강',intlOpp(1,1,1),0,'wf','yearEnd')},
+ wf(){match('월즈','결승',intlOpp(1,1,1),1,'yearEnd','yearEnd')},
  yearEnd(){
   S.wp=0;const o=ovr();const d=S.age<=19?R(1,2):S.age<=22?R(0,1):S.age<=23?0:S.age<cliff()?-(chance(.35)?1:0):-R(3,5);
   bumpAll(S.starter?d:d-1);const exp=experience();wear();if(S.wrist>=4){bump(0,-4);S.wrist-=2}if(S.back>=4){bump(2,-3);bump(3,-2);S.back-=2}const broke=collapse();S.drop=0;
@@ -603,7 +608,7 @@ const GO={
   const o=ovr(),need=o-Math.max(0,Math.min(S.age,cliff())-24)*1.2-Math.max(0,S.age-cliff())*5;S.contract=Math.max(0,S.contract-1);S.noRenew=false;
   if(S.contract>0){
    S.pay={};const calls=poach(.6).flatMap(x=>offerSet(x.lg,x.i,'영입 제안',1.2));
-   const opts=[...calls,{id:'stay',label:'계약을 이어간다',sub:`${tn()}${S.status==='cl'?' 2군':''} · 연봉 ${S.salary}억`,main:1}];
+   const opts=[...calls,{id:'stay',label:'계약을 이어간다',sub:`${tn()}${S.status==='cl'?' 2군':''} · 연봉 ${S.salary}억`,main:1},{id:'stayneg',label:'연봉 인상을 요구하고 이어간다',sub:'성공하면 연봉 인상 · 실패하면 멘탈이 흔들린다'}];
    if(S.age>=20)opts.push({id:'retire',label:'은퇴한다'});
    S.step='market';return show({eyebrow:`${S.year} 오프시즌`,title:calls.length?'다른 팀이 당신을 원한다':`${S.academy?'아카데미 ':''}계약이 ${S.contract}년 남았다`,body:calls.length?`<p>계약이 ${S.contract}년 남았지만 이적료를 내겠다는 팀이 나타났다.</p>`:'<p>계약이 끝나면 재계약하거나 다른 팀의 제안을 받을 수 있다.</p>',opts});
   }
@@ -612,7 +617,7 @@ const GO={
   const bt=buddyTeam();const offers=[...home,...away];if(bt&&chance(.8)&&!offers.some(x=>x.lg===bt.lg&&x.i===bt.i))offers.unshift(bt);const opts=[];S.pay={};
   if(S.status==='lck'&&(S.trophies.some(t=>t.k==='월즈 우승'&&t.y===S.year)||need>=T()[S.team]-10-tierAdj()))offerSet(S.lg,S.team,'재계약',1,true).forEach(x=>opts.push(x));
   else if(S.status==='cl'&&(S.academy||ovr()>=T()[S.team]-12)){const o=offer(S.lg,S.team,'1군 주전 경쟁 도전 · 재계약',1,{role:'comp',renew:true});if(S.academy)o.sub='아카데미 계약 종료 시 단 한 번 주어지는 기회 · '+o.sub;opts.push(o)}
-  if(S.lifer&&!opts.some(x=>String(x.id).endsWith(':r'))){const o=offer(S.lg,S.team,'종신 선언 · '+(S.status==='cl'?'2군 ':'')+'재계약',.6,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
+  if(S.lifer&&(S.lifeForced||0)<2&&!opts.some(x=>String(x.id).endsWith(':r'))){S.lifeForced=(S.lifeForced||0)+1;const o=offer(S.lg,S.team,'종신 선언 · '+(S.status==='cl'?'2군 ':'')+'재계약',.6,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
   offers.forEach(x=>offerSet(x.lg,x.i,x.lg==='LCK'?'이적':x.lg+' 진출').forEach(o=>opts.push(o)));
   S.noRenew=!opts.some(x=>String(x.id).endsWith(':r'));
   const called=opts.length;
@@ -680,7 +685,7 @@ function regular(h,weeks,label){
 function tableHtml(tb){return`<div class="scroll"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>득실</th></tr>${tb.map((x,i)=>`<tr class="${x.me?'me':''}"><td>${i+1}</td><td>${badge(x.n,'s')}${x.n}</td><td>${x.w}</td><td>${x.l}</td><td>${(x.d||0)>0?'+':''}${x.d||0}</td></tr>`).join('')}</table></div>`}
 function intlRun(name,need,out,final){
  S.seen=[];const tl=[{t:`${name} 개막. 세계의 강팀이 모였다.`,k:'ev'},flavor()];let ok=true;
- for(const r of name==='EWC'?['8강','4강']:['첫 경기','4강']){const o=intlOpp();S.seen.push(o.n);const[a,b]=series(wp(myPower(),o.s),need);tl.push(line(r,o.n,a,b));if(a<b){ok=false;break}tl.push(flavor())}
+ for(const r of name==='EWC'?['8강','4강']:['첫 경기','4강']){const o=intlOpp(0,0,r==='4강');S.seen.push(o.n);const[a,b]=series(wp(myPower(),o.s),need);tl.push(line(r,o.n,a,b));if(a<b){ok=false;break}tl.push(flavor())}
  S.step='flow';S.next=ok?final:out;show({eyebrow:`${S.year} 전반기 · ${name}`,title:ok?'결승 진출':'국제 무대 탈락',timeline:tl,body:ok?`<p class="dim">결승 상대가 정해졌다.</p>`:react(name,'out')});
 }
 
@@ -731,31 +736,39 @@ const RT_B=[[3,14],[25,36],[16,23],[3,22],[17,36],[12,27],[3,30],[10,36],[8,31]]
 const RP_B=[[3,22],[10,28],[15,24],[24,36],[21,36]],RP_R=RP_B.map(([x,y])=>[38-x,38-y]);
 const pack=(cx,cy)=>[[cx-2,cy],[cx,cy-2],[cx+2,cy],[cx,cy+2],[cx,cy]];
 const evOf=t=>/바론|장로/.test(t)?'baron':/드래곤/.test(t)?'drake':/타워|억제기|본진/.test(t)?'tower':'fight';
-function riftNew(sa=0,sb=0){return{ph:0,ev:'',ok:true,tb:0,tr:0,end:null,sa,sb}}
+function riftNew(sa=0,sb=0,side){return{ph:0,ev:'',ok:true,tb:0,tr:0,end:null,sa,sb,side:side||(S.m&&S.m.side)||'B',fl:null}}
+/* tb: 우리 포탑이 깨진 수, tr: 상대 포탑이 깨진 수. 진영(side)이 블루면 우리는 좌하단, 레드면 우상단이다 */
 function riftApply(st,mp){
- if(mp.ev==='reset')return Object.assign(st,riftNew(st.sa,st.sb));
- if(mp.ev==='nexus'){st.sa=mp.a;st.sb=mp.b;st.end=mp.ok?'red':'blue';st.ph=2;st.ok=mp.ok;if(mp.ok)st.tr=Math.max(st.tr,6);else st.tb=Math.max(st.tb,6);return st}
+ if(mp.ev==='reset')return Object.assign(st,riftNew(st.sa,st.sb,mp.side||st.side));
+ const ob=st.tb,or=st.tr;
+ if(mp.ev==='nexus'){st.sa=mp.a;st.sb=mp.b;st.end=mp.ok?'foe':'mine';st.ph=2;st.ok=mp.ok;if(mp.ok)st.tr=Math.max(st.tr,6);else st.tb=Math.max(st.tb,6);st.tb=Math.min(8,st.tb);st.tr=Math.min(8,st.tr);st.fl={m:[ob,st.tb],f:[or,st.tr]};return st}
  st.ph=mp.ph;st.ok=mp.ok;st.ev=mp.ev;
- if(mp.ev==='tower'||mp.ph===2)(mp.ok?st.tr++:st.tb++);
- if(mp.ph===2&&mp.ev==='fight')(mp.ok?st.tr++:st.tb++);
- st.tb=Math.min(8,st.tb);st.tr=Math.min(8,st.tr);return st;
+ const hit=(mp.ev==='tower'||mp.ph>=1)?1:0,extra=(mp.ph===2&&mp.ev==='fight')?1:0;
+ if(hit+extra)(mp.ok?st.tr+=hit+extra:st.tb+=hit+extra);
+ st.tb=Math.min(8,st.tb);st.tr=Math.min(8,st.tr);st.fl={m:[ob,st.tb],f:[or,st.tr]};return st;
 }
 function riftSvg(st){
  const sq=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${c}"/>`;
+ const B=st.side==='B',BL='#9fc8ff',RD='#ff9aa8',mc=B?BL:RD,fc=B?RD:BL,mine=B?RT_B:RT_R,foe=B?RT_R:RT_B;
  let o=riftBg();
- /* 포탑 */
- RT_B.forEach(([x,y],i)=>{o+=i<st.tb?sq(x+.5,y+.5,1,'#3a2f2f'):sq(x-.5,y-.5,3,'#0b0c16')+sq(x,y,2,'#9fc8ff')});
- RT_R.forEach(([x,y],i)=>{o+=i<st.tr?sq(x+.5,y+.5,1,'#3a2f2f'):sq(x-.5,y-.5,3,'#0b0c16')+sq(x,y,2,'#ff9aa8')});
- /* 넥서스 */
- o+=st.end==='blue'?sq(3,34,3,'#3a2f2f')+sq(4,35,1,'#ff5a6e'):sq(2.5,33.5,4,'#0b0c16')+sq(3,34,3,'#9fc8ff')+sq(4,35,1,'#fff');
- o+=st.end==='red'?sq(34,3,3,'#3a2f2f')+sq(35,4,1,'#5aa9ff'):sq(33.5,2.5,4,'#0b0c16')+sq(34,3,3,'#ff9aa8')+sq(35,4,1,'#fff');
- return`<svg viewBox="0 0 ${RN} ${RN}" shape-rendering="crispEdges" role="img" aria-label="협곡 지도: 블루(우리) 포탑 ${9-st.tb}개, 레드 포탑 ${9-st.tr}개">${o}</svg>`;
+ /* 포탑: 서 있으면 밝은 블록, 깨지면 갈라진 잔해로 남는다. 방금 깨진 포탑은 깜빡인다 */
+ const tw=(list,broken,col,fl,gold)=>list.forEach(([x,y],i)=>{
+  if(i<broken){const hot=fl&&i>=fl[0]&&i<fl[1];const g=sq(x,y,1,'#4a3a3a')+sq(x+1,y+1,1,'#2b2323')+sq(x,y+1,.5,'#1a1414')+sq(x+1.5,y-.5,.5,'#6b5a5a')+sq(x-.5,y+1.5,.5,'#6b5a5a')+sq(x+1,y,.5,col)+(hot?`<rect class="hl" x="${x-.5}" y="${y-.5}" width="3" height="3" fill="#ffd27a"/>`:'');o+=g}
+  else o+=sq(x-.5,y-.5,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y-.25,2.5,'#0b0c16')+sq(x,y,2,col)});
+ tw(mine,st.tb,mc,st.fl&&st.fl.m,1);tw(foe,st.tr,fc,st.fl&&st.fl.f,0);
+ /* 넥서스: BL(3,34) 우상단 TR(34,3). 블루 진영이면 우리 넥서스가 좌하단 */
+ const nx=(x,y,dead,col,att,gold)=>dead?sq(x,y,3,'#3a2f2f')+sq(x+1,y+1,1,att):sq(x-.5,y-.5,4,gold?'#f4c152':'#0b0c16')+sq(x-.25,y-.25,3.5,'#0b0c16')+sq(x,y,3,col)+sq(x+1,y+1,1,'#fff');
+ const mineXY=B?[3,34]:[34,3],foeXY=B?[34,3]:[3,34];
+ o+=nx(mineXY[0],mineXY[1],st.end==='mine',mc,fc,1)+nx(foeXY[0],foeXY[1],st.end==='foe',fc,mc,0);
+ return`<svg viewBox="0 0 ${RN} ${RN}" shape-rendering="crispEdges" role="img" aria-label="협곡 지도: 우리 ${B?'블루':'레드'} 진영 포탑 ${9-st.tb}개, 상대 포탑 ${9-st.tr}개">${o}</svg>`;
 }
 /* 넥서스 파괴 연출: 이기면 내 캐릭터가 달려가 부순다. 지면 상대가 우리 넥서스를 부순다 */
 let RIFT_TOK=0;
-function riftAnim(mp){
- const pos=mp.ok?['87.5%','11%']:['11%','89%'];
- const actor=mp.ok?`<div class="rift-hero"><b>${S.m&&S.m.starter===false?'':'나'}</b></div>`:`<div class="rift-foe"><b>적</b></div>`;
+function riftAnim(mp,side){
+ const B=(side||'B')==='B',TR=['87.5%','11%'],BL=['11%','89%'];
+ const mineAt=B?'bl':'tr',foeAt=B?'tr':'bl',dest=mp.ok?foeAt:mineAt,pos=dest==='tr'?TR:BL;
+ const heroCol=B?'#5aa9ff':'#ff5a6e',foeCol=B?'#ff5a6e':'#5aa9ff';
+ const actor=mp.ok?`<div class="rift-hero go-${dest}"><b style="background:${heroCol}">${S.m&&S.m.starter===false?'':'나'}</b></div>`:`<div class="rift-foe go-${dest}"><b style="background:${foeCol}">적</b></div>`;
  const parts=[...Array(12)].map((_,k)=>{const a=k/12*6.283;return`<i style="--dx:${Math.round(Math.cos(a)*(k%2?36:24))}px;--dy:${Math.round(Math.sin(a)*(k%2?36:24))}px;background:${k%3?'#ffd27a':'#ff6a4a'}"></i>`}).join('');
  return`${actor}<div class="rift-flash" style="left:${pos[0]};top:${pos[1]}"></div><div class="rift-boom" style="left:${pos[0]};top:${pos[1]}">${parts}</div>`;
 }
@@ -765,14 +778,16 @@ const finalMatch=()=>!!(S.m&&(S.m.isFinal||(S.m.nat&&S.m.round==='결승')));
 function setLog(no,ok,who,m){
  const n=R(2,4),mins=new Set();while(mins.size<n)mins.add(R(3,35));
  const list=[...mins].sort((a,b)=>a-b);m.dur=list[list.length-1]+R(2,6);
- const early=[`${who} 첫 킬`,`${who} 첫 드래곤`,`${who} 전령 선취`,`${who} 첫 타워`,`탑 다이브 성공, ${who} 이득`,'정글 갱킹이 연달아 성공','바텀 2:2 교전이 일찍 터졌다'];
+ /* 세트의 흐름: 35%는 뒤집힌다(역전승이면 우리 포탑이 먼저 깨지다가 상대 포탑이 깨지고, 역전패면 그 반대) */
+ const swing=chance(.35),okAt=ph=>swing?(ok?ph>=2:ph<2):ok;
+ const early=w=>[`${w} 첫 킬`,`${w} 첫 드래곤`,`${w} 전령 선취`,`${w} 첫 타워`,`탑 다이브 성공, ${w} 이득`,'정글 갱킹이 연달아 성공','바텀 2:2 교전이 일찍 터졌다'];
  const midOk=['내 슈퍼 플레이로 교전 대승!','상대 정글을 잘라내고 주도권 확보','전령 싸움 완승','드래곤 영혼을 먼저 챙겼다','사이드 압박으로 상대를 갈라놨다','시야 장악으로 상대 동선을 읽었다'];
  const midBad=['내가 끊기며 흐름이 넘어갔다','상대의 기습 한타에 휘청','드래곤 영혼을 내줬다','사이드가 뚫려 라인이 밀린다','시야 싸움에서 밀렸다'];
  const lateOk=['장로 드래곤을 두르고 한타 대승','바론 버프로 압박을 시작했다','억제기를 연달아 정리했다','상대 본진 앞에서 교전 승리'];
  const lateBad=['바론을 내주며 라인이 밀렸다','역습에 한타를 크게 졌다','본진 수비에 급급하다','장로 드래곤을 상대가 가져갔다'];
- return list.map(t=>{const ph=t<10?0:t<22?1:2;let x;
-  if(ph===0)x=pick(early);else if(ph===1)x=m.starter?pick(ok?midOk:midBad):'팀이 '+(ok?'주도권을 잡았다':'밀리고 있다');else x=pick(ok?lateOk:lateBad);
-  return{t:`${no}세트 ${t}분 · ${x}`,mp:{ph,ok,ev:evOf(x)}}});
+ return list.map(t=>{const ph=t<10?0:t<22?1:2,o=okAt(ph);let x;
+  if(ph===0)x=pick(early(o?m.my:m.op));else if(ph===1)x=m.starter?pick(o?midOk:midBad):'팀이 '+(o?'주도권을 잡았다':'밀리고 있다');else x=pick(o?lateOk:lateBad);
+  return{t:`${no}세트 ${t}분 · ${x}`,mp:{ph,ok:o,ev:evOf(x)}}});
 }
 function setEnd(ok,tl){const m=S.m,no=m.a+m.b+1;ok?m.a++:m.b++;if(!m.nat)record(ok?1:0,ok?0:1);tl.push({t:`${no}세트 ${ok?'승리':'패배'} · ${m.a}:${m.b}${m.dur?` · ${m.dur}분`:''}`,k:ok?'win':'lose',mp:{ev:'nexus',ok,a:m.a,b:m.b}});m.dur=0}
 function playMatch(k){S.m.k=k;S.m.decider=S.m.a===2&&S.m.b===2;runSets([])}
@@ -792,7 +807,8 @@ function runSets(tl){
   if(k===0)edge+=R(-4,4);if(k===2)edge+=m.a+m.b>=3?R(-1,3):R(-2,1);
   const pow=m.nat?86*.75+(m.starter?ovr():85)*.25+S.form:myPower();const ok=chance(wp(pow+edge,m.s));const no=m.a+m.b+1;
   const who=chance(.5)===ok?m.my:m.op;
-  tl.push({t:`${no}세트 시작`,k:'ev',mp:{ev:'reset'}},...setLog(no,ok,who,m));
+  m.side=chance(.5)?'B':'R';
+  tl.push({t:`${no}세트 시작 · ${m.side==='B'?'블루':'레드'} 진영`,k:'ev',mp:{ev:'reset',side:m.side}},...setLog(no,ok,who,m));
   if(!ok&&m.starter&&m.asked<2&&chance(.55)){
    m.asked++;m.clutch=R(0,CLUTCH.length-1);S.step='clutch';
    return show({eyebrow:`${S.year} ${m.comp} · ${m.round} · ${no}세트`,title:CLUTCH[m.clutch][0],timeline:tl,rift:finalMatch(),body:(m.a===2&&m.b===2?fate():'')+board()+'<p>불리한 상황. 어떻게 할까?</p>',
@@ -838,7 +854,7 @@ function endMatch(tl){
   if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈')S.yr.w=1;else if(m.comp.endsWith(' 플레이오프'))S.yr.l=1}
   if(won&&m.crackWin&&!m.nat)body+=talk([...SOLOWIN(),...[...GEN].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(!won&&m.crackFail&&!m.nat)body+=talk([...SOLO(),...[...NEG].sort(()=>Math.random()-.5).slice(0,2)]);
-  else if(over)body+=react(m.nat?'아시안게임':m.comp,won&&(m.isFinal||m.nat)?'win':m.isFinal?'final':'out');
+  else if(over)body+=react(m.nat?'아시안게임':m.comp,won&&(m.isFinal||m.nat)?'win':m.isFinal?'final':'out',{n:m.op,s:m.s});
  }
  S.step=done?'flow':'mid';if(done)S.next=won?m.win:m.lose;
  const fin=done&&(m.isFinal||(m.nat&&m.round==='결승'));
@@ -918,7 +934,25 @@ function joinTeam(lg,i,role,yrs,payKey){
  let list=wb?[`복귀!! ${to}의 ${me}`,'돌아와줘서 고맙다','친정이 제일 잘 어울린다','그 유니폼 다시 입은 거 보니 울컥한다']:rival?[`${from}에서 ${to}로? 이건 배신이지`,`유니폼 환불 되나요`,`${to} 팬인데 솔직히 대환영`,'프로가 조건 따라가는 게 뭐 어때서']:abroad&&lg!=='LCK'?[`${me} 해외 가서도 잘해라`,`${lg} 경기까지 챙겨봐야 하네`,'국제전에서 적으로 만나면 어떡하냐',`${to} 팬들 좋겠다`]:[`${from}에서 고생 많았다`,`${to}의 ${me} 기대된다`,'새 조합 궁금하다'];
  if(lifeForced)list=[`구단이 재계약을 안 해줬는데 어쩌겠냐`,`${me} 종신 약속 지키려 했던 거 다 안다`,'구단이 선수 마음을 이렇게 짓밟네','새 팀에서는 꽃길만 걷자'];
  const d=S.fans-before;
- return`<h3>${wb?'복귀':rival?'라이벌 팀 이적':abroad&&lg!=='LCK'?'해외 진출':'이적'}: ${from} → ${to}</h3><p class="dim">팬 ${d>=0?'+':''}${d.toLocaleString()}</p>${lifer}${info}${talk(list)}`;
+ return`${transferNews(from,to,wb?'back':rival?'rival':abroad&&lg!=='LCK'?'abroad':'')}<h3>${wb?'복귀':rival?'라이벌 팀 이적':abroad&&lg!=='LCK'?'해외 진출':'이적'}: ${from} → ${to}</h3><p class="dim">팬 ${d>=0?'+':''}${d.toLocaleString()}</p>${lifer}${info}${talk(list)}`;
+}
+/* 이적 기사: 제목과 본문을 여러 형태로 만든다 */
+function transferNews(from,to,k){
+ const me=esc(S.name),pos=POS[S.pos],yrs=S.contract,pay=S.salary,big=S.fans>=150000,t=tn();
+ const H={
+  rival:[`[충격] ${from} 떠난 ${me}, 라이벌 ${to}행`,`"이게 가능해?" ${me}, ${from} 숙적 ${to} 유니폼 입는다`,`속보 | ${to}, ${me} 영입 발표…${from} 팬덤 발칵`],
+  back:[`[복귀] ${me}, ${to}로 돌아온다`,`"다시 한 팀으로" ${to}, ${me} 복귀 공식 발표`,`${to}의 ${pos}는 역시 ${me}…친정 복귀`],
+  abroad:[`[속보] ${me}, ${to} 합류…해외 진출 공식화`,`${me} 해외행 현실로, ${to}와 계약`,`"새로운 도전" ${me}, ${to}에서 뛴다`],
+  big:[`[단독] 이적시장 최대어 ${me}, ${to}행 확정`,`충격! ${me} ${from} 떠났다…${to}가 품었다`,`${to}, 거액 투자로 ${pos} ${me} 영입`],
+  norm:[`[공식] ${to}, ${pos} ${me} 영입`,`충격! ${me}, ${to}로 이적`,`${from} 이별 ${me}, ${to}와 ${yrs}년 계약`,`${me} 새 팀은 ${to}…이적 시장 마무리`,`속보 | ${to} 로스터 보강, ${pos} ${me} 합류`]};
+ const L={
+  rival:[`${from}과 ${to}는 오랜 라이벌이다. 팬 커뮤니티는 하루 종일 이 소식으로 뜨거웠다.`,`업계에서는 "상상하기 어려운 이적"이라는 반응이 나왔다.`],
+  back:[`한 번 떠났던 팬들의 기억 속 그 유니폼으로 돌아왔다. 구단은 "오래 기다렸다"고 밝혔다.`,`복귀 소식에 팬들은 환영 메시지를 쏟아냈다.`],
+  abroad:[`해외 리그 진출은 쉽지 않은 선택이다. 현지 팬들의 관심도 뜨겁다.`,`구단 관계자는 "실력과 태도를 모두 높이 평가했다"고 전했다.`],
+  big:[`이번 이적의 계약 조건은 연봉 ${pay}억대로 알려졌다. 업계의 관심이 쏠렸던 만큼 파장이 크다.`,`복수의 구단이 경쟁했지만 결국 ${to}가 최종 승자가 됐다.`],
+  norm:[`계약 기간은 ${yrs}년, 연봉은 ${pay}억으로 전해졌다.`,`구단은 "로스터에 필요한 선수를 영입했다"고 밝혔다.`,`${from} 시절의 활약을 높이 산 ${to}가 먼저 손을 내밀었다.`,`팬들 사이에서는 기대와 아쉬움이 엇갈리는 반응이 나온다.`]};
+ const key=k==='rival'?'rival':k==='back'?'back':k==='abroad'?'abroad':big?'big':'norm';
+ return`<div class="news"><p class="dim">NEWS · ${esc(to)}</p><h3>${pick(H[key])}</h3><p>${pick(L[key])}</p></div>`;
 }
 function moveCard(html,then){if(!html)return then==='half2'?plan(2):GO.shop();S.step='moved';S.after=then;show({eyebrow:`${S.year} ${S.mvTitle==='로스터 확정'?'계약 결과':'이적 발표'}`,title:S.mvTitle||'팬들의 반응',body:html})}
 /* 24세 이전, 한 팀에서 3년 이상: 종신 인터뷰 */
@@ -1043,6 +1077,7 @@ function act(id){
  if(st==='mid')return matchPick();
  if(st==='market'){
   if(id==='cl'){if(S.lg!=='LCK'){S.lg='LCK';S.team=R(6,9);S.tenure=0}S.status='cl';S.starter=false;S.salary=.3;S.contract=1;S.academy=false}
+  else if(id==='stayneg'){const pr=Math.max(.3,Math.min(.8,.35+(ovr()-75)/60+(S.starter?.1:-.05)));if(chance(pr)){const old=S.salary;S.salary=Math.max(won(old+.1),won(old*R(106,120)/100));S.step='flow';S.next='shop';return show({eyebrow:`${S.year} 오프시즌`,title:'연봉 협상 성공',body:`<p>${esc(tn())}이(가) 요구를 받아들였다. 연봉이 ${old}억에서 ${S.salary}억으로 올랐다.</p>`})}mind(-R(1,2));S.step='flow';S.next='shop';return show({eyebrow:`${S.year} 오프시즌`,title:'연봉 협상 결렬',body:'<p>구단이 난색을 보였다. 기존 조건으로 계약을 이어간다.</p>'})}
   else if(id!=='stay')return takeOffer(id,'shop');
   return GO.shop();
  }
@@ -1262,14 +1297,18 @@ function draw(){
  const tok=++RIFT_TOK;
  const wonSets=c.timeline.filter(e=>e.mp&&e.mp.ev==='nexus'),RS=riftNew(S.m?S.m.a-wonSets.filter(e=>e.mp.ok).length:0,S.m?S.m.b-wonSets.filter(e=>!e.mp.ok).length:0);
  const SC={a:RS.sa,b:RS.sb};
- const paint=()=>{if(c.rift&&$('rift'))$('rift').innerHTML=`<div class="rift-score"><span>${esc(S.m.my)}</span><b>${SC.a} : ${SC.b}</b><span>${esc(S.m.op)}</span></div><div class="rift-map" id="riftmap">${riftSvg(RS)}</div><p class="dim rift-cap"><i class="rb"></i>우리(블루) <i class="rr"></i>상대(레드)</p>`};paint();
- const add=(e,anim)=>{const p=document.createElement('p');p.className=e.k||'';p.textContent=e.t;$('feed').prepend(p);while($('feed').children.length>5)$('feed').lastChild.remove();
-  if(e.mp){if(anim&&e.mp.ev==='nexus'&&c.rift&&$('riftmap')){$('riftmap').insertAdjacentHTML('beforeend',riftAnim(e.mp));setTimeout(()=>{if(tok!==RIFT_TOK)return;riftApply(RS,e.mp);paint();setTimeout(()=>{if(tok!==RIFT_TOK)return;SC.a=RS.sa;SC.b=RS.sb;paint()},900)},2600)}else{riftApply(RS,e.mp);SC.a=RS.sa;SC.b=RS.sb;paint()}}};
+ const paint=()=>{if(c.rift&&$('rift'))$('rift').innerHTML=`<div class="rift-score"><span>${esc(S.m.my)}</span><b>${SC.a} : ${SC.b}</b><span>${esc(S.m.op)}</span></div><div class="rift-map" id="riftmap">${riftSvg(RS)}</div><p class="dim rift-cap">우리는 <b>${RS.side==='B'?'블루':'레드'} 진영</b> · 금색 테두리가 우리 기지</p>`};paint();
+ const txt=e=>{const p=document.createElement('p');p.className=e.k||'';p.textContent=e.t;$('feed').prepend(p);while($('feed').children.length>5)$('feed').lastChild.remove()};
+ const add=(e,anim)=>{
+  /* 넥서스 연출: 기지가 부서진 다음에 승패 문구와 점수가 나온다 */
+  if(anim&&e.mp&&e.mp.ev==='nexus'&&c.rift&&$('riftmap')){$('riftmap').insertAdjacentHTML('beforeend',riftAnim(e.mp,RS.side));setTimeout(()=>{if(tok!==RIFT_TOK)return;riftApply(RS,e.mp);paint();txt(e);setTimeout(()=>{if(tok!==RIFT_TOK)return;SC.a=RS.sa;SC.b=RS.sb;paint()},650)},2200);return}
+  txt(e);
+  if(e.mp){riftApply(RS,e.mp);SC.a=RS.sa;SC.b=RS.sb;paint()}};
  const bar=(n,ms)=>{const b=$('prog').firstChild;b.style.transition=ms?`width ${ms}ms linear`:'none';b.style.width=(n/c.timeline.length*100)+'%'};
  if(!live){c.timeline.forEach(e=>add(e));bar(c.timeline.length,0);return}
  let i=0;const finish=()=>{c.seen=true;save();draw()};
  $('skip').onclick=finish;
- const delay=e=>e&&e.mp&&e.mp.ev==='nexus'&&c.rift?3800:e&&(e.k==='win'||e.k==='lose'||e.k==='ev')?R(850,1250):R(520,880);
+ const delay=e=>e&&e.mp&&e.mp.ev==='nexus'&&c.rift?3200:e&&(e.k==='win'||e.k==='lose'||e.k==='ev')?R(600,850):R(380,600);
  const step=()=>{if(i>=c.timeline.length)return finish();const e=c.timeline[i],d=delay(e);add(e,true);i++;bar(i,d);timer=setTimeout(step,d)};
  timer=setTimeout(step,250);
 }
