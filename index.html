@@ -1064,25 +1064,31 @@ function army(){S.step='army';show({eyebrow:'병역',title:'입영 통지서',bo
 const TROPHY=[['아시안게임 금',k=>k==='아시안게임 금메달','#f4c152'],['월즈',k=>k==='월즈 우승','#f4c152'],['MSI',k=>k==='MSI 우승','#4cc9f0'],['EWC',k=>k==='EWC 우승','#b79cff'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 우승','#ff6b6b'],['리그 우승',isLeague,'#dfe6f5'],['컵 우승',isCup,'#e0915a']];
 const kdaOf=c=>c.g?((c.k+c.a)/Math.max(1,c.d)).toFixed(2):0;
 /* 직접 그린 트로피: 실제 우승 트로피의 실루엣과 색을 따라 그린다 */
-/* 도트 트로피: 왼쪽 절반만 적고 좌우로 뒤집어 완성한다. 월즈는 다섯 손잡이 소환사의 컵, EWC는 삼각 격자 몸통에 야자 줄기와 왕관 얹은 지구본, LCK는 별과 독수리 날개와 나선 */
-const TPAL={S:'#eef2fa',m:'#aeb9cf',d:'#6f7d99',G:'#f1c24a',g:'#b8841f',Y:'#fbe8a0',B:'#4cc9f0',b:'#1f6fb0',R:'#e0453f',r:'#8a2f3a',W:'#ffffff',O:'#e8a064',o:'#a85f2a',L:'#3a6bd8',E:'#d63a4a',K:'#26335a'};
+/* 도트 트로피: 참고 사진을 따라 그린다. 왼쪽 절반만 적고 좌우로 뒤집어 완성한다(EWC는 직접 생성) */
+const TPAL={S:'#eef2fa',m:'#aeb9cf',d:'#6f7d99',G:'#f1c24a',g:'#b8841f',Y:'#fbe8a0',B:'#4cc9f0',b:'#1f6fb0',R:'#e0453f',r:'#8a2f3a',W:'#ffffff',O:'#e8a064',o:'#a85f2a',L:'#3a6bd8',E:'#d63a4a',K:'#26335a',C:'#d3dae8',c:'#8791ab',N:'#2a3fd0',n:'#8aa0ff',D:'#454b5e',P:'#e9e4d6',Z:'#12121a',z:'#2c2c3a',p:'#c9a85a'};
+function ewcRows(){const g=Array.from({length:28},()=>Array(20).fill('.')),set=(x,y,c)=>{if(x>=0&&x<20&&y>=0&&y<28)g[y][x]=c};
+ for(let y=0;y<20;y++)for(let x=0;x<20;x++){const d=Math.hypot(x-9.5,y-9.5);if(d<=9.6&&d>7.7)set(x,y,x+y<13?'Y':x+y>25?'g':'G');else if(d<=5.9&&d>4.7)set(x,y,x+y<13?'Y':x+y>25?'g':'G')}
+ for(let y=6;y<=13;y++){const h=Math.round((y-5)*.75);for(let x=Math.round(9.5-h);x<=Math.round(9.5+h-1);x++)set(x,y,y===13||x===Math.round(9.5-h)?'Y':'G')}
+ for(let y=15;y<=19;y++){const h=5+(y-15)*.9;for(let x=0;x<20;x++)if(Math.abs(x-9.5)<=h)set(x,y,(x+y)%4===0?'p':'P')}
+ for(let y=20;y<=26;y++)for(let x=1;x<19;x++)set(x,y,y===20?'m':y===26?'d':x<3||x>16?'d':'S');
+ for(let y=21;y<=25;y++){const h=y-20;for(let x=0;x<20;x++)if(Math.abs(x-9.5)<=h*.7&&y<=24)set(x,y,'G')}
+ return g.map(r=>r.join(''))}
 const TPX={
- worlds:['S..m...S','S..m...S','.S.m...S','.S..m..S','..S.m.BS','..S..mBS','...S.mBS','....SmBS','....GGGG','.....mSS','.....mSS','.....mSS','.....mSS','.....GGG','....mSSS','...mSSSS','..mmmSSS','..GGGGGG','..gggggg'],
- msi:['.mSSSSSS','.SSSSSSS','mSSSSSBB','mSSSSBBB','m.SSSBBB','.mSSSSBB','..mSSSSB','...mSSSS','....mSSS','.....mSS','.....mSS','....mSSS','...mSSSS','..LLLLLL','..KKKKKK'],
- ewc:['..G..G.G','..GGGGGG','....mSSS','...mSSSS','...mSSSS','....mSSS','.GGGGGGG','GSGSGSGS','.SGSGSGS','.GSGSGSG','..GSGSGS','..SGSGSG','...GSGSG','....GSGS','.....GSG','......Sg','......gS','......Sg','.....GGG','..GGGGGG','..gggggg'],
- first:['...RRRRR','..RR....','.RR.....','.RR.....','.RR.....','..RR....','...RRRRr','......SS','.....mSS','.....mSS','....mSSS','....mSSS','...mSSSS','..mmmmmm','..rrrrrr','..rrrrrr'],
- lck:['.......G','......GY','GGGGGGYY','.GGGGGYY','..GGGGYG','...GGGGG','..G.GGGG','GG.mSSSS','.GGmSdSS','..GGSdSS','...GSdSS','....SdSS','....SdSS','....SdSS','...mSSdS','...mSdSS','...mSSdS','....SSSS','...mSSSS','..GGGGGG','..gggggg'],
+ worlds:['.........C','.N.....CCC','.CC..C.CCC','CCCCCCCCCN','CcCCCCCCNn','CcCCCNCCNN','.CcCCCCCCC','.CcCCCCCDC','..CcCCCCCC','...CcCCCDC','....CcCCCC','.....CCCCC','......CCCD','.......CCC','.......cCC','......CcCC','.....CCCCC','.......cCC','.......CCC','.....CCcCC','...CCCCCCC','..CcCCCCCC','.CCCNNCCCC','CcCCNnCCCC','cCCCCCCCCC','DDDDDDDDDD'],
+ first:['.........Y','........YY','......YYYG','..GGYYGGGY','...GGGYGGG','.....GGZGG','.....GZZZG','......ZZGZ','.....ZZZZZ','.....ZZzZZ','....ZZZzZZ','....ZZZZZZ','...ZZZzZZZ','...ZZZZZGZ','..ZZGZZZGZ','..ZGZZZGZZ','.ZGZGZGZGZ','.GZGGZGZGG','GGGGGGGGGG','SSSSSSSSSS','SSSSSSSSSS','mmmmmmmmmm'],
+ lck:['S.SmS.SmSS','SmSSmSSmSS','SmSSmSSmSS','.SmSSmSSDD','.SmSSmSDDD','..SmSSmSDS','..SmSSmSSS','...SmSSmSS','....SmSSmS','.....SmSSm','......SmSS','......SmSm','.......SSm','.....mSSSS','....SSSSSS','..DdDdDdDd','..DdDdDdDd','..DdDdDWWd','..DdDdWWWW','..DdDdDdDd','..DdDdDdDd','..DdDdDdDd'],
+ msi:['......GGGG','....GGYYGG','...GYYGGgG','...GYGGgGG','...GGGGGgG','...GgGGGGG','....GGggGG','.....GGGGG','......GGgG','.......GgG','.......GGg','.......YGg','.......YGg','.......GYg','.......GGg','.......GGg','.......GGg','......GGGg','.....YYYYY','.....GoGoG','.....GGoGo','....GGGGGG','...GGYGGGg','..gggggggg','..KKKKKKKK'],
  league:['.mSSSSSS','.SSSSSSS','mSSSSSSS','m.LLLLLL','m.RRRRRR','.mSSSSSS','..mSSSSS','...mSSSS','....mSSS','.....mSS','.....mSS','....mSSS','...mSSSS','..dddddd','..KKKKKK'],
  cup:['.oOOOOOO','.OOOOOOO','oOOYOOOO','o.OYOOOO','o.OOOOOO','.oOOOOOO','..oOOOOO','...oOOOO','....oOOO','.....oOO','.....oOO','....ooOO','...ooOOO','..oooooo','..KKKKKK']};
-function pixSvg(rows,full,h){const H=24,half=rows.map(r=>r),pad=H-half.length;let o='';
- half.forEach((r,y)=>{const R=full?r:r+[...r].reverse().join('');[...R].forEach((ch,x)=>{if(ch!=='.')o+=`<rect x="${x}" y="${y+pad}" width="1.02" height="1.02" fill="${TPAL[ch]}"/>`})});
- return`<svg viewBox="0 0 16 24" height="${h}" width="${Math.round(h*16/24)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
+function pixSvg(rows,full,h){const H=28;let o='';const pad=H-rows.length;
+ rows.forEach((r,y)=>{const R=full?r:r.padStart(10,'.')+[...r.padStart(10,'.')].reverse().join('');[...R].forEach((ch,x)=>{if(ch!=='.')o+=`<rect x="${x}" y="${y+pad}" width="1.02" height="1.02" fill="${TPAL[ch]}"/>`})});
+ return`<svg viewBox="0 0 20 28" height="${h}" width="${Math.round(h*20/28)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
 function medalSvg(h){let o='';const cx=7.5,cy=15.5;
  const rib=['....EEE..LLL....','.....EEELLL.....','......EELL......'];rib.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')o+=`<rect x="${x}" y="${y+4}" width="1.02" height="1.02" fill="${TPAL[ch]}"/>`}));
  for(let y=7;y<24;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-cx,y-cy);if(d<=7.4){const c=d>6.2?TPAL.g:d>4.3?TPAL.G:d>3.3?TPAL.g:TPAL.Y;o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`}}
  return`<svg viewBox="0 0 16 24" height="${h}" width="${Math.round(h*16/24)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
 function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':k==='LCK 우승'?'lck':isLeague(k)?'league':isCup(k)?'cup':'league'}
-function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):pixSvg(TPX[t],0,h)}
+function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):t==='ewc'?pixSvg(ewcRows(),1,h):pixSvg(TPX[t],0,h)}
 function cupSvg(col){return trophySvg('LCK 우승',48)}
 function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
  return`<div class="twall"><div class="tav">${avatar(S.av,110)}</div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
