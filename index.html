@@ -349,7 +349,7 @@ function issueCard(sc){S.step='scandal';S.sc=SCANDAL.indexOf(sc);
 /* 'm:멘탈|f:팬%|댓글…' 형식의 선택 결과 */
 /* 보호: 법무 대응팀이 있으면 피해를 막고, 없으면 상담사가 멘탈 하락을 절반으로 줄인다 */
 function protect(dm,df){let note='';if(dm<0||df<0){if(S.shield>0){S.shield--;dm=Math.max(0,dm);df=Math.max(0,df);note='<p><b>홍보·법무 대응 사용</b> 소속사가 빠르게 수습해 피해를 막았다.</p>'}else if(S.counsel&&dm<0){dm=Math.min(-1,Math.ceil(dm/2));dm=Math.max(dm,-99);note='<p><b>개인 상담사</b>와 이야기하며 충격을 덜 받았다.</p>'}}return[dm,df,note]}
-function outcome(code,prot){const[m,f,...c]=code.split('|');let dm=+m.slice(2)+R(-6,5),df=+f.slice(2)+R(-9,7),pn='';if(prot){[dm,df,pn]=protect(dm,df)}mind(dm);S.fans=Math.max(0,Math.round(S.fans*(1+df/100)));
+function outcome(code,prot){const[m,f,...c]=code.split('|');let dm=+m.slice(2)+(prot?R(-2,3):R(-6,5)),df=+f.slice(2)+R(-9,7),pn='';if(prot){dm=Math.max(-2,dm);[dm,df,pn]=protect(dm,df)}mind(dm);S.fans=Math.max(0,Math.round(S.fans*(1+df/100)));
  const mood=dm+df/3>=2?'여론이 우호적으로 흘렀다.':dm+df/3<=-3?'여론이 크게 나빠졌다.':'여론이 갈렸다.';
  return`${pn}<p>${mood}</p><p>멘탈 ${dm>0?'+':''}${dm} · 팬 ${df>0?'+':''}${df}%</p>${talk(c)}${collapse()}`}
 /* 어떤 선택이든 운이 개입한다 */
