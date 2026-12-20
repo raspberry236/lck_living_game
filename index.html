@@ -33,7 +33,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 .rift-hero,.rift-foe{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-85%)}
 .rift-hero,.rift-foe{width:8%;aspect-ratio:1}.go-tr{animation:heroRun 1s ease-in-out forwards}.go-bl{animation:foeRun 1s ease-in-out forwards}
 .rift-hero b,.rift-foe b{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font:700 12px var(--body);color:#0b0c16;animation:heroHit .22s steps(2) 1.05s 3}
-.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.boing{transform-box:fill-box;transform-origin:50% 100%;animation:boing 1.1s ease-in-out infinite}@keyframes boing{0%,100%{transform:scale(1.05,.93)}40%{transform:scale(.95,1.07) translateY(-.5px)}60%{transform:scale(.97,1.05) translateY(-.4px)}80%{transform:scale(1.06,.92)}}.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.6s steps(1) infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}.shk{animation:shk .12s steps(2) 6}@keyframes shk{50%{transform:translate(.3px,-.3px)}}.spk{animation:spk .8s ease-out forwards}@keyframes spk{0%{opacity:1}100%{opacity:0}}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
+.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.boing{transform-box:fill-box;transform-origin:50% 100%;animation:boing 1.1s ease-in-out infinite}@keyframes boing{0%,100%{transform:scale(1.05,.93)}40%{transform:scale(.95,1.07) translateY(-.5px)}60%{transform:scale(.97,1.05) translateY(-.4px)}80%{transform:scale(1.06,.92)}}.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.6s steps(1) infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}.die{transform-box:fill-box;transform-origin:50% 100%;animation:die 1s ease-in forwards}@keyframes die{0%{transform:scale(1)}18%{transform:scale(1.14,.86)}40%{transform:scale(.9,1.1) rotate(-8deg)}70%{transform:scale(1.04,.7) rotate(6deg)}100%{transform:scale(.8,.55)}}.puf{animation:puf .9s ease-out forwards}@keyframes puf{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--px),var(--py))}}.shk{animation:shk .12s steps(2) 6}@keyframes shk{50%{transform:translate(.3px,-.3px)}}.spk{animation:spk .8s ease-out forwards}@keyframes spk{0%{opacity:1}100%{opacity:0}}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
 @keyframes heroRun{0%{left:42%;top:62%}100%{left:82.5%;top:19%}}
 @keyframes foeRun{0%{left:58%;top:38%}100%{left:17%;top:81%}}
 @keyframes heroHit{50%{transform:translate(3px,-3px) rotate(8deg)}}
@@ -41,7 +41,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 @keyframes riftFlash{50%{opacity:.9}}
 .rift-boom{position:absolute;z-index:4;width:0;height:0}.rift-boom i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;opacity:0;animation:riftBoom .8s ease-out 1.3s forwards}
 @keyframes riftBoom{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl,.shk,.spk,.boing,.blink{animation:none}}
+@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl,.shk,.spk,.boing,.blink,.die,.puf{animation:none}}
 .rift-score{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;gap:8px;padding:6px 10px;background:var(--panel2,#141b31);font-size:13px}.rift-score b{font-size:20px;color:var(--gold)}.rift-score span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rift-cap{margin:0;padding:4px 8px;text-align:center;font-size:11.5px}.rift-cap i{display:inline-block;width:9px;height:9px;margin:0 4px 0 6px;vertical-align:-1px}.rift-cap .rb{background:#5aa9ff}.rift-cap .rr{background:#ff5a6e}
 .prog{height:12px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none!important}}
@@ -74,7 +74,7 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 summary{cursor:pointer;font-family:var(--disp)}
 .talk li{border-bottom:1px solid var(--line);padding:6px 0}.talk li span{min-width:0}.talk small{display:block;color:var(--dim)}.talk b{color:var(--gold);font-size:12px;white-space:nowrap}
 span.title{border:1px solid var(--gold);border-radius:99px;display:inline-block}.titles{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.title{font-size:12px;padding:1px 8px;border-color:var(--gold);color:var(--gold);background:none}
-.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
+.twall{display:flex;align-items:flex-end;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(#0d1428,#162044);border:1px solid #2a3560}.tav{flex:none}.tcase{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;align-content:flex-end;min-width:0;flex:1;border-bottom:3px solid #6b4a2a;padding-bottom:2px}.tr{display:inline-flex}.tlist summary{cursor:pointer;color:var(--dim);margin:8px 0}.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
 .fate{position:relative;overflow:hidden;margin:8px 0;padding:14px 0;text-align:center;border-radius:4px;border:1px solid #2a2a2a;background:#000}
 .fate::before{content:'';position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:220px 26px 0 1px #fff,126px 13px 0 0px #fff,85px 18px 0 1px #fff,14px 35px 0 1px #fff,142px 22px 0 0px #fff,222px 38px 0 0px #fff,72px 48px 0 1px #fff,241px 53px 0 1px #fff,211px 29px 0 0px #fff,254px 44px 0 0px #fff,105px 8px 0 0px #fff,91px 11px 0 0px #fff,60px 4px 0 1px #fff,282px 10px 0 0px #fff,44px 17px 0 1px #fff,84px 44px 0 0px #fff,316px 27px 0 0px #fff,67px 35px 0 0px #fff,255px 23px 0 0px #fff,60px 51px 0 0px #fff,253px 48px 0 0px #fff,113px 37px 0 0px #fff,286px 5px 0 1px #fff,337px 9px 0 1px #fff,273px 27px 0 0px #fff,122px 38px 0 1px #fff,333px 18px 0 1px #fff,130px 56px 0 0px #fff,110px 37px 0 0px #fff,22px 5px 0 0px #fff,140px 16px 0 1px #fff,236px 55px 0 1px #fff,194px 9px 0 0px #fff,124px 34px 0 0px #fff;animation:twk 3.2s ease-in-out infinite alternate}
 .fate b{position:relative;font:400 1.05rem var(--disp);color:#fff;text-shadow:0 0 6px #fff8}
@@ -238,7 +238,9 @@ function record(wins,losses){
 const NICK=['협곡지박령','새벽솔랭러','바론먹고퇴근','와드장인','직관러','롤알못아님','정글차이','칼바람시민','LCK10년차','미니언막타'];
 function community(rank){
  const me=esc(S.name),t=tn(),w=S.half.won,a=S.half.aw;let pool;
- if(w.includes('월즈 우승'))pool=[`${me} 월즈 우승이라니 나 지금 울어`,`${t} 팬으로 살길 잘했다 진짜`,`오늘부터 ${t}의 ${me}가 아니라 협곡의 ${me}다`,'스킨 뭐 고를지 벌써 궁금함','이건 평생 돌려볼 시즌'];
+ const wfail=S.status==='lck'&&S.wPlay===S.year&&!w.includes('월즈 우승'),wfin=wfail&&S.wFin===S.year;
+ if(wfail)pool=wfin?[`${t} 또 결승에서 무너졌다 ${me} 책임이 크다`,`결승만 가면 작아지는 ${me}`,`월즈 결승에서 ${me} 존재감이 없었다`,`준우승은 아무 의미 없다 ${me}는 우승해야 했다`,'결승 무대에서 이런 경기력이 나오나','올해도 월즈는 남의 잔치였다','다 와놓고 마지막에 놓쳤다 속이 탄다',`${me} 결정적인 순간에 또 실수했다`]:[`${t} 월즈에서 뭐 했냐 ${me} 포함 다 실망이다`,`${me} 월즈에서 이름값을 못 했다`,'국제대회만 나가면 왜 이러냐','월즈 가서 이런 경기력이면 안 가는 게 낫다','리그에서만 잘하면 뭐하냐 월즈에서 보여줘야지',`${t} 팬인 게 부끄러운 하루였다`,'월즈 탈락이라니 올해 농사 망했다',`${me} 국제무대 멘탈 문제 있다`];
+ else if(w.includes('월즈 우승'))pool=[`${me} 월즈 우승이라니 나 지금 울어`,`${t} 팬으로 살길 잘했다 진짜`,`오늘부터 ${t}의 ${me}가 아니라 협곡의 ${me}다`,'스킨 뭐 고를지 벌써 궁금함','이건 평생 돌려볼 시즌'];
  else if(w.length)pool=[`${w[w.length-1]} 가즈아아 ${me} 폼 미쳤다`,`${t} 팬이라 행복하다`,`${me} 우승 인터뷰 또 보는 중`,'이 기세면 월즈도 노려볼 만함'];
  else if(S.status==='cl')pool=[`CL 보는 사람? ${me} 물건임`,`${me} 언제 콜업함?`,'아직 어리니까 지켜보자','솔랭에서 만났는데 진짜 잘하더라'];
  else if(!S.starter)pool=[`${me} 선발로 좀 써주세요 감독님`,`벤치에서 ${me}가 제일 열심히 하더라`,'벤치에 두기엔 아까운데','식스맨도 팀이다','다음 시즌엔 기회 오겠지'];
@@ -247,8 +249,8 @@ function community(rank){
  else pool=[`${t} 팬 그만두고 싶은데 못 그만둠`,`${me} 혼자 힘으로는 한계가 있다`,`${me}만 고군분투하더라`,'스토브리그에 전부 바꿔야 함','다음 시즌에는 웃자 제발'];
  const extra=[...(a.length?[`${a[0]} 받을 만했다 인정`]:[]),...(S.age<=18?['이 나이에 저 플레이가 된다고?']:[]),...(S.age>=27?[`${me} 아직 현역인 게 감동`]:[]),...(S.tenure>=4?[`${me}는 이제 ${t} 그 자체`]:[])];
  const exp=T().filter(v=>v>T()[S.team]).length+1,under=S.status==='lck'&&!w.includes('월즈 우승')&&rank-exp>=3;
- const list=[...pool].sort(()=>Math.random()-.5);if(under){const u=UNDER(me,t).sort(()=>Math.random()-.5);list.unshift(...u.slice(0,2));list.push(...u.slice(2,5))}list.push(...extra.sort(()=>Math.random()-.5).slice(0,2));if(!w.length&&!(S.starter&&rank<=3))list.push(...[...NEG].sort(()=>Math.random()-.5).slice(0,3));list.push(...[...GEN].sort(()=>Math.random()-.5).slice(0,7+(S.fans>100000?2:0)));
- return talk(list);
+ const list=[...pool].sort(()=>Math.random()-.5);if(under){const u=UNDER(me,t).sort(()=>Math.random()-.5);list.unshift(...u.slice(0,2));list.push(...u.slice(2,5))}list.push(...extra.sort(()=>Math.random()-.5).slice(0,2));if(wfail)list.push(...[...NEG].sort(()=>Math.random()-.5).slice(0,3));else if(!w.length&&!(S.starter&&rank<=3))list.push(...[...NEG].sort(()=>Math.random()-.5).slice(0,3));list.push(...[...GEN].sort(()=>Math.random()-.5).slice(0,wfail?0:7+(S.fans>100000?2:0)));
+ return talk(list,wfail);
 }
 
 NICK.push('마우스놓은손','탑라인스토커','와드좀사라','월즈가고싶다','새벽응원단','내일도직관','치킨먹으며관전','롤드컵시청자','팬카페눈팅','클립수집가','교전각재는중','한타구경꾼','밴픽분석가','정글차이','서폿은신이다','솔랭강등러','탑솔러지망생','응원단장','뉴비팬','밴픽충','집관러','오늘도직관','협곡의아침','로그인했다','눈팅러');
@@ -267,9 +269,9 @@ FRIENDS['세린아나'].push('중계 보다가 소리 질렀다','오늘 경기 
 const NEG=['오늘 경기력 보고 실망했다','이 성적에 연봉이 맞냐','이럴 거면 왜 올라왔냐','집중력이 없어 보인다','중요한 순간마다 사라진다','솔랭 열심히 하면 뭐하냐 대회에서 못하는데','팬들 속 터지게 하는 데 재능 있다','코치진은 뭐 하는 거냐','같은 실수가 또 반복된다','기대했던 내가 문제다','이 경기력이면 로스터 교체해야 한다','오늘도 시청 후회 중','팬 하라고 해놓고 경기를 이렇게 하면 어쩌자는 거냐','연습 때는 잘한다더니 실전은 왜 이러냐','매번 다음 시즌 타령 이제 지겹다','해설도 말을 잃은 경기였다','하이라이트에 나올 장면이 하나도 없다','응원가 부르다가 목소리 잠겼다 이게 뭐냐','이 정도면 팬서비스가 아니라 팬 고문이다','스크림 때 보여준 건 다 어디 갔냐','내 시간 돌려줘 두 시간 날렸다','월급 루팡이라는 말이 나올 만하다'];
 const UNDER=(me,t)=>[`${t} 전력이면 이 성적은 말이 안 된다`,`${t} 이 로스터로 이 순위가 맞냐`,`전력은 상위권인데 성적은 하위권 아니냐`,`${me} 포함해서 다들 몸값을 못 하고 있다`,`체급이 아깝다 이 팀이 왜 이러냐`,`${t} 이 전력으로 이 성적이면 감독 책임이다`,`이 체급으로 플옵도 못 가면 팬들 뭐가 되냐`,`${me} 몸값 대비 성적이 너무 아쉽다`,`${t} 선수들 이름값 다 어디 갔냐`,`전력 분석에서는 우승 후보였는데 지금 뭐하는 거냐`];
 const UPSET=(t,op)=>[`${op}한테 지는 건 진짜 아니다`,`전력이 훨씬 위인데 ${op}한테 왜 지냐`,`${t} 체급이 아깝다 ${op} 상대로 이러면 안 된다`,`${op}한테 지고 우승 후보라고 할 수 있냐`,`이건 전력 문제가 아니라 정신력 문제다`,`${op}한테 이렇게 지면 팬들 얼굴을 어떻게 보냐`];
-function talk(list){const names=[...NICK].sort(()=>Math.random()-.5);list=[...list.slice(0,2),pick(list.slice(2))];
+function talk(list,noFr){const names=[...NICK].sort(()=>Math.random()-.5);list=[...list.slice(0,2),pick(list.slice(2))];
  /* 이스터에그: 친구들이 가끔 댓글을 단다 (50%, 가끔 두 명) */
- if(chance(.5)){const fr=Object.keys(FRIENDS).sort(()=>Math.random()-.5).slice(0,chance(.2)?2:1),ids=[...list.keys()].sort(()=>Math.random()-.5);
+ if(!noFr&&chance(.5)){const fr=Object.keys(FRIENDS).sort(()=>Math.random()-.5).slice(0,chance(.2)?2:1),ids=[...list.keys()].sort(()=>Math.random()-.5);
   fr.forEach((f,k)=>{const j=ids[k];names[j]=f;list[j]=pick(FRIENDS[f])})}
  return`<h3>커뮤니티 반응</h3><ul class="talk">${list.map((x,i)=>`<li><span><small>${names[i]}</small>${x}</span><b>▲ ${R(5,S.fans>100000?900:200)}</b></li>`).join('')}</ul>`}
 const SOLO=n=>['또 혼자 튀다가 던졌다 팀플은 어디 갔냐','독단적인 플레이로 경기 말아먹은 거 인정하자','그 타이밍에 왜 혼자 들어가냐 진짜','팀원들 표정 봤냐 저건 답이 없다','안전하게 갔으면 이겼을 경기였다','캐리 욕심 때문에 팀이 무너졌다','혼자 영웅 되려다 다 같이 졌다','콜 무시하고 들어간 게 제일 큰 패착','실력 있어도 저런 플레이는 못 감싸준다','오늘은 변명이 안 된다 팬 입장에서도 화난다','또 크랙 플레이 병이 도졌다','그건 크랙이 아니라 객기다','팀 합 맞추자고 몇 번을 말했냐','저 판단에 박수 치던 사람들 다 어디 갔냐','하이라이트 노리다 로우라이트 찍었다','맞는 선택 한번 하는 게 그렇게 어렵냐','솔로 캐리는 이긴 다음에나 인정해준다','쓸데없는 도전에 팀원만 죽어난다','팬으로서 한숨밖에 안 나온다',...(S.m&&S.m.crackPlay?[`${S.m.crackPlay} 시도 자체가 무리수였다`,`${S.m.crackPlay} 하려다 경기 끝났다 진짜`,`왜 하필 그 상황에서 ${S.m.crackPlay} 시도냐`,`${S.m.crackPlay} 성공률 몇 퍼라고 생각하고 간 거냐`]:[])].sort(()=>Math.random()-.5).slice(0,6);
@@ -545,7 +547,7 @@ const GO={
   const q=at==='GF'||at==='LF'||S.rank34<=4||chance(.35);const lg=S.po.log||[];S.po.log=[];
   if(q){if(!lg.length||at==='GF')return GO.worlds();S.step='flow';S.next='worlds';return show({eyebrow:`${S.year} ${S.lg} 플레이오프`,title:'월즈 티켓을 확보했다',timeline:lg,body:'<p>플레이오프 여정은 여기까지다. 월즈에 출전한다.</p>'})}
   S.step='flow';S.next='yearEnd';show({eyebrow:`${S.year} 월즈 선발`,title:'월즈 티켓을 놓쳤다',timeline:lg.length?lg:undefined,body:'<p>올해의 여정은 여기까지다.</p>'})},
- worlds(){S.seen=[];buildWq();const tl=[{t:'월드 챔피언십에 출전한다. 스위스 스테이지 시작.',k:'ev'}];
+ worlds(){S.seen=[];S.wPlay=S.year;buildWq();const tl=[{t:'월드 챔피언십에 출전한다. 스위스 스테이지 시작.',k:'ev'}];
   S.wp=S.st[5]>=75?0:Math.min(4,Math.ceil((75-S.st[5])/5));
   tl.push({t:S.wp?`중압감에 멘탈이 흔들린다. 능력치가 -${S.wp} 감소한 채 월즈를 치른다.`:S.st[5]>=90?'큰 무대에서도 흔들리지 않는 강철 멘탈.':'멘탈은 안정적이다. 월즈 무대에 선다.',k:'ev'});let w=0,l=0;
   while(w<3&&l<3){const o=intlOpp(w+l>0,1);S.seen.push(o.n);const ok=chance(wp(myPower(),o.s));ok?w++:l++;record(ok?1:0,ok?0:1);tl.push({t:`스위스 vs ${o.n} ${ok?'승':'패'} (${w}-${l})`,k:ok?'win':'lose'});if((w+l)%2===0)tl.push(flavor())}
@@ -555,7 +557,7 @@ const GO={
  sf(){match('월즈','4강',intlOpp(1,1,1),0,'wf','yearEnd')},
  wf(){match('월즈','결승',intlOpp(1,1,1),1,'yearEnd','yearEnd')},
  yearEnd(){
-  S.wp=0;const o=ovr();const d=S.age<=19?R(1,2):S.age<=22?R(0,1):S.age<=23?0:S.age<cliff()?-(chance(.35)?1:0):-R(3,5);
+  S.wp=0;const o=ovr();const d=S.age<=19?R(1,2):S.age<=22?R(0,1):S.age<=23?0:S.age<=26?-1:S.age<=28?-2:S.age<=31?-4:-8;
   bumpAll(S.starter?d:d-1);const exp=experience();wear();if(S.wrist>=4){bump(0,-4);S.wrist-=2}if(S.back>=4){bump(2,-3);bump(3,-2);S.back-=2}const broke=collapse();S.drop=0;
   const fanUp=seasonFans(S.rank34);const one=tenureUp();S.money+=S.salary;
   const c=S.cur;S.seasons.push(Object.assign({y:S.year,team:tn(),pay:S.salary,two:S.curTwo},c));
@@ -629,7 +631,7 @@ const GO={
   const bt=buddyTeam();const offers=[...home,...away];if(bt&&chance(.8)&&!offers.some(x=>x.lg===bt.lg&&x.i===bt.i))offers.unshift(bt);const opts=[];S.pay={};
   if(S.status==='lck'&&(S.trophies.some(t=>t.k==='월즈 우승'&&t.y===S.year)||need>=T()[S.team]-10-tierAdj()))offerSet(S.lg,S.team,'재계약',1,true).forEach(x=>opts.push(x));
   else if(S.status==='cl'&&(S.academy||ovr()>=T()[S.team]-12)){const o=offer(S.lg,S.team,'1군 주전 경쟁 도전 · 재계약',1,{role:'comp',renew:true});if(S.academy)o.sub='아카데미 계약 종료 시 단 한 번 주어지는 기회 · '+o.sub;opts.push(o)}
-  if(S.lifer&&(S.lifeForced||0)<2&&!opts.some(x=>String(x.id).endsWith(':r'))){S.lifeForced=(S.lifeForced||0)+1;const o=offer(S.lg,S.team,'종신 선언 · '+(S.status==='cl'?'2군 ':'')+'재계약',.6,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
+  if(S.lifer&&(S.lifeForced||0)<1&&!opts.some(x=>String(x.id).endsWith(':r'))){S.lifeForced=(S.lifeForced||0)+1;const o=offer(S.lg,S.team,'종신 선언 · '+(S.status==='cl'?'2군 ':'')+'재계약',.6,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='종신 선언을 기억한 구단의 제안 · '+o.sub;opts.unshift(o)}
   if(S.stakeOffer&&S.stakeTeam===tn()&&!opts.some(x=>String(x.id).endsWith(':r'))){S.stakeOffer=0;const o=offer(S.lg,S.team,'지분 보유 구단 · '+(S.status==='cl'?'2군 ':'')+'재계약',.8,{role:S.status==='cl'?'cl':roleFor(S.lg,S.team),renew:true});o.sub='지분을 가진 구단주의 제안 · '+o.sub;opts.unshift(o)}else if(S.stakeOffer&&opts.some(x=>String(x.id).endsWith(':r')))S.stakeOffer=0;
   offers.forEach(x=>offerSet(x.lg,x.i,x.lg==='LCK'?'이적':x.lg+' 진출').forEach(o=>opts.push(o)));
   S.noRenew=!opts.some(x=>String(x.id).endsWith(':r'));
@@ -708,7 +710,7 @@ const PICKS=[{id:'f0',label:'시그니처 픽으로 캐리',sub:'피지컬·라�
 const CTRY={LCK:'한국',LPL:'중국',LEC:'유럽',LCS:'북미',LCP:'동남아·오세아니아',CBLOL:'브라질'};
 function seedTag(name,mine){
  const intl=['월즈','MSI','퍼스트 스탠드','EWC'].includes(S.m.comp);if(!intl)return'';
- if(S.m.comp==='퍼스트 스탠드'){for(const k in LG){if(!LG[k].some(t=>t[0]===name))continue;const si=S.fs&&S.fs.seeds?S.fs.seeds.findIndex(t=>t.n===name):-1;return`<div class="dim seed">${CTRY[k]}(${k}) · ${si>=0?(si+1)+'시드':'지역 대표'}</div>`}return'<div class="dim seed">타 지역 초청팀</div>'}
+ if(S.m.comp==='퍼스트 스탠드'){for(const k in LG){if(!LG[k].some(t=>t[0]===name))continue;const si=S.fs&&S.fs.seeds?S.fs.seeds.findIndex(t=>t.n===name):-1;return`<div class="dim seed">${CTRY[k]}(${k}) · 1시드</div>`}return'<div class="dim seed">타 지역 초청팀</div>'}
  for(const k in LG){const i=LG[k].findIndex(t=>t[0]===name);if(i<0)continue;
   const r=[...S.str[k]].map((v,x)=>[v,x]).sort((a,b)=>b[1]-a[1]||0).sort((a,b)=>b[0]-a[0]).findIndex(x=>x[1]===i)+1;
   const cap=S.m.comp==='월즈'?{LCK:4,LPL:4,LEC:3,LCS:2,LCP:2,CBLOL:1}[k]:S.m.comp==='MSI'?2:S.m.comp==='EWC'?4:5;
@@ -791,20 +793,22 @@ function riftSvg(st){
   else{o+=sq(x-.5,y-.25,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y,2.5,'#0b0c16')+sq(x,y+.5,2,dk(col))+sq(x,y+.25,2,col)+sq(x+.5,y-.5,1,col)+sq(x+.75,y-.25,.5,'#fff')+sq(x+.25,y+.75,.5,dk(col))+sq(x+1.25,y+.75,.5,dk(col))}});
  /* 귀여운 바론과 드래곤: 살아 있으면 눈을 뜨고, 잡히면 눈을 감고 흐려지며 잡은 팀 깃발이 꽂힌다 */
  const SPR={
-  d:{rows:['..MMLLLMMM..','.MMHHMMHHMM.','.MNBLBBBBNM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMCBBBBBBCMM','MNMZBZZBZMNM','.MMNMMMMNMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
-     c:{M:'#b9b2d6',N:'#9d94c4',L:'#dcd6ee',H:'#f3eefa',B:'#6c6aa6',E:'#5fe6e6',e:'#ffffff',Z:'#5fe6e6',C:'#c98ab8',S:'#8ab0dc',s:'#6d93c4',b:'#524f8c',T:'#2a4fa8',O:'#241f45'}},
-  b:{rows:['.V.MMLLMMM.V.'.slice(0,12),'.MMHHMMHHMM.','.MNBLBBBBNM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMCBBBBBBCMM','MNMZBZZBZMNM','.MMNMMMMNMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
-     c:{M:'#c58ae6',N:'#a468cc',L:'#e6c4f6',H:'#f6e6b4',B:'#5a2f8c',E:'#ff6ad8',e:'#ffffff',Z:'#ff6ad8',C:'#ff8ac0',S:'#8a4cc0',s:'#6e38a4',b:'#43216e',T:'#e23fc0',V:'#ff6ad8',O:'#1d0f33'}}};
- SPR.b.rows[0]='VV.MLLLMM.VV';
- /* 뽀잉뽀잉: 몸 전체가 늘었다 줄었다 하고, 눈은 가끔 깜빡인다. 잡힌 뒤에는 멈춘다 */
- const spr=(kind,cx,cy,who,hot,steal)=>{const sp=SPR[kind],cs=.6,R=sp.rows,x0=cx-3.6,y0=cy-3.6,filled=(x,y)=>y>=0&&y<R.length&&x>=0&&x<12&&R[y][x]!=='.',px=(rx,ry,c)=>sq(x0+rx*cs,y0+ry*cs,cs,c);let g='',eg='';
-  for(let ry=-1;ry<=R.length;ry++)for(let rx=-1;rx<=12;rx++){if(filled(rx,ry))continue;if(filled(rx-1,ry)||filled(rx+1,ry)||filled(rx,ry-1)||filled(rx,ry+1))g+=px(rx,ry,sp.c.O)}
-  R.forEach((r,ry)=>{[...r].forEach((ch,rx)=>{if(ch==='.')return;const eye=ch==='E'||ch==='e';if(eye&&who){g+=px(rx,ry,ry===3?sp.c.B:sp.c.O);return}if(eye)eg+=px(rx,ry,sp.c[ch]);else g+=px(rx,ry,sp.c[ch])})});
+  d:{rows:['..H........H..','.HH........HH.','.HHBBBBBBBBHH.','W.BBLLBBLLBB.W','WWBEEBBBBEEBWW','WWBEKBBBBKEBWW','WWBBBBNNBBBBWW','WLWBZGZZGZBWLW','.WLWBBBBBBWLW.','..WWBSSSSBWW..','..WBSsSSsSBW..','...BSSSSSSB...','..TTB....BTT..','.TTT......TTT.'],
+     c:{B:'#4e7cc0',L:'#a8c8f4',N:'#2d4a86',W:'#8a6cd0',E:'#5fe6e6',K:'#102040',Z:'#ff7a8a',G:'#ffffff',S:'#cfe3ff',s:'#a9c4ea',H:'#f5ecc0',T:'#2a4fa8',O:'#18224a'}},
+  b:{rows:['..H........H..','..HH......HH..','..HHDDDDDDHH..','.DDPPPPPPPPDD.','DPPPLLPPLLPPPD','DPPVWPPPPWVPPD','DPPPPPPPPPPPPD','DDPWWWWWWWWPDD','.DPVVVVVVVVPD.','.DPWVWVVWVWPD.','HDDPPPVVPPPDDH','HHDDPPVVPPDDHH','HH.DDPPPPDD.HH','.H.DDDD..DDDD.'],
+     c:{D:'#2b2064',P:'#4d3da0',L:'#7f6ad8',V:'#ff4fd8',W:'#ffffff',H:'#dccdf2',O:'#120a2e'}}};
+ /* 뽀잉뽀잉: 몸 전체가 늘었다 줄었다 하고, 눈은 가끔 깜빡인다. 잡히면 쓰러지는 모션 뒤 흐려진다 */
+ const spr=(kind,cx,cy,who,hot,steal)=>{const sp=SPR[kind],cs=.55,R=sp.rows,N=R.length,x0=cx-7*cs,y0=cy-7*cs,filled=(x,y)=>y>=0&&y<N&&x>=0&&x<14&&R[y][x]!=='.',px=(rx,ry,c)=>sq(x0+rx*cs,y0+ry*cs,cs,c);let g='',eg='';
+  const eyeCh=kind==='d'?'EK':'VW',eyeRows=kind==='d'?[4,5]:[5];
+  for(let ry=-1;ry<=N;ry++)for(let rx=-1;rx<=14;rx++){if(filled(rx,ry))continue;if(filled(rx-1,ry)||filled(rx+1,ry)||filled(rx,ry-1)||filled(rx,ry+1))g+=px(rx,ry,sp.c.O)}
+  R.forEach((r,ry)=>{[...r].forEach((ch,rx)=>{if(ch==='.')return;const eye=eyeRows.includes(ry)&&eyeCh.includes(ch)&&(rx>=3&&rx<=5||rx>=8&&rx<=10);
+    const col=ch==='E'?'#5fe6e6':sp.c[ch];if(eye&&who){g+=px(rx,ry,sp.c.O);return}if(eye)eg+=px(rx,ry,col);else g+=px(rx,ry,col)})});
   const dl=kind==='b'?0:-.5;
   if(!who)g=`<g class="boing" style="animation-delay:${dl}s">${g}<g class="blink" style="animation-delay:${dl*3}s">${eg}</g></g>`;
-  else g=`<g opacity=".55">${g}</g>`+sq(cx-.3,y0-2.4,.6,'#0b0c16')+sq(cx,y0-2.4,1.8,'#0b0c16')+sq(cx+.3,y0-2.1,1.2,who==='mine'?mc:fc);
+  else{const dead=`<g opacity=".55">${g}</g>`+sq(cx-.3,y0-2.4,.6,'#0b0c16')+sq(cx,y0-2.4,1.8,'#0b0c16')+sq(cx+.3,y0-2.1,1.2,who==='mine'?mc:fc);g=hot?`<g class="die">${dead}</g>`:dead}
   if(hot)g=`<g class="shk">${g}</g>`;
-  if(steal)g+=[0,1,2,3,4,5,6,7].map(k=>{const a=k/8*6.283;return`<rect class="spk" x="${cx+Math.cos(a)*5-.25}" y="${cy+Math.sin(a)*5-.25}" width=".5" height=".5" fill="#ffe27a"/>`}).join('');
+  if(hot&&who)g+=[0,1,2,3,4,5].map(k=>{const a=k/6*6.283+.4;return`<rect class="puf" x="${cx+Math.cos(a)*1.5-.3}" y="${cy+Math.sin(a)*1.5-.3}" width=".6" height=".6" fill="#fff" style="--px:${(Math.cos(a)*3.5).toFixed(1)}px;--py:${(Math.sin(a)*3.5).toFixed(1)}px"/>`}).join('');
+  if(steal)g+=[0,1,2,3,4,5,6,7].map(k=>{const a=k/8*6.283;return`<rect class="spk" x="${cx+Math.cos(a)*5.2-.25}" y="${cy+Math.sin(a)*5.2-.25}" width=".5" height=".5" fill="#ffe27a"/>`}).join('');
   return g};
  o+=spr('b',10.5,10.5,st.bd,st.hit==='b',st.hit==='b'&&st.steal)+spr('d',28.5,28.5,st.dd,st.hit==='d',st.hit==='d'&&st.steal);
  tw(mine,st.tb,mc,st.fl&&st.fl.m,1);tw(foe,st.tr,fc,st.fl&&st.fl.f,0);
@@ -905,7 +909,7 @@ function endMatch(tl){
   const knock=m.comp==='월즈'||m.comp==='EWC';
   const over=m.nat?(m.round==='결승'||m.round==='동메달 결정전'):m.ib?(m.isFinal||(!won&&ibOut(S.ib.cur[0]))):m.comp.endsWith(' 플레이오프')?(m.isFinal||(!won&&!BR[S.po.node].l)):knock?(m.isFinal||!won):true;
   const top=Math.max(...T());if(m.isFinal&&!won&&!m.nat&&T()[S.team]>=top-3)S.interview=true;
-  if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈')S.yr.w=1;else if(m.comp.endsWith(' 플레이오프'))S.yr.l=1}
+  if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈'){S.yr.w=1;S.wFin=S.year}else if(m.comp.endsWith(' 플레이오프'))S.yr.l=1}
   if(won&&m.crackWin&&!m.nat)body+=talk([...SOLOWIN(),...[...GEN].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(!won&&m.crackFail&&!m.nat)body+=talk([...SOLO(),...[...NEG].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(over)body+=react(m.nat?'아시안게임':m.comp,won&&(m.isFinal||m.nat)?'win':m.isFinal?'final':'out',{n:m.op,s:m.s});
@@ -1011,7 +1015,7 @@ function transferNews(from,to,k){
 function moveCard(html,then){if(!html)return then==='half2'?plan(2):GO.shop();S.step='moved';S.after=then;show({eyebrow:`${S.year} ${S.mvTitle==='로스터 확정'?'계약 결과':'이적 발표'}`,title:S.mvTitle||'팬들의 반응',body:html})}
 /* 24세 이전, 한 팀에서 3년 이상: 종신 인터뷰 */
 function lifeAsk(){
- if(S.status!=='lck'||S.age>=24||S.tenure<3||S.lifeAsked||S.lifer)return false;
+ if(S.status!=='lck'||S.age>=24||S.tenure<5||S.lifeAsked||S.lifer)return false;
  S.lifeAsked=true;S.step='life';
  show({eyebrow:`${S.year} 시즌 인터뷰`,title:'이 팀과 끝까지 가실 건가요?',body:`<p>${tn()}에서만 ${S.tenure}년째. 어린 나이에 팀의 얼굴이 됐다. 기자가 마지막 질문을 던진다.</p><p class="dim">종신을 선언하면 팬은 열광하지만, 나중에 팀을 떠나면 후폭풍이 크다.</p>`,
   opts:[{id:'l0',label:'"이 팀에서 은퇴하겠습니다"',sub:'종신 선언'},{id:'l1',label:'"지금은 우승에만 집중하겠습니다"'},{id:'l2',label:'"미래는 아무도 모르죠"'}]});
@@ -1059,9 +1063,29 @@ function army(){S.step='army';show({eyebrow:'병역',title:'입영 통지서',bo
 /* ───── 은퇴: 커리어 회상 ───── */
 const TROPHY=[['아시안게임 금',k=>k==='아시안게임 금메달','#f4c152'],['월즈',k=>k==='월즈 우승','#f4c152'],['MSI',k=>k==='MSI 우승','#4cc9f0'],['EWC',k=>k==='EWC 우승','#b79cff'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 우승','#ff6b6b'],['리그 우승',isLeague,'#dfe6f5'],['컵 우승',isCup,'#e0915a']];
 const kdaOf=c=>c.g?((c.k+c.a)/Math.max(1,c.d)).toFixed(2):0;
-/* 직접 그린 트로피 */
-function cupSvg(col){return`<svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path fill="${col}" d="M10 4h20v12c0 7-4 12-8 13v7h6v4H12v-4h6v-7c-4-1-8-6-8-13z"/><path fill="none" stroke="${col}" stroke-width="3" d="M10 8H4c0 8 3 11 8 11M30 8h6c0 8-3 11-8 11"/><rect fill="${col}" x="9" y="42" width="22" height="4"/></svg>`}
-function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>{const t=TROPHY.find(y=>y[1](x.k));return`<figure>${cupSvg(t?t[2]:'#dfe6f5')}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`}).join('')}</div>`}
+/* 직접 그린 트로피: 실제 우승 트로피의 실루엣과 색을 따라 그린다 */
+const TSVG={
+ /* 소환사의 컵: 은빛 잔 위로 금빛 왕관 가시, 푸른 보석 */
+ worlds:`<path fill="#d8a93a" d="M6 6L4 -1l7 5 4-7 5 7 5-7 4 7 7-5-2 7z"/><path fill="#e6ecf6" d="M7 6h26c0 15-5 24-13 28C12 30 7 21 7 6z"/><path fill="#fff" opacity=".6" d="M11 9h4c0 9 1 17 4 22-6-3-8-10-8-22z"/><path fill="#aab6cc" d="M26 9h4c-1 10-4 18-9 23 4-5 5-14 5-23z"/><circle cx="20" cy="17" r="3.4" fill="#4cc9f0"/><circle cx="19" cy="16" r="1" fill="#fff"/><rect x="18" y="34" width="4" height="14" fill="#c9a23a"/><rect x="13" y="47" width="14" height="4" fill="#d8a93a"/><rect x="9" y="51" width="22" height="5" fill="#b8892a"/>`,
+ /* MSI: 푸른 수정이 박힌 은빛 잔과 양 손잡이 */
+ msi:`<path fill="none" stroke="#9fb0c8" stroke-width="3" d="M8 9H3c0 9 3 13 8 14M32 9h5c0 9-3 13-8 14"/><path fill="#dfe8f4" d="M7 4h26v11c0 9-5 15-13 17C12 30 7 24 7 15z"/><path fill="#fff" opacity=".55" d="M11 7h4v10c0 5 2 9 4 12-5-2-8-7-8-14z"/><path fill="#4cc9f0" d="M20 8l5 7-5 9-5-9z"/><path fill="#c8f1ff" d="M20 8l2.5 7H20z"/><rect x="18" y="32" width="4" height="12" fill="#9fb0c8"/><rect x="11" y="44" width="18" height="4" fill="#dfe8f4"/><rect x="8" y="48" width="24" height="6" fill="#3a6f94"/>`,
+ /* EWC: 금빛 컵을 격자 무늬 링이 감싸는 모양 */
+ ewc:`<path fill="#f1c24a" d="M9 4h22l-3 18c-1 6-4 9-8 10-4-1-7-4-8-10z"/><path fill="#fbe39a" opacity=".7" d="M12 6h4l1 16c0 4 1 7 3 9-4-1-6-4-7-9z"/><ellipse cx="20" cy="5" rx="11" ry="3" fill="#b79cff"/><ellipse cx="20" cy="5" rx="8" ry="1.6" fill="#3b2a78"/><path fill="none" stroke="#b79cff" stroke-width="2" d="M10 14l20 8M30 14L10 22"/><rect x="18" y="32" width="4" height="10" fill="#d49b22"/><path fill="#d49b22" d="M10 46h20l2 8H8z"/><rect x="13" y="42" width="14" height="4" fill="#f1c24a"/>`,
+ /* 퍼스트 스탠드: 붉은 고리를 받친 은빛 기둥 */
+ first:`<circle cx="20" cy="14" r="10" fill="none" stroke="#ff6b6b" stroke-width="4"/><circle cx="20" cy="14" r="10" fill="none" stroke="#fff" stroke-width="1" opacity=".5" stroke-dasharray="6 50"/><path fill="#e6ecf6" d="M16 24h8l2 20h-12z"/><path fill="#fff" opacity=".5" d="M17 25h2l-.5 18H16z"/><rect x="11" y="44" width="18" height="4" fill="#9fb0c8"/><rect x="8" y="48" width="24" height="6" fill="#8a2f3a"/>`,
+ /* 리그 우승: 양 손잡이의 큰 은빛 잔과 푸른 띠 */
+ league:`<path fill="none" stroke="#b8c4d8" stroke-width="3" d="M9 8H3c0 8 3 12 8 13M31 8h6c0 8-3 12-8 13"/><path fill="#eef2fa" d="M8 4h24v12c0 8-4 13-9 15v5h6v4H11v-4h6v-5c-5-2-9-7-9-15z"/><path fill="#fff" opacity=".6" d="M12 7h4v10c0 4 1 7 3 10-5-2-7-6-7-12z"/><rect x="8" y="12" width="24" height="4" fill="#3a6bd8"/><rect x="8" y="16" width="24" height="1.6" fill="#e0453f"/><rect x="10" y="44" width="20" height="4" fill="#b8c4d8"/><rect x="8" y="48" width="24" height="6" fill="#26335a"/>`,
+ /* 컵 대회: 구릿빛 금잔 */
+ cup:`<path fill="none" stroke="#c97a3a" stroke-width="3" d="M9 9H4c0 7 3 10 7 11M31 9h5c0 7-3 10-7 11"/><path fill="#e8a064" d="M9 6h22v10c0 7-4 11-9 12v6h5v4H13v-4h5v-6c-5-1-9-5-9-12z"/><path fill="#fff" opacity=".4" d="M12 8h4v8c0 4 1 7 3 9-5-1-7-5-7-10z"/><rect x="11" y="42" width="18" height="5" fill="#c97a3a"/><rect x="8" y="47" width="24" height="5" fill="#6b3b1e"/>`,
+ /* 아시안게임 금메달 */
+ gold:`<path fill="#d63a4a" d="M12 0h6l4 14h-6z"/><path fill="#2a5bd7" d="M28 0h-6l-4 14h6z"/><circle cx="20" cy="31" r="15" fill="#e0a82a"/><circle cx="20" cy="31" r="12" fill="#f6d35a"/><circle cx="20" cy="31" r="8" fill="none" stroke="#e0a82a" stroke-width="2"/><path fill="#fff" opacity=".6" d="M11 27a10 10 0 0 1 7-7l-1 3a7 7 0 0 0-5 5z"/>`};
+function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':isLeague(k)?'league':isCup(k)?'cup':'league'}
+function trophySvg(k,h){const t=TSVG[trophyKind(k)];return`<svg viewBox="0 -4 40 62" height="${h}" width="${Math.round(h*40/62)}" aria-hidden="true">${t}</svg>`}
+function cupSvg(col){return trophySvg('리그 우승',48)}
+/* 은퇴 화면: 내 캐릭터 옆에 모든 트로피를 늘어놓는다. 많으면 크기를 줄인다 */
+function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
+ return`<div class="twall"><div class="tav">${avatar(S.av,110)}</div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
+function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>`<figure>${trophySvg(x.k,48)}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`).join('')}</div>`}
 const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
 function cab(items){return`<div class="cab">${items.map(([l,n])=>`<div class="${n?'':'zero'}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
 /* 연차, 이력, 팬 수에 맞춘 헌정 다큐 제목. 팬이 많을수록 희귀한 표현 */
@@ -1087,9 +1111,9 @@ function retire(){
  const tl=years.map(y=>{const hs=S.hist.filter(h=>h.y===y);const got=[...S.trophies,...S.awards].filter(x=>x.y===y).map(x=>x.k);return{t:`${y} · ${S.age-(S.year-y)}세 · ${hs.length?hs[hs.length-1].team:tn()} · ${got.join(', ')||'묵묵히 뛴 해'}`,k:got.length?'ev':''}});
  const dc=docu(score,years.length);
  S.done=`[솔랭에서 월즈까지] ${full()} (${POS[S.pos]}) ${dc.title} (${dc.rar}) ${score}점\n월즈 ${t('월즈 우승')} · MSI ${t('MSI 우승')} · 리그 우승 ${n(isLeague)} · 파이널 MVP ${fm}\n올프로 퍼스트 ${ap('퍼스트')} · 세컨드 ${ap('세컨드')} · 서드 ${ap('서드')}`;
- const best=TROPHY.find(x=>n(x[1])),top=`<div class="cheer ret">${avatar(S.av,110)}</div>`;
+ const best=TROPHY.find(x=>n(x[1])),top=trophyWall();
  const body=`${top}<div class="docu"><span class="tag">${dc.rar} 칭호</span><p>${dc.line}</p><p class="dim">${S.age}세에 은퇴하기까지 ${years.length}시즌. ${fmt(S.fans)}의 팬이 그의 이름을 불렀다.</p></div><p>${g[1]}</p>${S.titles.length?`<div>${tags(S.titles)}</div>`:''}<p>커리어 평가 ${g[0]} · 점수 <b>${score}</b> · 누적 잔액 ${won(S.money)}억 원 · 팬 ${fmt(S.fans)}</p>
- <h3>트로피 진열장 (${S.trophies.length}개)</h3>${shelf()}${cab(TROPHY.map(x=>[x[0],n(x[1])]))}
+ <h3>트로피 (${S.trophies.length}개)</h3>${cab(TROPHY.map(x=>[x[0],n(x[1])]))}<details class="tlist"><summary>연도별 트로피 목록</summary>${shelf()}</details>
  <h3>통산 기록</h3>${cab([['1군 세트',S.kda.g],['2군 세트',S.two],['승률 %',S.kda.g?Math.round(S.kda.w/S.kda.g*100):0],['KDA',kdaOf(S.kda)],['킬',S.kda.k],['데스',S.kda.d],['어시스트',S.kda.a],['POG',S.kda.pog],['펜타킬',S.kda.penta]])}
  <h3>파이널 MVP ${fm}회</h3>${cab(FMVP.map(x=>[x[0],m(x[1])]))}
  <h3>정규 시즌</h3>${cab([['MVP',a('정규 시즌 MVP')],['올프로 퍼스트',ap('퍼스트')],['올프로 세컨드',ap('세컨드')],['올프로 서드',ap('서드')],['올해의 루키',a('올해의 루키')],['AG 은·동',S.medals.length]])}<p class="dim">${S.served?'병역을 마치고 커리어를 이어갔다.':S.exempt?'아시안게임 금메달로 병역 특례를 받았다.':''}</p>`;
