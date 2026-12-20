@@ -33,7 +33,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 .rift-hero,.rift-foe{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-85%)}
 .rift-hero,.rift-foe{width:8%;aspect-ratio:1}.go-tr{animation:heroRun 1s ease-in-out forwards}.go-bl{animation:foeRun 1s ease-in-out forwards}
 .rift-hero b,.rift-foe b{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font:700 12px var(--body);color:#0b0c16;animation:heroHit .22s steps(2) 1.05s 3}
-.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.shk{animation:shk .12s steps(2) 6}@keyframes shk{50%{transform:translate(.3px,-.3px)}}.spk{animation:spk .8s ease-out forwards}@keyframes spk{0%{opacity:1}100%{opacity:0}}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
+.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.boing{transform-box:fill-box;transform-origin:50% 100%;animation:boing 1.1s ease-in-out infinite}@keyframes boing{0%,100%{transform:scale(1.05,.93)}40%{transform:scale(.95,1.07) translateY(-.5px)}60%{transform:scale(.97,1.05) translateY(-.4px)}80%{transform:scale(1.06,.92)}}.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.6s steps(1) infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}.shk{animation:shk .12s steps(2) 6}@keyframes shk{50%{transform:translate(.3px,-.3px)}}.spk{animation:spk .8s ease-out forwards}@keyframes spk{0%{opacity:1}100%{opacity:0}}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
 @keyframes heroRun{0%{left:42%;top:62%}100%{left:82.5%;top:19%}}
 @keyframes foeRun{0%{left:58%;top:38%}100%{left:17%;top:81%}}
 @keyframes heroHit{50%{transform:translate(3px,-3px) rotate(8deg)}}
@@ -41,7 +41,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 @keyframes riftFlash{50%{opacity:.9}}
 .rift-boom{position:absolute;z-index:4;width:0;height:0}.rift-boom i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;opacity:0;animation:riftBoom .8s ease-out 1.3s forwards}
 @keyframes riftBoom{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl,.shk,.spk{animation:none}}
+@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl,.shk,.spk,.boing,.blink{animation:none}}
 .rift-score{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;gap:8px;padding:6px 10px;background:var(--panel2,#141b31);font-size:13px}.rift-score b{font-size:20px;color:var(--gold)}.rift-score span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rift-cap{margin:0;padding:4px 8px;text-align:center;font-size:11.5px}.rift-cap i{display:inline-block;width:9px;height:9px;margin:0 4px 0 6px;vertical-align:-1px}.rift-cap .rb{background:#5aa9ff}.rift-cap .rr{background:#ff5a6e}
 .prog{height:12px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none!important}}
@@ -778,17 +778,20 @@ function riftSvg(st){
   else{o+=sq(x-.5,y-.25,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y,2.5,'#0b0c16')+sq(x,y+.5,2,dk(col))+sq(x,y+.25,2,col)+sq(x+.5,y-.5,1,col)+sq(x+.75,y-.25,.5,'#fff')+sq(x+.25,y+.75,.5,dk(col))+sq(x+1.25,y+.75,.5,dk(col))}});
  /* 귀여운 바론과 드래곤: 살아 있으면 눈을 뜨고, 잡히면 눈을 감고 흐려지며 잡은 팀 깃발이 꽂힌다 */
  const SPR={
-  d:{rows:['..MMMMMMMM..','.MMHHMMHHMM.','.MMBBBBBBMM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMBBBBBBBBMM','MMMZBZZBZMMM','.MMMMMMMMMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
-     c:{M:'#b9b2d6',H:'#efe9f7',B:'#6c6aa6',E:'#5fe6e6',e:'#ffffff',Z:'#5fe6e6',S:'#8ab0dc',s:'#6d93c4',b:'#524f8c',T:'#2a4fa8',O:'#241f45'}},
-  b:{rows:['.V.MMMMMM.V.','.MMHHMMHHMM.','.MMBBBBBBMM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMBBBBBBBBMM','MMMZBZZBZMMM','.MMMMMMMMMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
-     c:{M:'#c58ae6',H:'#f6e6b4',B:'#5a2f8c',E:'#ff6ad8',e:'#ffffff',Z:'#ff6ad8',S:'#8a4cc0',s:'#6e38a4',b:'#43216e',T:'#e23fc0',V:'#ff6ad8',O:'#1d0f33'}}};
- const spr=(kind,cx,cy,who,hot,steal)=>{const sp=SPR[kind];let g='';const x0=cx-3,y0=cy-3,R=sp.rows,filled=(x,y)=>y>=0&&y<R.length&&x>=0&&x<12&&R[y][x]!=='.';
-  /* 외곽선 */
-  for(let ry=-1;ry<=R.length;ry++)for(let rx=-1;rx<=12;rx++){if(filled(rx,ry))continue;if(filled(rx-1,ry)||filled(rx+1,ry)||filled(rx,ry-1)||filled(rx,ry+1))g+=sq(x0+rx*.5,y0+ry*.5,.5,sp.c.O)}
-  R.forEach((r,ry)=>{[...r].forEach((ch,rx)=>{if(ch==='.')return;let c=sp.c[ch];if(who&&(ch==='E'||ch==='e'))c=ry===3?sp.c.B:sp.c.O;g+=sq(x0+rx*.5,y0+ry*.5,.5,c)})});
-  if(who){const fcol=who==='mine'?mc:fc;g=`<g opacity=".55">${g}</g>`+sq(cx-.25,y0-2,.5,'#0b0c16')+sq(cx,y0-2,1.5,'#0b0c16')+sq(cx+.25,y0-1.75,1,fcol)}
+  d:{rows:['..MMLLLMMM..','.MMHHMMHHMM.','.MNBLBBBBNM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMCBBBBBBCMM','MNMZBZZBZMNM','.MMNMMMMNMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
+     c:{M:'#b9b2d6',N:'#9d94c4',L:'#dcd6ee',H:'#f3eefa',B:'#6c6aa6',E:'#5fe6e6',e:'#ffffff',Z:'#5fe6e6',C:'#c98ab8',S:'#8ab0dc',s:'#6d93c4',b:'#524f8c',T:'#2a4fa8',O:'#241f45'}},
+  b:{rows:['.V.MMLLMMM.V.'.slice(0,12),'.MMHHMMHHMM.','.MNBLBBBBNM.','MMBEEBBEEBMM','MMBeEBBEeBMM','MMCBBBBBBCMM','MNMZBZZBZMNM','.MMNMMMMNMM.','BbMSsSSsSMbB','.BBSsSSsSBB.','.BBBSSSSBBB.','TTBB....BBTT'],
+     c:{M:'#c58ae6',N:'#a468cc',L:'#e6c4f6',H:'#f6e6b4',B:'#5a2f8c',E:'#ff6ad8',e:'#ffffff',Z:'#ff6ad8',C:'#ff8ac0',S:'#8a4cc0',s:'#6e38a4',b:'#43216e',T:'#e23fc0',V:'#ff6ad8',O:'#1d0f33'}}};
+ SPR.b.rows[0]='VV.MLLLMM.VV';
+ /* 뽀잉뽀잉: 몸 전체가 늘었다 줄었다 하고, 눈은 가끔 깜빡인다. 잡힌 뒤에는 멈춘다 */
+ const spr=(kind,cx,cy,who,hot,steal)=>{const sp=SPR[kind],cs=.6,R=sp.rows,x0=cx-3.6,y0=cy-3.6,filled=(x,y)=>y>=0&&y<R.length&&x>=0&&x<12&&R[y][x]!=='.',px=(rx,ry,c)=>sq(x0+rx*cs,y0+ry*cs,cs,c);let g='',eg='';
+  for(let ry=-1;ry<=R.length;ry++)for(let rx=-1;rx<=12;rx++){if(filled(rx,ry))continue;if(filled(rx-1,ry)||filled(rx+1,ry)||filled(rx,ry-1)||filled(rx,ry+1))g+=px(rx,ry,sp.c.O)}
+  R.forEach((r,ry)=>{[...r].forEach((ch,rx)=>{if(ch==='.')return;const eye=ch==='E'||ch==='e';if(eye&&who){g+=px(rx,ry,ry===3?sp.c.B:sp.c.O);return}if(eye)eg+=px(rx,ry,sp.c[ch]);else g+=px(rx,ry,sp.c[ch])})});
+  const dl=kind==='b'?0:-.5;
+  if(!who)g=`<g class="boing" style="animation-delay:${dl}s">${g}<g class="blink" style="animation-delay:${dl*3}s">${eg}</g></g>`;
+  else g=`<g opacity=".55">${g}</g>`+sq(cx-.3,y0-2.4,.6,'#0b0c16')+sq(cx,y0-2.4,1.8,'#0b0c16')+sq(cx+.3,y0-2.1,1.2,who==='mine'?mc:fc);
   if(hot)g=`<g class="shk">${g}</g>`;
-  if(steal)g+=[0,1,2,3,4,5,6,7].map(k=>{const a=k/8*6.283;return`<rect class="spk" x="${cx+Math.cos(a)*4.4-.25}" y="${cy+Math.sin(a)*4.4-.25}" width=".5" height=".5" fill="#ffe27a"/>`}).join('');
+  if(steal)g+=[0,1,2,3,4,5,6,7].map(k=>{const a=k/8*6.283;return`<rect class="spk" x="${cx+Math.cos(a)*5-.25}" y="${cy+Math.sin(a)*5-.25}" width=".5" height=".5" fill="#ffe27a"/>`}).join('');
   return g};
  o+=spr('b',10.5,10.5,st.bd,st.hit==='b',st.hit==='b'&&st.steal)+spr('d',28.5,28.5,st.dd,st.hit==='d',st.hit==='d'&&st.steal);
  tw(mine,st.tb,mc,st.fl&&st.fl.m,1);tw(foe,st.tr,fc,st.fl&&st.fl.f,0);
