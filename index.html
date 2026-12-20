@@ -718,18 +718,37 @@ const CLUTCH=[['바론을 상대가 치고 있다','바론 스틸'],['상대가 
 const RN=40;let RIFT_BG='';
 function riftBg(){
  if(RIFT_BG)return RIFT_BG;
- const col=(x,y)=>{
-  const d=(a,b)=>Math.hypot(x+.5-a,y+.5-b);
-  if(d(4.5,35.5)<6.2)return(x+y)%2?'#2a4f8f':'#25488a';
-  if(d(35.5,4.5)<6.2)return(x+y)%2?'#8f2a3a':'#8a2535';
-  const mid=Math.abs(x+y-39)<=1,top=(x<=3&&y>=4&&y<=35)||(y<=3&&x>=4&&x<=35),bot=(y>=36&&x>=4)||(x>=36&&y<=35);
-  if(mid||top||bot)return'#b59a6a';
-  if(d(28.5,28.5)<3.4)return'#c9722a';
-  if(d(10.5,10.5)<3.4)return'#7b3fa0';
-  if(Math.abs(x-y)<=2)return'#3f7fc4';
-  return(x*7+y*13)%11===0?'#3b7347':(x+y)%2?'#2f5d3a':'#2d5736';
+ const N=RN*2,hs=(a,b)=>((a*73856093)^(b*19349663))>>>0,hv=(a,b)=>hs(a,b)%100;
+ const nz=(px,py)=>Math.sin(px*.37+1.2)+Math.sin(py*.43)+Math.sin((px+py)*.21)+Math.sin((px-py)*.29+2)+Math.sin(px*.11)*Math.cos(py*.13)*2;
+ const kind=[];
+ for(let py=0;py<N;py++){kind[py]=[];for(let px=0;px<N;px++){
+  const x=px/2,y=py/2,d=(a,b)=>Math.hypot(x+.25-a,y+.25-b);let k='grass';
+  const mid=Math.abs(x+y-39.5)<=1.6,top=(x<=3.4&&y>=4&&y<=36)||(y<=3.4&&x>=4&&x<=36),bot=(y>=36&&x>=4)||(x>=36&&y<=36);
+  const riv=Math.abs(x-y)<=2.4&&!(d(10.5,10.5)<3.9)&&!(d(28.5,28.5)<3.9);
+  if(d(4.5,35.5)<6.4)k='blue';else if(d(35.5,4.5)<6.4)k='red';
+  else if(mid||top||bot)k='lane';
+  else if(d(28.5,28.5)<3.6)k='drake';else if(d(10.5,10.5)<3.6)k='baron';
+  else if(d(28.5,28.5)<4.3||d(10.5,10.5)<4.3)k='pitrim';
+  else if(riv)k='river';
+  else{const v=nz(px,py)+nz(79-px,79-py);const mx=Math.abs(x+y-39.5);
+   if(v>2.7&&mx>3.2&&Math.abs(x-y)>3.6)k='wall';else if(v<-3.1&&mx>2.4)k='brush'}
+  kind[py][px]=k}}
+ const at=(px,py)=>kind[Math.max(0,Math.min(N-1,py))][Math.max(0,Math.min(N-1,px))];
+ const col=(px,py)=>{
+  const k=kind[py][px],h=hv(px,py),edge=at(px+1,py)!==k||at(px-1,py)!==k||at(px,py+1)!==k||at(px,py-1)!==k;
+  switch(k){
+   case'blue':{const t=(((px>>2)+(py>>2))&1);return edge?'#1d3a6e':t?'#2c5497':'#27498a'}
+   case'red':{const t=(((px>>2)+(py>>2))&1);return edge?'#6e1d2c':t?'#9a2e40':'#8a2536'}
+   case'lane':return edge?'#8c7650':h<9?'#c9b07c':h<18?'#a98f60':'#b59a6a';
+   case'river':return edge?'#2c639c':h<10?'#6aa6e0':h<20?'#3772b3':'#3f7fc4';
+   case'baron':return edge?'#3d1f57':h<12?'#9a5cc8':'#7b3fa0';
+   case'drake':return edge?'#8a4210':h<12?'#e8934a':'#c9722a';
+   case'pitrim':return h<50?'#3a3a44':'#2d2d36';
+   case'wall':return edge?'#141a16':h<25?'#3a4a40':'#2b3830';
+   case'brush':return h<30?'#1e6b3d':'#1a5c34';
+   default:return h<7?'#3b7a4a':h<14?'#2a5634':h<24?'#336a40':(px+py)&1?'#2f5d3a':'#2d5736'}
  };
- let o='';for(let y=0;y<RN;y++){let x=0;while(x<RN){const c=col(x,y);let n=1;while(x+n<RN&&col(x+n,y)===c)n++;o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}}
+ let o='';for(let py=0;py<N;py++){let px=0;while(px<N){const c=col(px,py);let n=1;while(px+n<N&&col(px+n,py)===c)n++;o+=`<rect x="${px/2}" y="${py/2}" width="${n/2}" height="0.5" fill="${c}"/>`;px+=n}}
  return RIFT_BG=o;
 }
 const RT_B=[[3,14],[25,36],[16,23],[3,22],[17,36],[12,27],[3,30],[10,36],[8,31]],RT_R=RT_B.map(([x,y])=>[38-x,38-y]);
@@ -752,12 +771,15 @@ function riftSvg(st){
  const B=st.side==='B',BL='#9fc8ff',RD='#ff9aa8',mc=B?BL:RD,fc=B?RD:BL,mine=B?RT_B:RT_R,foe=B?RT_R:RT_B;
  let o=riftBg();
  /* 포탑: 서 있으면 밝은 블록, 깨지면 갈라진 잔해로 남는다. 방금 깨진 포탑은 깜빡인다 */
+ const dk=c=>c===BL?'#4f7fb8':'#b85a6a';
  const tw=(list,broken,col,fl,gold)=>list.forEach(([x,y],i)=>{
-  if(i<broken){const hot=fl&&i>=fl[0]&&i<fl[1];const g=sq(x,y,1,'#4a3a3a')+sq(x+1,y+1,1,'#2b2323')+sq(x,y+1,.5,'#1a1414')+sq(x+1.5,y-.5,.5,'#6b5a5a')+sq(x-.5,y+1.5,.5,'#6b5a5a')+sq(x+1,y,.5,col)+(hot?`<rect class="hl" x="${x-.5}" y="${y-.5}" width="3" height="3" fill="#ffd27a"/>`:'');o+=g}
-  else o+=sq(x-.5,y-.5,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y-.25,2.5,'#0b0c16')+sq(x,y,2,col)});
+  if(i<broken){const hot=fl&&i>=fl[0]&&i<fl[1];o+=sq(x-.25,y+1.4,2.5,'#1a1414')+sq(x,y+.5,1,'#4a3a3a')+sq(x+1,y+1,1,'#2b2323')+sq(x+.25,y+1.25,.5,'#1a1414')+sq(x+1.5,y-.25,.5,'#6b5a5a')+sq(x-.5,y+1.75,.5,'#6b5a5a')+sq(x+1,y+.25,.5,col)+(hot?`<rect class="hl" x="${x-.5}" y="${y-.5}" width="3" height="3" fill="#ffd27a"/>`:'')}
+  else{o+=sq(x-.5,y-.25,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y,2.5,'#0b0c16')+sq(x,y+.5,2,dk(col))+sq(x,y+.25,2,col)+sq(x+.5,y-.5,1,col)+sq(x+.75,y-.25,.5,'#fff')+sq(x+.25,y+.75,.5,dk(col))+sq(x+1.25,y+.75,.5,dk(col))}});
  tw(mine,st.tb,mc,st.fl&&st.fl.m,1);tw(foe,st.tr,fc,st.fl&&st.fl.f,0);
  /* 넥서스: BL(3,34) 우상단 TR(34,3). 블루 진영이면 우리 넥서스가 좌하단 */
- const nx=(x,y,dead,col,att,gold)=>dead?sq(x,y,3,'#3a2f2f')+sq(x+1,y+1,1,att):sq(x-.5,y-.5,4,gold?'#f4c152':'#0b0c16')+sq(x-.25,y-.25,3.5,'#0b0c16')+sq(x,y,3,col)+sq(x+1,y+1,1,'#fff');
+ const nx=(x,y,dead,col,att,gold)=>{const cx=x+1.5,cy=y+1.5;
+  if(dead)return sq(x-.5,y-.5,4,'#1a1414')+sq(x,y+.5,1.5,'#4a3a3a')+sq(x+1.5,y+1,1.5,'#2b2323')+sq(x+1,y,.5,'#6b5a5a')+sq(x-.25,y+2.25,.5,'#6b5a5a')+sq(x+1.25,y+1.25,.5,att)+sq(x+2.25,y-.25,.5,'#6b5a5a');
+  return sq(x-.75,y-.75,4.5,gold?'#f4c152':'#0b0c16')+sq(x-.5,y-.5,4,'#0b0c16')+sq(x-.25,y-.25,3.5,col)+sq(x,y,3,'#0b0c16')+`<polygon points="${cx},${cy-1.5} ${cx+1.4},${cy} ${cx},${cy+1.5} ${cx-1.4},${cy}" fill="${col}"/><polygon points="${cx},${cy-.9} ${cx+.8},${cy} ${cx},${cy+.9} ${cx-.8},${cy}" fill="#fff"/>`};
  const mineXY=B?[3,34]:[34,3],foeXY=B?[34,3]:[3,34];
  o+=nx(mineXY[0],mineXY[1],st.end==='mine',mc,fc,1)+nx(foeXY[0],foeXY[1],st.end==='foe',fc,mc,0);
  return`<svg viewBox="0 0 ${RN} ${RN}" shape-rendering="crispEdges" role="img" aria-label="협곡 지도: 우리 ${B?'블루':'레드'} 진영 포탑 ${9-st.tb}개, 상대 포탑 ${9-st.tr}개">${o}</svg>`;
