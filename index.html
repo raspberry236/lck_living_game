@@ -1082,8 +1082,8 @@ const TPX={
  msi:['......GGGG','....GGYYGG','...GYYGGgG','...GYGGgGG','...GGGGGgG','...GgGGGGG','....GGggGG','.....GGGGG','......GGgG','.......GgG','.......GGg','.......YGg','.......YGg','.......GYg','.......GGg','.......GGg','.......GGg','......GGGg','.....YYYYY','.....GoGoG','.....GGoGo','....GGGGGG','...GGYGGGg','..gggggggg','..KKKKKKKK'],
  league:['.mSSSSSS','.SSSSSSS','mSSSSSSS','m.LLLLLL','m.RRRRRR','.mSSSSSS','..mSSSSS','...mSSSS','....mSSS','.....mSS','.....mSS','....mSSS','...mSSSS','..dddddd','..KKKKKK'],
  cup:['.oOOOOOO','.OOOOOOO','oOOYOOOO','o.OYOOOO','o.OOOOOO','.oOOOOOO','..oOOOOO','...oOOOO','....oOOO','.....oOO','.....oOO','....ooOO','...ooOOO','..oooooo','..KKKKKK']};
-const FIRSTROWS=['.......YYYYYYY......','........GYYYG.......','.........GYG........','..........G.........','....GG...GYYG...GG..','..gGGGGGGYYGGGGGGg..','...gGGGGGYYGGGGGg...','.....gGGGYYGGGg.....','.......gGYYGg.......','......GnnkkG........','......GnkkkG.G......','.......nkkkkG.......','.......nkkkkk.......','......nnkkkkkn......','.....nnkkGkkkkn.....','.....nkkkGGkkkk.....','....nnkkkkGkkkkk....','....nkkGkkkkGkkkk...','...nnkkGGkkkkGkkkk..','...nkkkkGkkkGGkkkk..','..nkGkkkkkGkkGkkkkk.','..nGGkkkGGkkkGGkkkk.','.GGGgkkGgGkkGgGGkkk.','WWWWWWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWWWWWW','wwwwwwwwwwwwwwwwwwww','dddddddddddddddddddd'];
-const FIRSTPAL={G:'#e8b84a',g:'#a87a1e',Y:'#fff0b0',k:'#14120f',n:'#322a24',W:'#f4f1ec',w:'#cfcac2',d:'#8b867e'};
+const FIRSTROWS=['.......YYY','........YY','.........Y','..GgGGGGGG','..gGYYGGGG','...gGYYGGG','....gGYYGG','....ggGYYG','.....gGGYY','......gGGG','.......gGG','........GY','........gG','........GY','.......gGY','.......gGG','.......GgY','.......gGG','......ggGG','......gGkG','.....ggkGk','.....gkGkk','....gkkkGk','....kGkkkG','....kkGkkk','.wwwwwwwww','.nnnnnnnnn','.nknknknkn'];
+const FIRSTPAL={Y:'#fff0b0',G:'#e0b050',g:'#8a6a2c',k:'#15120e',n:'#26221c',w:'#5a5248'};
 /* LCK 컵: 은빛 비틀린 잔, 양옆으로 솟은 뿔, 붉은 챔피언 리본, 짙은 홈 기둥 */
 function cupRows(){const W=20,H=28,g=Array.from({length:H},()=>Array(W).fill('.')),set=(x,y,c)=>{if(x>=0&&x<W&&y>=0&&y<H)g[y][x]=c},cx=9.5,bw=y=>y<=13?9.2-(y-3)*.46:4.6;
  [[0,2],[1,2],[1,3],[2,2],[2,3],[2,4]].forEach(([y,x])=>{set(x,y,'C');set(19-x,y,'C')});
@@ -1093,7 +1093,7 @@ function cupRows(){const W=20,H=28,g=Array.from({length:H},()=>Array(W).fill('.'
  for(let y=18;y<=19;y++){const w=4.5+(y-18)*1.5;for(let x=0;x<W;x++)if(Math.abs(x-cx)<=w)set(x,y,y===18?'c':'D')}
  for(let y=20;y<=27;y++)for(let x=2;x<18;x++)set(x,y,y===20?'C':(x%3===0?'D':'k'));
  [[8,22],[9,23],[10,24],[11,24],[12,23],[13,22],[9,25],[10,25]].forEach(([x,y])=>set(x,y,'h'));
- for(let y=3;y<=16;y++){const xl=Math.round(cx-bw(y)+1.4);const x2=y<=13?xl:5;set(x2,y,'R');set(x2+1,y,'r');set(19-x2,y,'R');set(18-x2,y,'r');if(y>=5&&y%3===1){set(x2,y,'W');set(19-x2,y,'W')}}
+ for(let y=3;y<=19;y++){const x2=4;set(x2,y,'R');set(x2+1,y,'r');set(19-x2,y,'R');set(18-x2,y,'r');if(y>=5&&y%3===1){set(x2,y,'W');set(19-x2,y,'W')}}
  return g.map(r=>r.join(''))}
 const CUPPAL={c:'#e6e8ee',C:'#aeb2bc',D:'#6c707c',h:'#ffffff',R:'#d23244',r:'#8a1a2a',W:'#ffffff',k:'#34343c'};
 
@@ -1105,7 +1105,7 @@ function medalSvg(h){let o='';const cx=7.5,cy=15.5;
  for(let y=7;y<24;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-cx,y-cy);if(d<=7.4){const c=d>6.2?TPAL.g:d>4.3?TPAL.G:d>3.3?TPAL.g:TPAL.Y;o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`}}
  return`<svg viewBox="0 0 16 24" height="${h}" width="${Math.round(h*16/24)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
 function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':k==='LCK 우승'?'lck':isLeague(k)?'league':isCup(k)?'cup':'league'}
-function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):t==='ewc'?pixSvg(ewcRows(),1,h):t==='first'?pixSvg(FIRSTROWS,1,h,FIRSTPAL):t==='cup'?pixSvg(cupRows(),1,h,CUPPAL):pixSvg(TPX[t],0,h)}
+function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):t==='ewc'?pixSvg(ewcRows(),1,h):t==='first'?pixSvg(FIRSTROWS,0,h,FIRSTPAL):t==='cup'?pixSvg(cupRows(),1,h,CUPPAL):pixSvg(TPX[t],0,h)}
 function cupSvg(col){return trophySvg('LCK 우승',48)}
 function careerTeams(){const m=new Map();(S.hist||[]).forEach(h=>{const t=String(h.team).replace(/ CL$/,'');if(!m.has(t))m.set(t,new Set());m.get(t).add(h.y)});const cur=tn();if(!m.has(cur)&&S.status==='lck')m.set(cur,new Set([S.year]));return[...m].map(([t,y])=>`${esc(t)} : ${y.size}년`)}
 function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
