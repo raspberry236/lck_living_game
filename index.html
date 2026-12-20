@@ -33,7 +33,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 .rift-hero,.rift-foe{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-85%)}
 .rift-hero,.rift-foe{width:8%;aspect-ratio:1}.go-tr{animation:heroRun 1s ease-in-out forwards}.go-bl{animation:foeRun 1s ease-in-out forwards}
 .rift-hero b,.rift-foe b{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font:700 12px var(--body);color:#0b0c16;animation:heroHit .22s steps(2) 1.05s 3}
-.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
+.rift-hero b{border:3px solid #f4c152;box-shadow:0 0 0 2px #0b0c16}.rift-foe b{border:3px solid #0b0c16}.shk{animation:shk .12s steps(2) 6}@keyframes shk{50%{transform:translate(.3px,-.3px)}}.spk{animation:spk .8s ease-out forwards}@keyframes spk{0%{opacity:1}100%{opacity:0}}.news{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.news h3{margin:2px 0 6px;font-size:16px;line-height:1.35}.news p{margin:0 0 4px}.hl{animation:hl .7s steps(4) forwards}@keyframes hl{from{opacity:.95}to{opacity:0}}
 @keyframes heroRun{0%{left:42%;top:62%}100%{left:82.5%;top:19%}}
 @keyframes foeRun{0%{left:58%;top:38%}100%{left:17%;top:81%}}
 @keyframes heroHit{50%{transform:translate(3px,-3px) rotate(8deg)}}
@@ -41,7 +41,7 @@ p{margin:0}.dim{color:var(--dim);font-size:13px}
 @keyframes riftFlash{50%{opacity:.9}}
 .rift-boom{position:absolute;z-index:4;width:0;height:0}.rift-boom i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;opacity:0;animation:riftBoom .8s ease-out 1.3s forwards}
 @keyframes riftBoom{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rift-hero,.rift-foe,.rift-flash,.rift-boom i,.hl,.shk,.spk{animation:none}}
 .rift-score{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;gap:8px;padding:6px 10px;background:var(--panel2,#141b31);font-size:13px}.rift-score b{font-size:20px;color:var(--gold)}.rift-score span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rift-cap{margin:0;padding:4px 8px;text-align:center;font-size:11.5px}.rift-cap i{display:inline-block;width:9px;height:9px;margin:0 4px 0 6px;vertical-align:-1px}.rift-cap .rb{background:#5aa9ff}.rift-cap .rr{background:#ff5a6e}
 .prog{height:12px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none!important}}
@@ -755,13 +755,14 @@ const RT_B=[[3,14],[25,36],[16,23],[3,22],[17,36],[12,27],[3,30],[10,36],[8,31]]
 const RP_B=[[3,22],[10,28],[15,24],[24,36],[21,36]],RP_R=RP_B.map(([x,y])=>[38-x,38-y]);
 const pack=(cx,cy)=>[[cx-2,cy],[cx,cy-2],[cx+2,cy],[cx,cy+2],[cx,cy]];
 const evOf=t=>/바론|장로/.test(t)?'baron':/드래곤/.test(t)?'drake':/타워|억제기|본진/.test(t)?'tower':'fight';
-function riftNew(sa=0,sb=0,side){return{ph:0,ev:'',ok:true,tb:0,tr:0,end:null,sa,sb,side:side||(S.m&&S.m.side)||'B',fl:null}}
+function riftNew(sa=0,sb=0,side){return{ph:0,ev:'',ok:true,tb:0,tr:0,end:null,sa,sb,side:side||(S.m&&S.m.side)||'B',fl:null,bd:null,dd:null,hit:null,steal:false}}
 /* tb: 우리 포탑이 깨진 수, tr: 상대 포탑이 깨진 수. 진영(side)이 블루면 우리는 좌하단, 레드면 우상단이다 */
 function riftApply(st,mp){
  if(mp.ev==='reset')return Object.assign(st,riftNew(st.sa,st.sb,mp.side||st.side));
  const ob=st.tb,or=st.tr;
  if(mp.ev==='nexus'){st.sa=mp.a;st.sb=mp.b;st.end=mp.ok?'foe':'mine';st.ph=2;st.ok=mp.ok;if(mp.ok)st.tr=Math.max(st.tr,6);else st.tb=Math.max(st.tb,6);st.tb=Math.min(8,st.tb);st.tr=Math.min(8,st.tr);st.fl={m:[ob,st.tb],f:[or,st.tr]};return st}
- st.ph=mp.ph;st.ok=mp.ok;st.ev=mp.ev;
+ st.ph=mp.ph;st.ok=mp.ok;st.ev=mp.ev;st.hit=null;st.steal=!!mp.steal;
+ if(mp.ev==='baron'){st.bd=mp.ok?'mine':'foe';st.hit='b'}else if(mp.ev==='drake'){st.dd=mp.ok?'mine':'foe';st.hit='d'}
  const hit=(mp.ev==='tower'||mp.ph>=1)?1:0,extra=(mp.ph===2&&mp.ev==='fight')?1:0;
  if(hit+extra)(mp.ok?st.tr+=hit+extra:st.tb+=hit+extra);
  st.tb=Math.min(8,st.tb);st.tr=Math.min(8,st.tr);st.fl={m:[ob,st.tb],f:[or,st.tr]};return st;
@@ -775,6 +776,17 @@ function riftSvg(st){
  const tw=(list,broken,col,fl,gold)=>list.forEach(([x,y],i)=>{
   if(i<broken){const hot=fl&&i>=fl[0]&&i<fl[1];o+=sq(x-.25,y+1.4,2.5,'#1a1414')+sq(x,y+.5,1,'#4a3a3a')+sq(x+1,y+1,1,'#2b2323')+sq(x+.25,y+1.25,.5,'#1a1414')+sq(x+1.5,y-.25,.5,'#6b5a5a')+sq(x-.5,y+1.75,.5,'#6b5a5a')+sq(x+1,y+.25,.5,col)+(hot?`<rect class="hl" x="${x-.5}" y="${y-.5}" width="3" height="3" fill="#ffd27a"/>`:'')}
   else{o+=sq(x-.5,y-.25,3,gold?'#f4c152':'#0b0c16')+sq(x-.25,y,2.5,'#0b0c16')+sq(x,y+.5,2,dk(col))+sq(x,y+.25,2,col)+sq(x+.5,y-.5,1,col)+sq(x+.75,y-.25,.5,'#fff')+sq(x+.25,y+.75,.5,dk(col))+sq(x+1.25,y+.75,.5,dk(col))}});
+ /* 귀여운 바론과 드래곤: 살아 있으면 눈을 뜨고, 잡히면 눈을 감고 흐려지며 잡은 팀 깃발이 꽂힌다 */
+ const SPR={
+  b:{rows:['H......H','HP....PH','.PPPPPP.','PWKPPWKP','PPPPPPPP','PPMTTMPP','.DPPPPD.','..DDDD..'],c:{P:'#b06ad8',D:'#6d3a96',H:'#f4e2a0',W:'#fff',K:'#1a1030',M:'#ff9ab0',T:'#fff'}},
+  d:{rows:['..H..H..','.OOOOOO.','YOWKOWKY','YOOOOOOY','YYOMMOYY','.OOOOOO.','.DOOOOD.','..D..D..'],c:{O:'#ff9a3a',D:'#c4601c',Y:'#ffd27a',H:'#f4e2a0',W:'#fff',K:'#1a1030',M:'#ff5a6a'}}};
+ const spr=(kind,cx,cy,who,hot,steal)=>{const sp=SPR[kind];let g='';const x0=cx-2,y0=cy-2;
+  sp.rows.forEach((r,ry)=>{[...r].forEach((ch,rx)=>{if(ch==='.')return;let c=sp.c[ch];if(who&&(ch==='W'||ch==='K'))c=ry===3||ry===2?(rx%3===1||ch==='K'?'#1a1030':sp.c.P||sp.c.O):c;g+=sq(x0+rx*.5,y0+ry*.5,.5,c)})});
+  if(who){const fcol=who==='mine'?mc:fc;g=`<g opacity=".5">${g}</g>`+sq(cx-.25,y0-1.5,.5,'#0b0c16')+sq(cx-.25,y0-1.5,.5,'#0b0c16')+sq(cx,y0-1.5,1.25,fcol)+sq(cx,y0-1.5,.25,'#fff')}
+  if(hot)g=`<g class="shk">${g}</g>`;
+  if(steal)g+=[0,1,2,3,4,5,6,7].map(k=>{const a=k/8*6.283;return`<rect class="spk" x="${cx+Math.cos(a)*3.2-.25}" y="${cy+Math.sin(a)*3.2-.25}" width=".5" height=".5" fill="#ffe27a"/>`}).join('');
+  return g};
+ o+=spr('b',10.5,10.5,st.bd,st.hit==='b',st.hit==='b'&&st.steal)+spr('d',28.5,28.5,st.dd,st.hit==='d',st.hit==='d'&&st.steal);
  tw(mine,st.tb,mc,st.fl&&st.fl.m,1);tw(foe,st.tr,fc,st.fl&&st.fl.f,0);
  /* 넥서스: BL(3,34) 우상단 TR(34,3). 블루 진영이면 우리 넥서스가 좌하단 */
  const nx=(x,y,dead,col,att,gold)=>{const cx=x+1.5,cy=y+1.5;
@@ -816,8 +828,8 @@ function playMatch(k){S.m.k=k;S.m.decider=S.m.a===2&&S.m.b===2;runSets([])}
 function clutchChoice(crack){
  const m=S.m,no=m.a+m.b+1,play=CLUTCH[m.clutch][1],tl=[];
  if(crack){const car=S.sty==='한타형',ok=chance(Math.max(.2,Math.min(car?.65:.6,.38+(eff()[0]-75)/80+(car?.05:0))));
-  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:'fight',ok:true}});mind(2);m.crackWin=1;m.crackPlay=play;setEnd(true,tl)}
-  else{tl.push({t:`${no}세트 · ${play} 실패. 팀원들의 표정이 굳었다`,k:'lose',mp:{ph:2,ev:'fight',ok:false}});mind(-3);S.form-=1;m.crackFail=1;m.crackPlay=play;setEnd(false,tl)}
+  if(ok){tl.push({t:`${no}세트 · ${play} 성공! 흐름이 뒤집혔다`,k:'ev',mp:{ph:2,ev:evOf(play),ok:true,steal:true}});mind(2);m.crackWin=1;m.crackPlay=play;setEnd(true,tl)}
+  else{tl.push({t:`${no}세트 · ${play} 실패. 팀원들의 표정이 굳었다`,k:'lose',mp:{ph:2,ev:evOf(play),ok:false,steal:true}});mind(-3);S.form-=1;m.crackFail=1;m.crackPlay=play;setEnd(false,tl)}
  }else{const ok=chance(.2);tl.push({t:`${no}세트 · 안전하게 버텼다. ${ok?'상대의 실수로 역전!':'격차를 뒤집지는 못했다'}`,k:ok?'ev':''});setEnd(ok,tl)}
  if(!m.decider&&m.a===2&&m.b===2)return endMatch(tl);
  runSets(tl);
