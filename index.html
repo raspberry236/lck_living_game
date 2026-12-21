@@ -1459,28 +1459,32 @@ async function shareImage(){
  const box=(()=>{let b=document.getElementById('shareimg');if(!b){b=document.createElement('div');b.id='shareimg';const t=document.getElementById('copytext');(t||document.querySelector('.opts')).after(b)}return b})();
  box.textContent='이미지를 만드는 중…';
  try{
-  const W=720,lines=String(S.done||'').split('\n'),plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
-  const teams=careerTeams(),L=[...S.trophies].sort((a,b)=>({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(a.k)]-({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(b.k)])||a.y-b.y));
-  const n=L.length,th=n<=6?96:n<=12?72:n<=20?56:n<=32?44:34,tw=Math.round(th*20/28),areaX=190,areaW=W-areaX-30,per=Math.max(1,Math.floor(areaW/(tw+6))),rows=Math.max(1,Math.ceil(Math.max(n,1)/per)),tAreaH=rows*(th+6);
+  /* 세로 4:5 (1080×1350): 스토리와 메신저에 올리기 좋은 비율. 캐릭터는 가운데 */
+  const W=1080,lines=String(S.done||'').split('\n'),RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6};
+  const teams=careerTeams(),L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y);
+  const n=L.length,th=n<=6?150:n<=12?118:n<=20?94:n<=32?74:58,tw=Math.round(th*20/28),gap=12,per=Math.max(1,Math.floor((W-140)/(tw+gap))),rows=Math.max(1,Math.ceil(Math.max(n,1)/per)),shelfH=Math.max(rows*(th+gap)+20,th+40);
   const cv=document.createElement('canvas'),ctx=cv.getContext('2d'),FONT="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-  ctx.font=`500 22px ${FONT}`;
   const wrap=(t,mw)=>{const o=[];let cur='';for(const ch of t){if(ctx.measureText(cur+ch).width>mw){o.push(cur);cur=ch}else cur+=ch}if(cur)o.push(cur);return o};
-  const body=[];lines.forEach((l,i)=>{ctx.font=i===0?`700 24px ${FONT}`:`500 20px ${FONT}`;wrap(i===0?l.replace(/^\[[^\]]*\]\s*/,''):l,W-90).forEach(x=>body.push(i===0?['h',x]:['p',x]))});
-  const CH=38,tH=Math.max(tAreaH,190)+CH,H=Math.round(70+tH+30+body.length*34+70);
+  const body=[];lines.forEach((l,i)=>{ctx.font=i===0?`700 44px ${FONT}`:`500 34px ${FONT}`;wrap(i===0?l.replace(/^\[[^\]]*\]\s*/,''):l,W-130).forEach(x=>body.push(i===0?['h',x]:['p',x]))});
+  ctx.font=`700 28px ${FONT}`;const chipW=t=>Math.ceil(ctx.measureText(`${t.a} ${t.y}년`).width)+36,chipRows=[];{let row=[],w=0;teams.forEach(t=>{const cw=chipW(t);if(row.length&&w+cw+10>W-120){chipRows.push(row);row=[];w=0}row.push(t);w+=cw+10});if(row.length)chipRows.push(row)}
+  const chipH=chipRows.length*52,avH=410,y1=170+chipH+20,y2=y1+avH+30,y3=y2+shelfH+60,H=Math.max(1350,y3+body.length*54+120);
   cv.width=W;cv.height=H;
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1428');g.addColorStop(1,'#1b2650');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='#f4c152';ctx.lineWidth=4;ctx.strokeRect(10,10,W-20,H-20);
-  ctx.fillStyle='#f4c152';ctx.font=`700 26px ${FONT}`;ctx.fillText('솔랭에서 월즈까지',34,56);
-    const av=await svgImg(avatar(S.av,130),130,150);if(av)ctx.drawImage(av,34,78+CH,130,Math.round(130*(av.naturalHeight||32)/(av.naturalWidth||28)));
-  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(22,78,W-44,tH);ctx.fillStyle='#6b4a2a';ctx.fillRect(areaX-6,78+tH-4,areaW+12,4);
-  {let cx=36;const cy=88;ctx.font=`700 15px ${FONT}`;teams.forEach(t=>{const tx=`${t.a} ${t.y}년`,w=Math.ceil(ctx.measureText(tx).width)+20;if(cx+w>W-34)return;ctx.fillStyle=t.cd;ctx.fillRect(cx,cy,w,26);ctx.fillStyle=t.c;ctx.fillRect(cx+2,cy+2,w-4,22);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=2;ctx.fillText(tx,cx+10,cy+19);ctx.shadowBlur=0;cx+=w+6})}
-  const imgs=await Promise.all(L.map(x=>svgImg(trophySvg(x.k,th*2),tw,th)));
-  imgs.forEach((im,i)=>{if(!im)return;const r=Math.floor(i/per),c=i%per;ctx.drawImage(im,areaX+c*(tw+6),78+tH-4-(rows-r)*(th+6)+6,tw,th)});
-  if(!n){ctx.fillStyle='#93a0c2';ctx.font=`500 18px ${FONT}`;ctx.fillText('빈 진열장',areaX+10,78+tH/2)}
-  let y=78+tH+44;body.forEach(([k,t])=>{ctx.font=k==='h'?`700 24px ${FONT}`:`500 20px ${FONT}`;ctx.fillStyle=k==='h'?'#ffffff':'#d6def5';ctx.fillText(t,40,y);y+=34});
-  ctx.fillStyle='#93a0c2';ctx.font=`500 15px ${FONT}`;ctx.fillText('가상의 선수와 기록입니다 · 비공식 팬게임',34,H-30);
+  ctx.strokeStyle='#f4c152';ctx.lineWidth=8;ctx.strokeRect(18,18,W-36,H-36);
+  ctx.textAlign='center';ctx.fillStyle='#f4c152';ctx.font=`700 52px ${FONT}`;ctx.fillText('솔랭에서 월즈까지',W/2,110);
+  let cy=150;chipRows.forEach(row=>{ctx.font=`700 28px ${FONT}`;const tot=row.reduce((a,t)=>a+chipW(t)+10,-10);let cx=(W-tot)/2;ctx.font=`700 28px ${FONT}`;row.forEach(t=>{const w=chipW(t);ctx.fillStyle=t.cd;ctx.fillRect(cx,cy,w,44);ctx.fillStyle=t.c;ctx.fillRect(cx+4,cy+4,w-8,36);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=3;ctx.fillText(`${t.a} ${t.y}년`,cx+w/2,cy+32);ctx.shadowBlur=0;cx+=w+10});cy+=52});
+  ctx.imageSmoothingEnabled=false;
+  const avW=Math.round(avH*28/32),av=await svgImg(avatar(S.av,avW),avW,avH);if(av)ctx.drawImage(av,Math.round((W-avW)/2),y1,avW,Math.round(avW*(av.naturalHeight||32)/(av.naturalWidth||28)));
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(50,y2,W-100,shelfH);ctx.fillStyle='#6b4a2a';ctx.fillRect(50,y2+shelfH-8,W-100,8);
+  const imgs=await Promise.all(L.map(x=>svgImg(trophySvg(x.k,th),tw,th)));
+  for(let r=0;r<rows;r++){const cnt=Math.min(per,n-r*per),tot=cnt*(tw+gap)-gap;for(let c=0;c<cnt;c++){const im=imgs[r*per+c];if(im)ctx.drawImage(im,Math.round((W-tot)/2)+c*(tw+gap),y2+shelfH-8-(rows-r)*(th+gap)+gap/2,tw,th)}}
+  ctx.imageSmoothingEnabled=true;
+  if(!n){ctx.fillStyle='#93a0c2';ctx.font=`500 32px ${FONT}`;ctx.fillText('빈 진열장',W/2,y2+shelfH/2)}
+  const blockH=body.reduce((a,[k])=>a+(k==='h'?60:52),0);let y=y3+Math.max(30,Math.round((H-110-y3-blockH)/2));body.forEach(([k,t])=>{ctx.font=k==='h'?`700 44px ${FONT}`:`500 34px ${FONT}`;ctx.fillStyle=k==='h'?'#ffffff':'#d6def5';ctx.fillText(t,W/2,y);y+=k==='h'?60:52});
+  ctx.fillStyle='#93a0c2';ctx.font=`500 26px ${FONT}`;ctx.fillText('가상의 선수와 기록입니다 · 비공식 팬게임',W/2,H-56);
   const url=cv.toDataURL('image/png');
-  box.innerHTML=`<img src="${url}" alt="결과 이미지"><p class="dim">폰에서는 이미지를 길게 눌러 저장하세요. 컴퓨터에서는 우클릭으로 저장할 수 있습니다.</p>`;
+  box.innerHTML=`<img src="${url}" alt="결과 이미지"><div class="helprow" id="shbtns"></div><p class="dim">폰에서는 이미지를 길게 눌러 저장하거나 공유 버튼을 누르세요. 컴퓨터에서는 우클릭으로 저장할 수 있습니다.</p>`;
+  if(navigator.share&&navigator.canShare){cv.toBlob(bl=>{if(!bl)return;const f=new File([bl],'solq-career.png',{type:'image/png'});if(!navigator.canShare({files:[f]}))return;const b=document.createElement('button');b.type='button';b.className='main';b.style.textAlign='center';b.textContent='공유하기';b.onclick=()=>{navigator.share({files:[f],title:'솔랭에서 월즈까지'}).catch(()=>{})};const row=document.getElementById('shbtns');if(row)row.appendChild(b)},'image/png')}
  }catch(e){box.textContent='이미지를 만들지 못했습니다. 결과 복사를 이용해 주세요.'}}
 drawDex();S=load();if(S)upgrade();draw();
 if(!S){let seen=0;try{seen=localStorage.getItem('solq-help')}catch(e){}if(!seen)helpOpen()}
