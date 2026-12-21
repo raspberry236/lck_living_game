@@ -74,7 +74,7 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 summary{cursor:pointer;font-family:var(--disp)}
 .talk li{border-bottom:1px solid var(--line);padding:6px 0}.talk li span{min-width:0}.talk small{display:block;color:var(--dim)}.talk b{color:var(--gold);font-size:12px;white-space:nowrap}
 span.title{border:1px solid var(--gold);border-radius:99px;display:inline-block}.titles{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.title{font-size:12px;padding:1px 8px;border-color:var(--gold);color:var(--gold);background:none}
-.pi{display:inline-block;vertical-align:-.2em;flex:none}.tav{position:relative}.pbadge{position:absolute;right:-8px;bottom:-4px;padding:3px;border-radius:8px;background:#0d1428;border:2px solid #3a4880;display:flex}.tchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tchip{padding:2px 10px;border-radius:4px;border:2px solid;font:700 13px var(--body);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}.twall{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(#0d1428,#162044);border:1px solid #2a3560}.tav{flex:none}.tcase{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;align-content:flex-end;min-width:0;flex:1;border-bottom:3px solid #6b4a2a;padding-bottom:2px}.tr{display:inline-flex}.tlist summary{cursor:pointer;color:var(--dim);margin:8px 0}.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
+.ptag{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.pt{font-size:.85em;color:var(--dim)}.pi{display:inline-block;vertical-align:-.2em;flex:none}.tav{position:relative}.pbadge{position:absolute;right:-8px;bottom:-4px;padding:3px;border-radius:8px;background:#0d1428;border:2px solid #3a4880;display:flex}.tchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tchip{padding:2px 10px;border-radius:4px;border:2px solid;font:700 13px var(--body);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}.twall{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(#0d1428,#162044);border:1px solid #2a3560}.tav{flex:none}.tcase{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;align-content:flex-end;min-width:0;flex:1;border-bottom:3px solid #6b4a2a;padding-bottom:2px}.tr{display:inline-flex}.tlist summary{cursor:pointer;color:var(--dim);margin:8px 0}.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
 .fate{position:relative;overflow:hidden;margin:8px 0;padding:14px 0;text-align:center;border-radius:4px;border:1px solid #2a2a2a;background:#000}
 .fate::before{content:'';position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:220px 26px 0 1px #fff,126px 13px 0 0px #fff,85px 18px 0 1px #fff,14px 35px 0 1px #fff,142px 22px 0 0px #fff,222px 38px 0 0px #fff,72px 48px 0 1px #fff,241px 53px 0 1px #fff,211px 29px 0 0px #fff,254px 44px 0 0px #fff,105px 8px 0 0px #fff,91px 11px 0 0px #fff,60px 4px 0 1px #fff,282px 10px 0 0px #fff,44px 17px 0 1px #fff,84px 44px 0 0px #fff,316px 27px 0 0px #fff,67px 35px 0 0px #fff,255px 23px 0 0px #fff,60px 51px 0 0px #fff,253px 48px 0 0px #fff,113px 37px 0 0px #fff,286px 5px 0 1px #fff,337px 9px 0 1px #fff,273px 27px 0 0px #fff,122px 38px 0 1px #fff,333px 18px 0 1px #fff,130px 56px 0 0px #fff,110px 37px 0 0px #fff,22px 5px 0 0px #fff,140px 16px 0 1px #fff,236px 55px 0 1px #fff,194px 9px 0 0px #fff,124px 34px 0 0px #fff;animation:twk 3.2s ease-in-out infinite alternate}
 .fate b{position:relative;font:400 1.05rem var(--disp);color:#fff;text-shadow:0 0 6px #fff8}
@@ -121,14 +121,15 @@ const ASIAD={2030:'도하',2034:'리야드',2038:'개최지 미정'};
 const ALL=[...LCK,...LPL,...LEC,...LCS,...LCP,...CBLOL,...NAT];
 const POS=['탑','정글','미드','원딜','서폿'];
 /* 포지션 아이콘 (탑·정글·미드·원딜·서폿). 글자 대신 아이콘으로 표시 */
-function posIco(i,h){h=h||18;const S='#d5deec',D='#5b6a86',G='#e3b24c',GD='#80672a',fr=c=>`<path d="M3 3h18v18H3z" fill="none" stroke="${c}" stroke-width="2"/>`;
+function posIco(i,h){h=h||18;const S='#d5deec',D='#6d7b96',fr=`<path d="M3 3h18v18H3z" fill="none" stroke="${D}" stroke-width="2"/>`,sq=`<rect x="9" y="9" width="6" height="6" fill="${S}"/>`;
  const b=[
-  fr(D)+`<path d="M3 3v18h18" fill="none" stroke="${S}" stroke-width="3.4"/><rect x="9" y="9" width="6" height="6" fill="${S}"/>`,
-  `<path d="M12 22C8 18 4 13 3 5c5 3 8 7 9 17z" fill="${S}"/><path d="M12 22c4-4 8-9 9-17-5 3-8 7-9 17z" fill="${S}"/><path d="M12 22C9.5 14 9.5 8 12 1.5c2.5 6.500 2.500 12.500 0 20.500z" fill="#fff"/>`,
-  fr(GD)+`<path d="M3 17L17 3h4v4L7 21H3z" fill="${G}"/>`,
-  fr(D)+`<path d="M21 3v18H3" fill="none" stroke="${S}" stroke-width="3.4"/><rect x="9" y="9" width="6" height="6" fill="${S}"/>`,
-  `<path d="M12 2l2.600 4.200L12 10 9.400 6.200z" fill="#fff"/><path d="M11 12L2 8l2 7 7 1.500z" fill="${S}"/><path d="M13 12l9-4-2 7-7 1.500z" fill="${S}"/><path d="M12 22l-2.200-5h4.400z" fill="${S}"/>`][i];
+  fr+`<path d="M3 21V3h18" fill="none" stroke="${S}" stroke-width="3.6"/>`+sq,
+  `<path d="M12 22C8 21 3.500 16 3 8c4 3 7.500 7 9 14z" fill="${S}"/><path d="M12 22C9.500 18 7 11 9 3c3 4.500 4.500 11 3 19z" fill="${S}"/><path d="M12 22c-.5-7 1-14 5-19 1.500 7 .5 14-5 19z" fill="#fff"/><path d="M12 22c2-6 6-10 9-14-.5 8-4.500 13-9 14z" fill="${S}"/>`,
+  fr+`<path d="M3 17L17 3h4v4L7 21H3z" fill="${S}"/>`,
+  fr+`<path d="M21 3v18H3" fill="none" stroke="${S}" stroke-width="3.6"/>`+sq,
+  `<path d="M12 2l2 3.500-2 4.500-2-4.500z" fill="#fff"/><path d="M10.500 10.500L2 3.500l1 6.500-1.500 3 5.500-.5 1.500 3.500 2-2z" fill="${S}"/><path d="M13.500 10.500L22 3.500l-1 6.500 1.500 3-5.500-.5-1.500 3.500-2-2z" fill="${S}"/><path d="M12 12l2 3.500-2 7-2-7z" fill="${S}"/>`][i];
  return`<svg class="pi" viewBox="0 0 24 24" width="${h}" height="${h}" role="img" aria-label="${POS[i]}"><title>${POS[i]}</title>${b}</svg>`}
+const posTag=(i,h)=>`<span class="ptag">${posIco(i,h)}<span class="pt">(${POS[i]})</span></span>`
 const SN=['피지컬','라인전','한타','운영','챔프폭','멘탈'];
 const STYLE={캐리형:[5,3,1,-3,-1,-1],운영형:[-3,0,0,6,1,2],한타형:[0,-2,6,1,0,1]};
 /* 가상 선수 이름 조합 */
@@ -149,7 +150,7 @@ function uniqNick(ex){const used=new Set(ex||[]);if(typeof S!=='undefined'&&S){i
 function mkSquad(k,i){const base=S.str[k][i],out=[];for(let p=0;p<5;p++)out.push({n:uniqNick(out.map(x=>x.n)),age:R(18,29),pos:p,ovr:Math.max(58,Math.min(95,base+R(-6,6)))});return out}
 function initSquads(){S.sq=S.sq||{};for(const k in LG){if(S.sq[k])continue;S.sq[k]=[];LG[k].forEach((t,i)=>{S.sq[k][i]=mkSquad(k,i)})}
  if(S.ros&&!S.sqSeeded){S.sqSeeded=1;for(const k in S.ros)S.ros[k].forEach((r,i)=>{const p=S.sq[k][i][S.pos];if(p){p.n=r.n;p.age=r.age;p.ovr=Math.max(58,Math.min(95,S.str[k][i]+r.adj))}})}}
-function plName(team,pos){const t=String(team).replace(/ CL$/,'');for(const k in LG){const i=LG[k].findIndex(x=>x[0]===t);if(i>=0&&S.sq&&S.sq[k])return`${esc(S.sq[k][i][pos].n)} ${posIco(pos,15)} (${esc(t)})`}return`${esc(t)}의 ${POS[pos]}`}
+function plName(team,pos){const t=String(team).replace(/ CL$/,'');for(const k in LG){const i=LG[k].findIndex(x=>x[0]===t);if(i>=0&&S.sq&&S.sq[k])return`${esc(S.sq[k][i][pos].n)} ${posTag(pos,15)} (${esc(t)})`}return`${esc(t)}의 ${POS[pos]}`}
 const mateName=()=>{const t=S.sq&&S.sq[S.lg]&&S.sq[S.lg][S.team];return t?pick(t.filter(p=>p.pos!==S.pos)).n:nick()};
 const rv=(lg,i)=>{const p=S.sq[lg][i][S.pos];return{n:p.n,age:p.age,adj:p.ovr-S.str[lg][i]}};
 function evolveSquads(){
@@ -913,14 +914,14 @@ function endMatch(tl){
    const p=Math.max(.08,Math.min(.6,(ovr()-74)/28));
    let mvp='';
    let fmvpGain=[];
-   if(S.starter&&chance(p)){const a=m.comp.replace(' 플레이오프','')+' 파이널 MVP';award(a);addFans(25);mvp=`${esc(full())} ${posIco(S.pos,15)}`;if(m.comp==='월즈'){fmvpGain=lowIdx(2);fmvpGain.forEach(i=>{S.st[i]=Math.min(99,S.st[i]+1)})}}
+   if(S.starter&&chance(p)){const a=m.comp.replace(' 플레이오프','')+' 파이널 MVP';award(a);addFans(25);mvp=`${esc(full())} ${posTag(S.pos,15)}`;if(m.comp==='월즈'){fmvpGain=lowIdx(2);fmvpGain.forEach(i=>{S.st[i]=Math.min(99,S.st[i]+1)})}}
    else{const i=pick([0,1,2,3,4].filter(x=>!(S.starter&&x===S.pos)));mvp=plName(tn(),i)}
    body=`${cheer(k2)}<p>파이널 MVP: <b>${mvp}</b></p>${fmvpGain.length?`<p class="dim">파이널 MVP 보상: ${fmvpGain.map(i=>SN[i]).join('·')} +1</p>`:''}`;
   }else{
    body=`<p>${won?'다음 라운드로 간다.':m.isFinal?'준우승. 트로피는 다음 기회에.':'이번 경기는 내줬다.'}</p>`;
    if(m.comp.endsWith(' 플레이오프')||m.comp==='월즈'||m.comp==='EWC'||m.ib){
     let pg,pgNote='';
-    if(won&&S.starter&&chance(Math.max(.15,Math.min(.65,(ovr()-70)/30)))){S.pogs=(S.pogs||0)+1;addFans(5);pg=`<b>${esc(full())}</b> ${posIco(S.pos,15)} · 내가 선정됐다`}
+    if(won&&S.starter&&chance(Math.max(.15,Math.min(.65,(ovr()-70)/30)))){S.pogs=(S.pogs||0)+1;addFans(5);pg=`<b>${esc(full())}</b> ${posTag(S.pos,15)} · 내가 선정됐다`}
     else if(won)pg=plName(tn(),pick([0,1,2,3,4].filter(x=>!(S.starter&&x===S.pos))));
     else pg=plName(m.op,R(0,4));
     body+=`<p>POG: ${pg}</p>${pgNote}`}
@@ -1129,7 +1130,7 @@ function cupSvg(col){return trophySvg('LCK 우승',48)}
 function teamCol(n){const hue=((ALL.findIndex(t=>t[0]===n))*67+15)%360;return TCOL[n]||[`hsl(${hue} 62% 56%)`,`hsl(${hue} 55% 38%)`]}
 function careerTeams(){const m=new Map();(S.hist||[]).forEach(h=>{const t=String(h.team).replace(/ CL$/,'');if(!m.has(t))m.set(t,new Set());m.get(t).add(h.y)});const cur=tn();if(!m.has(cur)&&S.status==='lck')m.set(cur,new Set([S.year]));return[...m].map(([t,y])=>{const e=ALL.find(x=>x[0]===t),c=teamCol(t);return{n:t,a:e?e[1]:t,y:y.size,c:c[0],cd:c[1]}})}
 function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
- return`<div class="twall"><div class="tchips">${careerTeams().map(t=>`<span class="tchip" style="background:${t.c};border-color:${t.cd}" title="${esc(t.n)}">${esc(t.a)} ${t.y}년</span>`).join('')}</div><div class="tav">${avatar(S.av,110)}<span class="pbadge">${posIco(S.pos,26)}</span></div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
+ return`<div class="twall"><div class="tchips">${careerTeams().map(t=>`<span class="tchip" style="background:${t.c};border-color:${t.cd}" title="${esc(t.n)}">${esc(t.a)} ${t.y}년</span>`).join('')}</div><div class="tav">${avatar(S.av,110)}<span class="pbadge">${posTag(S.pos,26)}</span></div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
 function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>`<figure>${trophySvg(x.k,48)}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`).join('')}</div>`}
 const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
 function cab(items){return`<div class="cab">${items.map(([l,n])=>`<div class="${n?'':'zero'}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
@@ -1402,7 +1403,7 @@ let avOpen=false;
 let hudOpen=null;
 function drawSide(){
  const stage=['market','shop','end','army','released'].includes(S.step)?2:S.h===1?0:1;
- $('hud').innerHTML=`<div class="panel hud"><div class="row"><div class="who">${avatar(S.av,80)}<div><h2>${esc(full())} ${posIco(S.pos,22)}</h2>${(S.titles&&S.titles.length)?`<div class="titles">${S.hideTitle?'':S.titles.map(t=>`<span class="title">${esc(t)}</span>`).join('')}<button id="title" class="title" aria-pressed="${!S.hideTitle}">${S.hideTitle?`칭호 ${S.titles.length}개 보기`:'숨기기'}</button></div>`:''}<p class="dim">${S.year} · ${S.age}세 · ${tn()}${S.status==='cl'?' 2군':''}</p></div></div><div class="ovr">${S.before?diff(ovr()-S.beforeOvr):''}${ovr()}</div></div><div class="teamrow">${badge(tn(),'s')}<span>소속팀 <b>${tn()}</b>${S.status==='cl'?' · 2군':' · 1군'}${S.status==='lck'?(S.starter?' · 주전':S.role==='rot'?' · 로테이션':' · 식스맨'):''} · ${S.lg}</span></div><div class="year">${['전반기','후반기','이적 시장'].map((x,i)=>`<span class="${i===stage?'on':''}">${x}</span>`).join('')}</div><details class="hmore" ${hudOpen===null?(innerWidth>560?'open':''):(hudOpen?'open':'')}><summary>능력치·상세 정보</summary>${statsHtml(eff(),S.before)}<p class="dim">연봉 ${S.salary}억 · ${S.contract>0?`계약 ${S.contract}년 · `:''}잔액 ${won(S.money)}억 · 트로피 ${S.trophies.length} · 팬 ${fmt(S.fans)} ${fanDiff()} · 손목 ${health(S.wrist)} · 허리 ${health(S.back)}</p><p class="dim">출전 세트 · 올해 1군 ${S.cur.g} / 2군 ${S.curTwo} · 통산 1군 ${S.kda.g} / 2군 ${S.two}${S.shield?' · 방어권 보유':''}</p><details class="avedit" ${avOpen?'open':''}><summary>아바타 바꾸기</summary>${avSelects(S.av)}</details><div class="ctl"><button id="restart">처음부터</button>${S.step!=='end'?'<button id="quit">은퇴하기</button>':''}</div></details></div>`;
+ $('hud').innerHTML=`<div class="panel hud"><div class="row"><div class="who">${avatar(S.av,80)}<div><h2>${esc(full())} ${posTag(S.pos,22)}</h2>${(S.titles&&S.titles.length)?`<div class="titles">${S.hideTitle?'':S.titles.map(t=>`<span class="title">${esc(t)}</span>`).join('')}<button id="title" class="title" aria-pressed="${!S.hideTitle}">${S.hideTitle?`칭호 ${S.titles.length}개 보기`:'숨기기'}</button></div>`:''}<p class="dim">${S.year} · ${S.age}세 · ${tn()}${S.status==='cl'?' 2군':''}</p></div></div><div class="ovr">${S.before?diff(ovr()-S.beforeOvr):''}${ovr()}</div></div><div class="teamrow">${badge(tn(),'s')}<span>소속팀 <b>${tn()}</b>${S.status==='cl'?' · 2군':' · 1군'}${S.status==='lck'?(S.starter?' · 주전':S.role==='rot'?' · 로테이션':' · 식스맨'):''} · ${S.lg}</span></div><div class="year">${['전반기','후반기','이적 시장'].map((x,i)=>`<span class="${i===stage?'on':''}">${x}</span>`).join('')}</div><details class="hmore" ${hudOpen===null?(innerWidth>560?'open':''):(hudOpen?'open':'')}><summary>능력치·상세 정보</summary>${statsHtml(eff(),S.before)}<p class="dim">연봉 ${S.salary}억 · ${S.contract>0?`계약 ${S.contract}년 · `:''}잔액 ${won(S.money)}억 · 트로피 ${S.trophies.length} · 팬 ${fmt(S.fans)} ${fanDiff()} · 손목 ${health(S.wrist)} · 허리 ${health(S.back)}</p><p class="dim">출전 세트 · 올해 1군 ${S.cur.g} / 2군 ${S.curTwo} · 통산 1군 ${S.kda.g} / 2군 ${S.two}${S.shield?' · 방어권 보유':''}</p><details class="avedit" ${avOpen?'open':''}><summary>아바타 바꾸기</summary>${avSelects(S.av)}</details><div class="ctl"><button id="restart">처음부터</button>${S.step!=='end'?'<button id="quit">은퇴하기</button>':''}</div></details></div>`;
  document.querySelectorAll('#hud .hmore').forEach(d=>d.ontoggle=()=>{hudOpen=d.open});
  if($('title'))$('title').onclick=()=>{S.hideTitle=!S.hideTitle;save();drawSide()};
  document.querySelector('.avedit').ontoggle=e=>{avOpen=e.target.open};
@@ -1488,7 +1489,7 @@ async function shareImage(){
   const imgs=await Promise.all(L.map(x=>svgImg(trophySvg(x.k,th),tw,th)));
   for(let r=0;r<rows;r++){const cnt=Math.min(per,n-r*per),tot=cnt*(tw+gap)-gap;for(let c=0;c<cnt;c++){const im=imgs[r*per+c];if(im)ctx.drawImage(im,Math.round((W-tot)/2)+c*(tw+gap),y2+shelfH-8-(rows-r)*(th+gap)+gap/2,tw,th)}}
   ctx.imageSmoothingEnabled=true;
-  {const pi=await svgImg(posIco(S.pos,120),120,120);if(pi){const bx=Math.round(W/2+avW/2-40),by=y1+avH-104;ctx.fillStyle='#0d1428';ctx.strokeStyle='#3a4880';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx-12,by-12,144,144,22):ctx.rect(bx-12,by-12,144,144);ctx.fill();ctx.stroke();ctx.drawImage(pi,bx,by,120,120)}}
+  {const pi=await svgImg(posIco(S.pos,110),110,110);if(pi){const bw=190,bh=190,bx=Math.round(W/2+avW/2-30),by=y1+avH-bh+30;ctx.fillStyle='#0d1428';ctx.strokeStyle='#3a4880';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,bw,bh,22):ctx.rect(bx,by,bw,bh);ctx.fill();ctx.stroke();ctx.drawImage(pi,bx+40,by+14,110,110);ctx.fillStyle='#d5deec';ctx.font=`700 36px ${FONT}`;ctx.textAlign='center';ctx.fillText('('+POS[S.pos]+')',bx+bw/2,by+bh-26)}}
   if(!n){ctx.fillStyle='#93a0c2';ctx.font=`500 32px ${FONT}`;ctx.fillText('빈 진열장',W/2,y2+shelfH/2)}
   const blockH=body.reduce((a,[k])=>a+(k==='h'?60:52),0);let y=y3+Math.max(30,Math.round((H-110-y3-blockH)/2));body.forEach(([k,t])=>{ctx.font=k==='h'?`700 44px ${FONT}`:`500 34px ${FONT}`;ctx.fillStyle=k==='h'?'#ffffff':'#d6def5';ctx.fillText(t,W/2,y);y+=k==='h'?60:52});
   ctx.fillStyle='#93a0c2';ctx.font=`500 26px ${FONT}`;ctx.fillText('가상의 선수와 기록입니다 · 비공식 팬게임',W/2,H-56);
