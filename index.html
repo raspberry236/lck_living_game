@@ -74,7 +74,7 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 summary{cursor:pointer;font-family:var(--disp)}
 .talk li{border-bottom:1px solid var(--line);padding:6px 0}.talk li span{min-width:0}.talk small{display:block;color:var(--dim)}.talk b{color:var(--gold);font-size:12px;white-space:nowrap}
 span.title{border:1px solid var(--gold);border-radius:99px;display:inline-block}.titles{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.title{font-size:12px;padding:1px 8px;border-color:var(--gold);color:var(--gold);background:none}
-.tteams{text-align:center;font:400 1.05rem var(--disp);color:var(--gold);padding:6px 0}.twall{display:flex;align-items:flex-end;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(#0d1428,#162044);border:1px solid #2a3560}.tav{flex:none}.tcase{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;align-content:flex-end;min-width:0;flex:1;border-bottom:3px solid #6b4a2a;padding-bottom:2px}.tr{display:inline-flex}.tlist summary{cursor:pointer;color:var(--dim);margin:8px 0}.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
+.tchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tchip{padding:2px 10px;border-radius:4px;border:2px solid;font:700 13px var(--body);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}.twall{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(#0d1428,#162044);border:1px solid #2a3560}.tav{flex:none}.tcase{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;align-content:flex-end;min-width:0;flex:1;border-bottom:3px solid #6b4a2a;padding-bottom:2px}.tr{display:inline-flex}.tlist summary{cursor:pointer;color:var(--dim);margin:8px 0}.shelf{display:flex;flex-wrap:wrap;gap:8px}.shelf figure{margin:0;width:72px;text-align:center}.shelf figcaption{font-size:11px;color:var(--dim);line-height:1.35}
 .fate{position:relative;overflow:hidden;margin:8px 0;padding:14px 0;text-align:center;border-radius:4px;border:1px solid #2a2a2a;background:#000}
 .fate::before{content:'';position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:220px 26px 0 1px #fff,126px 13px 0 0px #fff,85px 18px 0 1px #fff,14px 35px 0 1px #fff,142px 22px 0 0px #fff,222px 38px 0 0px #fff,72px 48px 0 1px #fff,241px 53px 0 1px #fff,211px 29px 0 0px #fff,254px 44px 0 0px #fff,105px 8px 0 0px #fff,91px 11px 0 0px #fff,60px 4px 0 1px #fff,282px 10px 0 0px #fff,44px 17px 0 1px #fff,84px 44px 0 0px #fff,316px 27px 0 0px #fff,67px 35px 0 0px #fff,255px 23px 0 0px #fff,60px 51px 0 0px #fff,253px 48px 0 0px #fff,113px 37px 0 0px #fff,286px 5px 0 1px #fff,337px 9px 0 1px #fff,273px 27px 0 0px #fff,122px 38px 0 1px #fff,333px 18px 0 1px #fff,130px 56px 0 0px #fff,110px 37px 0 0px #fff,22px 5px 0 0px #fff,140px 16px 0 1px #fff,236px 55px 0 1px #fff,194px 9px 0 0px #fff,124px 34px 0 0px #fff;animation:twk 3.2s ease-in-out infinite alternate}
 .fate b{position:relative;font:400 1.05rem var(--disp);color:#fff;text-shadow:0 0 6px #fff8}
@@ -196,7 +196,7 @@ function mySeedW(){const re=/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/;const lw=S.ha
 function buildWq(){
  const ent=[];S.wSeed={};
  for(const k in LG){const cap=WCAP[k];const list=LG[k].map((t,i)=>({n:t[0],s:S.str[k][i],lg:k,me:k===S.lg&&i===S.team})).sort((a,b)=>b.s-a.s);let top;
-  if(k===S.lg){const me=list.find(x=>x.me);const ms=Math.min(cap,mySeedW());const rest=list.filter(x=>!x.me).slice(0,cap-1);const free=[];for(let i=1;i<=cap;i++)if(i!==ms)free.push(i);me.seed=ms;rest.forEach((x,j)=>x.seed=free[j]);top=[me,...rest]}
+  if(k===S.lg){const me=list.find(x=>x.me);const ms=Math.min(cap,mySeedW());let rest=list.filter(x=>!x.me).slice(0,cap-1);const ch=ms===2&&S.lgChamp&&S.lgChamp.y===S.year?list.find(x=>!x.me&&x.n===S.lgChamp.n):null;if(ch)rest=[ch,...rest.filter(x=>x!==ch)].slice(0,cap-1);const free=[];for(let i=1;i<=cap;i++)if(i!==ms)free.push(i);me.seed=ms;rest.forEach((x,j)=>x.seed=free[j]);top=[me,...rest]}
   else{top=list.slice(0,cap);top.forEach((x,j)=>x.seed=j+1)}
   top.forEach(x=>{S.wSeed[x.n]=x.seed;ent.push(x)})}
  S.wq=ent;S.wqY=S.year;return ent}
@@ -921,7 +921,7 @@ function endMatch(tl){
   const knock=m.comp==='월즈'||m.comp==='EWC';
   const over=m.nat?(m.round==='결승'||m.round==='동메달 결정전'):m.ib?(m.isFinal||(!won&&ibOut(S.ib.cur[0]))):m.comp.endsWith(' 플레이오프')?(m.isFinal||(!won&&!BR[S.po.node].l)):knock?(m.isFinal||!won):true;
   const top=Math.max(...T());if(m.isFinal&&!won&&!m.nat&&T()[S.team]>=top-3)S.interview=true;
-  if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈'){S.yr.w=1;S.wFin=S.year}else if(m.comp.endsWith(' 플레이오프'))S.yr.l=1}
+  if(m.isFinal&&!m.nat){S.yr=S.yr||{};if(m.comp==='월즈'){S.yr.w=1;S.wFin=S.year}else if(m.comp.endsWith(' 플레이오프')){S.yr.l=1;if(!won)S.lgChamp={y:S.year,n:m.op}}}
   if(won&&m.crackWin&&!m.nat)body+=talk([...SOLOWIN(),...[...GEN].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(!won&&m.crackFail&&!m.nat)body+=talk([...SOLO(),...[...NEG].sort(()=>Math.random()-.5).slice(0,2)]);
   else if(over)body+=react(m.nat?'아시안게임':m.comp,won&&(m.isFinal||m.nat)?'win':m.isFinal?'final':'out',{n:m.op,s:m.s});
@@ -1117,9 +1117,10 @@ function medalSvg(h){let o='';const cx=7.5,cy=15.5;
 function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':k==='LCK 우승'?'lck':isLeague(k)?'league':isCup(k)?'cup':'league'}
 function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):t==='ewc'?pixSvg(ewcRows(),1,h):t==='first'?pixSvg(FIRSTROWS,0,h,FIRSTPAL):t==='cup'?pixSvg(cupRows(),1,h,CUPPAL):pixSvg(TPX[t],0,h)}
 function cupSvg(col){return trophySvg('LCK 우승',48)}
-function careerTeams(){const m=new Map();(S.hist||[]).forEach(h=>{const t=String(h.team).replace(/ CL$/,'');if(!m.has(t))m.set(t,new Set());m.get(t).add(h.y)});const cur=tn();if(!m.has(cur)&&S.status==='lck')m.set(cur,new Set([S.year]));return[...m].map(([t,y])=>`${esc(t)} : ${y.size}년`)}
+function teamCol(n){const hue=((ALL.findIndex(t=>t[0]===n))*67+15)%360;return TCOL[n]||[`hsl(${hue} 62% 56%)`,`hsl(${hue} 55% 38%)`]}
+function careerTeams(){const m=new Map();(S.hist||[]).forEach(h=>{const t=String(h.team).replace(/ CL$/,'');if(!m.has(t))m.set(t,new Set());m.get(t).add(h.y)});const cur=tn();if(!m.has(cur)&&S.status==='lck')m.set(cur,new Set([S.year]));return[...m].map(([t,y])=>{const e=ALL.find(x=>x[0]===t),c=teamCol(t);return{n:t,a:e?e[1]:t,y:y.size,c:c[0],cd:c[1]}})}
 function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
- return`<div class="tteams">${careerTeams().join(' · ')}</div><div class="twall"><div class="tav">${avatar(S.av,110)}</div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
+ return`<div class="twall"><div class="tchips">${careerTeams().map(t=>`<span class="tchip" style="background:${t.c};border-color:${t.cd}" title="${esc(t.n)}">${esc(t.a)} ${t.y}년</span>`).join('')}</div><div class="tav">${avatar(S.av,110)}</div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
 function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>`<figure>${trophySvg(x.k,48)}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`).join('')}</div>`}
 const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
 function cab(items){return`<div class="cab">${items.map(([l,n])=>`<div class="${n?'':'zero'}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
@@ -1459,20 +1460,20 @@ async function shareImage(){
  box.textContent='이미지를 만드는 중…';
  try{
   const W=720,lines=String(S.done||'').split('\n'),plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
-  const teams=careerTeams().map(plain).join(' · '),L=[...S.trophies].sort((a,b)=>({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(a.k)]-({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(b.k)])||a.y-b.y));
+  const teams=careerTeams(),L=[...S.trophies].sort((a,b)=>({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(a.k)]-({worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6}[trophyKind(b.k)])||a.y-b.y));
   const n=L.length,th=n<=6?96:n<=12?72:n<=20?56:n<=32?44:34,tw=Math.round(th*20/28),areaX=190,areaW=W-areaX-30,per=Math.max(1,Math.floor(areaW/(tw+6))),rows=Math.max(1,Math.ceil(Math.max(n,1)/per)),tAreaH=rows*(th+6);
   const cv=document.createElement('canvas'),ctx=cv.getContext('2d'),FONT="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   ctx.font=`500 22px ${FONT}`;
   const wrap=(t,mw)=>{const o=[];let cur='';for(const ch of t){if(ctx.measureText(cur+ch).width>mw){o.push(cur);cur=ch}else cur+=ch}if(cur)o.push(cur);return o};
   const body=[];lines.forEach((l,i)=>{ctx.font=i===0?`700 24px ${FONT}`:`500 20px ${FONT}`;wrap(i===0?l.replace(/^\[[^\]]*\]\s*/,''):l,W-90).forEach(x=>body.push(i===0?['h',x]:['p',x]))});
-  const tH=Math.max(tAreaH,190),H=Math.round(70+tH+30+body.length*34+70);
+  const CH=38,tH=Math.max(tAreaH,190)+CH,H=Math.round(70+tH+30+body.length*34+70);
   cv.width=W;cv.height=H;
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1428');g.addColorStop(1,'#1b2650');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#f4c152';ctx.lineWidth=4;ctx.strokeRect(10,10,W-20,H-20);
   ctx.fillStyle='#f4c152';ctx.font=`700 26px ${FONT}`;ctx.fillText('솔랭에서 월즈까지',34,56);
-  ctx.fillStyle='#93a0c2';ctx.font=`500 18px ${FONT}`;ctx.textAlign='right';ctx.fillText(teams,W-34,56);ctx.textAlign='left';
-  const av=await svgImg(avatar(S.av,130),130,150);if(av)ctx.drawImage(av,34,78,130,Math.round(130*(av.naturalHeight||32)/(av.naturalWidth||28)));
-  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(areaX-6,78,areaW+12,tH);ctx.fillStyle='#6b4a2a';ctx.fillRect(areaX-6,78+tH-4,areaW+12,4);
+    const av=await svgImg(avatar(S.av,130),130,150);if(av)ctx.drawImage(av,34,78+CH,130,Math.round(130*(av.naturalHeight||32)/(av.naturalWidth||28)));
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(22,78,W-44,tH);ctx.fillStyle='#6b4a2a';ctx.fillRect(areaX-6,78+tH-4,areaW+12,4);
+  {let cx=36;const cy=88;ctx.font=`700 15px ${FONT}`;teams.forEach(t=>{const tx=`${t.a} ${t.y}년`,w=Math.ceil(ctx.measureText(tx).width)+20;if(cx+w>W-34)return;ctx.fillStyle=t.cd;ctx.fillRect(cx,cy,w,26);ctx.fillStyle=t.c;ctx.fillRect(cx+2,cy+2,w-4,22);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=2;ctx.fillText(tx,cx+10,cy+19);ctx.shadowBlur=0;cx+=w+6})}
   const imgs=await Promise.all(L.map(x=>svgImg(trophySvg(x.k,th*2),tw,th)));
   imgs.forEach((im,i)=>{if(!im)return;const r=Math.floor(i/per),c=i%per;ctx.drawImage(im,areaX+c*(tw+6),78+tH-4-(rows-r)*(th+6)+6,tw,th)});
   if(!n){ctx.fillStyle='#93a0c2';ctx.font=`500 18px ${FONT}`;ctx.fillText('빈 진열장',areaX+10,78+tH/2)}
