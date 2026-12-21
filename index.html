@@ -437,7 +437,13 @@ function posCard(){S.posAsk=S.year;S.step='pos';const near=[[1,2],[0,2],[3,1],[2
 
 const BR={R1:{n:'1라운드',w:'U2',l:'L1'},U2:{n:'승자조 2라운드',w:'UF',l:'L2'},UF:{n:'승자조 결승',w:'GF',l:'LF'},L1:{n:'패자조 1라운드',w:'L2'},L2:{n:'패자조 2라운드',w:'LF'},LF:{n:'패자조 결승',w:'GF'},GF:{n:'결승전',w:'champ'}};
 const GO={
- half(){if(S.status==='cl')return GO.cl();S.h===1?GO.cup():GO.ewc()},
+ /* 주전 경쟁: 전반기·후반기 각각 한 번씩 시도. 격차가 클수록 확률이 오른다 */
+ starterTry(){if(S.status!=='lck'||S.starter)return null;const d=ovr()-(T()[S.team]-6-tierAdj());if(d<-5)return null;const p=Math.max(0,Math.min(.9,.55+d*.07+(S.role==='rot'?.08:0)));
+  if(chance(p)){S.starter=true;return{t:'주전 경쟁에서 이겼다. 선발 명단에 이름이 올랐다.',k:'ev'}}
+  return{t:S.role==='rot'?'주전 경쟁에서 한 끗 차이로 밀렸다. 로테이션으로 계속 기회를 받는다.':'주전 경쟁에서 밀렸다. 다음 기회를 노린다.',k:'lose'}},
+ half(){if(S.status==='cl')return GO.cl();if(S.h===1)return GO.cup();
+  const r=GO.starterTry();if(!r)return GO.ewc();
+  S.step='flow';S.next='ewc';show({eyebrow:`${S.year} 후반기 · 주전 경쟁`,title:S.starter?'주전 복귀':'후반기 주전 경쟁',timeline:[flavor(),r],body:`<p>${S.starter?'감독이 후반기 선발 명단에 이름을 올렸다.':'이번에는 기회가 오지 않았다.'}</p>`})},
  cl(){
   const wins=Math.max(1,Math.min(8,Math.round(9*wp(ovr(),64)+R(-1,1))));const tl=[flavor(),{t:`CL 일정 ${R(2,6)}주차, 주전으로 꾸준히 출전 중`},flavor(),{t:`CL ${S.h===1?'전반기':'후반기'} ${wins}승 ${9-wins}패`,k:wins>=5?'win':'lose'}];
   bumpAll(S.age<=18?1:R(0,1));if(S.h===2){S.money+=S.salary;tenureUp();}record(wins,9-wins);if(S.h===2)S.seasons.push(Object.assign({y:S.year,team:tn()+' CL',pay:S.salary,two:S.curTwo},S.cur));seasonFans(9);
@@ -448,7 +454,7 @@ const GO={
   show({eyebrow:`${S.year} LCK CL`,title:up?'1군 콜업':'2군에서의 반년',timeline:tl,body:`<p>${up?(S.starter?'감독이 말했다. "다음부터 주전은 너야."':'1군 식스맨으로 합류한다.'):(S.age<17?'1군은 17세부터 뛸 수 있다.':'아직 콜업 소식은 없다.')}</p>${community(9)}`});
  },
  cup(){
-  const tl=[];if(!S.starter&&ovr()>=T()[S.team]-6-tierAdj()){S.starter=true;tl.push({t:'주전 경쟁에서 이겼다. 선발 명단에 이름이 올랐다.',k:'ev'})}
+  const tl=[];{const r=GO.starterTry();if(r)tl.push(r)}
   tl.push(flavor());let alive=true;
   for(const r of ['그룹 배틀','플레이오프','결승 진출전']){const o=domOpp();const[a,b]=series(wp(myPower(),o.s),r==='그룹 배틀'?2:3);tl.push(line(S.lg+'컵 '+r,o.n,a,b));if(a<b){alive=false;break}tl.push(flavor())}
   S.step='flow';S.next=alive?'cupFinal':'r12';
