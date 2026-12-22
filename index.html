@@ -120,6 +120,8 @@ const NAT=[['대한민국','KOR',86],['중국','CHN',84],['대만','TPE',77],['�
 const ASIAD={2030:'도하',2034:'리야드',2038:'개최지 미정'};
 const ALL=[...LCK,...LPL,...LEC,...LCS,...LCP,...CBLOL,...NAT];
 const POS=['탑','정글','미드','원딜','서포터'];
+/* 해외 리그에는 컵이 없고 스플릿 1·2·3으로 진행된다 (LCK만 컵과 1~4라운드) */
+const ovs=()=>S.lg!=='LCK',cupName=()=>S.lg==='LCK'?'LCK컵':`${S.lg} 스플릿 1`,R12=()=>ovs()?'스플릿 2':'정규 시즌 1·2라운드',R34=()=>ovs()?'스플릿 3':'정규 시즌 3·4라운드',SEASON=()=>ovs()?'스플릿 3':'정규 시즌';
 /* 포지션 아이콘 (탑·정글·미드·원딜·서포터). 글자 대신 아이콘으로 표시 */
 function posIco(i,h){h=h||18;const S='#d5deec',D='#6d7b96',fr=`<path d="M3 3h18v18H3z" fill="none" stroke="${D}" stroke-width="2"/>`,sq=`<rect x="9" y="9" width="6" height="6" fill="${S}"/>`;
  const b=[
@@ -139,7 +141,7 @@ const LG={LCK,LPL,LEC,LCS,LCP,CBLOL};
 const PAYX={LCK:1,LPL:1.5,LEC:1,LCS:1.25,LCP:.7,CBLOL:.6};
 const L=()=>LG[S.lg], T=()=>S.str[S.lg];
 const RIVAL={'T1':['Gen.G','KT 롤스터','Dplus KIA'],'Gen.G':['T1','한화생명 e스포츠'],'KT 롤스터':['T1'],'한화생명 e스포츠':['Gen.G'],'Dplus KIA':['T1'],'Bilibili Gaming':['Top Esports'],'Top Esports':['Bilibili Gaming','JD Gaming'],'JD Gaming':['Top Esports'],'G2 Esports':['Fnatic','Karmine Corp'],'Fnatic':['G2 Esports'],'Karmine Corp':['G2 Esports'],'Cloud9':['Team Liquid'],'Team Liquid':['Cloud9']};
-const isLeague=k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k), isCup=k=>/컵 우승$/.test(k);
+const isLeague=k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 우승$/.test(k), isCup=k=>/(컵|스플릿 1) 우승$/.test(k);
 const cliff=()=>S.sty==='운영형'?33:S.sty==='한타형'?29:30;
 function lowIdx(n){return S.st.map((v,i)=>[v,i]).slice(0,5).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,n).map(x=>x[1])}
 function mind(d){if(d<0)d-=1;S.st[5]=clamp(S.st[5]+d);if(d<0)S.drop-=d}
@@ -456,58 +458,59 @@ const GO={
  cup(){
   const tl=[];{const r=GO.starterTry();if(r)tl.push(r)}
   tl.push(flavor());let alive=true;
-  for(const r of ['그룹 배틀','플레이오프','결승 진출전']){const o=domOpp();const[a,b]=series(wp(myPower(),o.s),r==='그룹 배틀'?2:3);tl.push(line(S.lg+'컵 '+r,o.n,a,b));if(a<b){alive=false;break}tl.push(flavor())}
+  for(const r of [ovs()?'정규 라운드':'그룹 배틀','플레이오프','결승 진출전']){const o=domOpp();const[a,b]=series(wp(myPower(),o.s),r==='플레이오프'||r==='결승 진출전'?3:2);tl.push(line(cupName()+' '+r,o.n,a,b));if(a<b){alive=false;break}tl.push(flavor())}
   S.step='flow';S.next=alive?'cupFinal':'r12';
-  show({eyebrow:`${S.year} 전반기 · ${S.lg}컵`,title:alive?'결승 진출':'컵 대회 마감',timeline:tl,body:alive?'':react(S.lg+'컵','out')});
+  show({eyebrow:`${S.year} 전반기 · ${cupName()}`,title:alive?'결승 진출':ovs()?'스플릿 1 마감':'컵 대회 마감',timeline:tl,body:alive?'':react(cupName(),'out')});
  },
- cupFinal(){match(S.lg+'컵','결승',domOpp(),1,'first','r12')},
+ cupFinal(){match(cupName(),'결승',domOpp(),1,'first',S.lg==='LCK'||S.lg==='LPL'?'first':'r12')},
  first(){
-  /* 퍼스트 스탠드: 5개 지역 대표가 풀리그(3판 2선승), 상위 4팀이 5판 3선승 단판 토너먼트 */
-  const teams=[{n:tn(),s:myPower(),me:1,lg:S.lg}];
-  Object.keys(LG).filter(k=>k!=='CBLOL'&&k!==S.lg&&!(S.lg==='CBLOL'&&k==='LCS')).forEach(k=>teams.push(regionRep(k)));
-  const rows=teams.map(t=>({n:t.n,me:!!t.me,w:0,l:0,d:0,t}));
-  const tl=[{t:'퍼스트 스탠드 개막. 5개 지역 대표가 모두 한 번씩 맞붙는다.',k:'ev'},{t:'상위 4팀이 5판 3선승 토너먼트에 오른다.'},flavor()];
-  const upd=(x,y,a,b)=>{const W=a>b?rows[x]:rows[y],L=a>b?rows[y]:rows[x];W.w++;L.l++;W.d+=Math.abs(a-b);L.d-=Math.abs(a-b)};
-  for(let j=1;j<5;j++){const[a,b]=series(wp(teams[0].s,teams[j].s),2);tl.push(line('풀리그',teams[j].n,a,b));upd(0,j,a,b);if(j===2)tl.push(flavor())}
-  for(let x=1;x<5;x++)for(let y=x+1;y<5;y++){const[a,b]=series(wp(teams[x].s,teams[y].s),2);upd(x,y,a,b)}
-  rows.sort((a,b)=>b.w-a.w||b.d-a.d||b.me-a.me);const rank=rows.findIndex(x=>x.me)+1;
-  S.fs={seeds:rows.slice(0,4).map(x=>x.t)};S.step='flow';S.next=rank<5?'fsKO':'r12';
-  if(rank===5){const c=rows[0].t;S.fsWin=['LCK','LPL','LEC','LCP'].includes(c.lg)?c.lg:'LCP';S.fsY=S.year}
-  show({eyebrow:`${S.year} 전반기 · 퍼스트 스탠드`,title:rank<5?`풀리그 ${rank}위`:'풀리그 최하위',timeline:tl,body:tableHtml(rows)+(rank<5?`<p>${rank}번 시드로 5판 3선승 토너먼트에 오른다.</p>`:react('퍼스트 스탠드','out'))});
+  /* 2026 퍼스트 스탠드: 8팀(LCK 2·LPL 2·LEC·LCP·LCS·CBLOL 각 1). 4팀씩 GSL 더블 엘리미 2개 조, 조 상위 2팀이 4강 단판 토너먼트. 전 경기 5판 3선승 */
+  const me={n:tn(),s:myPower(),me:1,lg:S.lg},all=[];
+  for(const k of ['LCK','LPL','LEC','LCP','LCS','CBLOL']){const n=(k==='LCK'||k==='LPL')?2:1;
+   if(k===S.lg){all.push(me);if(n===2)all.push(...topTeams(k,1))}else all.push(...topTeams(k,n))}
+  let A,B,tries=0;
+  do{const sh=[...all].sort(()=>Math.random()-.5);A=sh.slice(0,4);B=sh.slice(4);tries++}
+  while(tries<200&&['LCK','LPL'].some(k=>A.filter(t=>t.lg===k).length!==1));
+  const mineA=A.includes(me),G=(mineA?A:B).sort((x,y)=>y.s-x.s),O=(mineA?B:A).sort((x,y)=>y.s-x.s);
+  const w=(a,b)=>{const[x,y]=series(wp(a.s,b.s),3);return x>y?[a,b]:[b,a]};
+  const[w1,l1]=w(O[0],O[3]),[w2,l2]=w(O[1],O[2]),[gw,gl]=w(w1,w2),[wl]=w(l1,l2),[wd]=w(gl,wl);
+  S.fsOther={t:O,adv:[gw,wd]};S.fsMine={t:G};
+  ibStart('fsGrp','퍼스트 스탠드',G,[['G1','조별 1라운드',0,3],['G2','조별 1라운드',1,2],['GW','조별 승자전','W:G1','W:G2'],['GL','조별 패자전','L:G1','L:G2'],['GD','조별 최종전','L:GW','W:GL']],null,'')
  },
  fsKO(){ibStart('fsKO','퍼스트 스탠드',S.fs.seeds,[['S1','4강',0,3],['S2','4강',1,2],['F','결승','W:S1','W:S2']],'F','r12')},
  firstFinal(){GO.first()},
- r12(){regular(1,9,'1·2라운드');const rank=S.rank;S.rank12=rank;if(rank<=4)S.ewcYear=S.year;S.next=rank<=6?'road':'halfEnd';S.step='flow';
-  show({eyebrow:`${S.year} 전반기 · 정규 시즌 1·2라운드`,title:`${rank}위`,timeline:S.tl,body:tableHtml(S.tb)+`<p>${rank<=6?'MSI 대표 선발전에 진출한다.':'상위 6팀에 들지 못했다.'}</p>`});
+ r12(){regular(1,9,ovs()?'스플릿 2':'1·2라운드');const rank=S.rank;S.rank12=rank;if(rank<=4)S.ewcYear=S.year;S.next=rank<=6?'road':'halfEnd';S.step='flow';
+  show({eyebrow:`${S.year} 전반기 · ${R12()}`,title:`${rank}위`,timeline:S.tl,body:tableHtml(S.tb)+`<p>${rank<=6?(ovs()?'스플릿 2 플레이오프(MSI 선발전)에 진출한다.':'MSI 대표 선발전에 진출한다.'):'상위 6팀에 들지 못했다.'}</p>`});
  },
  road(){const tl=[flavor()];let w=0,l=0;const my=myPower()+(S.rank12<=2?1:0);
   while(w<2&&l<2){const o=domOpp();const[a,b]=series(wp(my,o.s),3);tl.push(line('선발전',o.n,a,b));a>b?w++:l++}
-  S.step='flow';S.next=w>=2?'msi':'halfEnd';show({eyebrow:`${S.year} 전반기 · Road to MSI`,title:w>=2?'MSI 진출 확정':'선발전 탈락',timeline:tl,body:talk(w>=2?['MSI 간다!!',`${tn()} 국제전 유니폼 샀다`,`세계에 ${S.lg} 매운맛 보여주자`]:['MSI는 TV로 보자...','선발전만 오면 왜 작아지냐','후반기에 갚아주자'])});
+  S.step='flow';S.next=w>=2?'msi':'halfEnd';show({eyebrow:`${S.year} 전반기 · ${ovs()?'스플릿 2 플레이오프':'Road to MSI'}`,title:w>=2?'MSI 진출 확정':'선발전 탈락',timeline:tl,body:talk(w>=2?['MSI 간다!!',`${tn()} 국제전 유니폼 샀다`,`세계에 ${S.lg} 매운맛 보여주자`]:['MSI는 TV로 보자...','선발전만 오면 왜 작아지냐','후반기에 갚아주자'])});
  },
  msi(){
-  /* MSI: 10팀. 플레이-인(4팀 더블 엘리미) → 브래킷 스테이지(8팀 더블 엘리미), 전 경기 5판 3선승 */
-  const lgs=['LCK','LPL','LEC','LCP'],fs=(S.fsY===S.year&&S.fsWin)||fsGuess();S.fsWin=fs;S.fsY=S.year;
+  /* MSI: 11팀. 플레이-인(4팀 더블 엘리미, 1팀 통과) → 브래킷 스테이지(8팀 더블 엘리미), 전 경기 5판 3선승 */
+  const lgs=['LCK','LPL','LEC','LCP','LCS'],fs=(S.fsY===S.year&&S.fsWin)||fsGuess();S.fsWin=fs;S.fsY=S.year;
   const me={n:tn(),s:myPower(),me:1,lg:S.lg},seeds={};
-  [...lgs,'LCS'].forEach(k=>{const n=(k==='LCS'&&fs!=='LCS')?1:2;const rest=topTeams(k,3);
+  [...lgs,'CBLOL'].forEach(k=>{const n=k==='CBLOL'?1:2;const rest=topTeams(k,3);
    seeds[k]=k===S.lg?(S.rank12<=2||n===1?[me,...rest.slice(0,n-1)]:[...rest.slice(0,1),me]):rest.slice(0,n)});
   S.msiSeed={};for(const k in seeds)seeds[k].forEach((t,i)=>{S.msiSeed[t.n]=i+1});
-  const direct=[...lgs,'LCS'].map(k=>seeds[k][0]);direct.push(seeds[fs][1]);
-  const pi=lgs.filter(k=>k!==fs).map(k=>seeds[k][1]);pi.push(S.lg==='CBLOL'?me:topTeams('CBLOL',1)[0]);
+  /* 2026 MSI: 11팀. LPL 2팀과 각 지역 1시드(CBLOL 포함)가 브래킷 직행, LCK·LEC·LCP·LCS 2시드 4팀이 플레이-인 */
+  const direct=[];[...lgs,'CBLOL'].forEach(k=>{direct.push(seeds[k][0]);if(k==='LPL')direct.push(seeds[k][1])});
+  const pi=['LCK','LEC','LCP','LCS'].map(k=>seeds[k][1]);
   direct.sort((a,b)=>b.s-a.s);
   S.msi={direct:direct.map(x=>x),pi,fs};
-  const mePI=pi.some(t=>t.me),tl=[{t:'MSI 개막. 10개 팀, 모든 시리즈는 5판 3선승이다.',k:'ev'},flavor()];
+  const mePI=pi.some(t=>t.me),tl=[{t:'MSI 개막. 11개 팀, 모든 시리즈는 5판 3선승이다.',k:'ev'},flavor()];
   const names=a=>a.map(t=>`${badge(t.n,'s')}${t.n}`).join(' · ');
   if(!mePI){ibSim('msiPI','MSI',pi,PI_NODES);tl.push({t:'우리는 브래킷 스테이지에 직행했다.',k:'ev'})}
   S.step='flow';S.next=mePI?'msiPI':'msiBR';
   show({eyebrow:`${S.year} 전반기 · MSI`,title:mePI?'플레이-인부터 시작':'브래킷 스테이지 직행',timeline:tl,
-   body:`<p>${mePI?'2시드 자격으로 플레이-인에서 출발한다. 4팀 중 2팀만 브래킷 스테이지에 오른다.':(S.rank12<=2||S.fsWin===S.lg)?`${S.rank12<=2?'지역 1시드':'퍼스트 스탠드 우승 지역 2시드'} 자격으로 브래킷 스테이지에 직행한다.`:'브래킷 스테이지에 직행한다.'}</p><p class="dim">브래킷 스테이지(8팀 더블 엘리미): ${names(direct)}${mePI?'':' · 플레이-인 통과 '+names(S.msi.q)}</p><p class="dim">플레이-인(4팀 더블 엘리미): ${names(pi)}</p>`});
+   body:`<p>${mePI?'2시드 자격으로 플레이-인에서 출발한다. 4팀이 더블 엘리미네이션으로 겨뤄 1팀만 브래킷 스테이지에 오른다.':`${S.rank12<=2||S.lg==='CBLOL'?'지역 1시드':'지역 2시드'} 자격으로 브래킷 스테이지에 직행한다.`}</p><p class="dim">브래킷 스테이지(8팀 더블 엘리미): ${names(direct)}${mePI?'':' · 플레이-인 통과 '+names(S.msi.q)}</p><p class="dim">플레이-인(4팀 더블 엘리미): ${names(pi)}</p>`});
  },
  msiPI(){
   const ib={kind:'msiPI',comp:'MSI',teams:S.msi.pi,nodes:PI_NODES,finalId:null,after:'',res:{},i:0,me:S.msi.pi.findIndex(t=>t.me),dead:false};S.ib=ib;
-  const tl=[{t:'MSI 플레이-인이 시작된다. 경기는 자동 시뮬레이션으로 진행된다.',k:'ev'}];
+  const tl=[{t:'MSI 플레이-인이 시작된다. 4팀 중 우승 1팀만 브래킷 스테이지에 오른다.',k:'ev'}];
   for(const nd of ib.nodes){const a=ibSrc(nd[2]),b=ibSrc(nd[3]),ta=ib.teams[a],tb=ib.teams[b];const[x,y]=series(wp(ta.s,tb.s),3);ib.res[nd[0]]=x>y?{w:a,l:b}:{w:b,l:a};
    if(a===ib.me||b===ib.me){const mine=a===ib.me?x:y,opp=a===ib.me?y:x,o=a===ib.me?tb:ta;tl.push({t:`${nd[1]} · ${o.n} 상대 ${mine}:${opp} ${mine>opp?'승리':'패배'}`,k:'ev'})}}
-  const q=[ib.teams[ib.res.PW.w],ib.teams[ib.res.PX.w]];S.msi.q=q;const alive=q.some(t=>t.me);
+  const q=[ib.teams[ib.res.PF.w]];S.msi.q=q;const alive=q.some(t=>t.me);
   tl.push({t:alive?'플레이-인을 통과했다. 브래킷 스테이지에 진출한다.':'플레이-인에서 탈락했다.',k:'ev'});
   S.step='flow';S.next=alive?'msiBR':'halfEnd';
   show({eyebrow:`${S.year} 전반기 · MSI 플레이-인`,title:alive?'브래킷 스테이지 진출':'플레이-인 탈락',timeline:tl,body:`<p class="dim">플레이-인 통과: ${q.map(t=>t.n).join(', ')}</p>`})},
@@ -528,7 +531,7 @@ const GO={
   S.hist.push({y:S.year,h:1,age:S.age,team:tn(),o:ovr(),res:S.half.won.join(', ')||`${S.rank12}위`});
   const news=[['LPL',LPL],['LEC',LEC],['LCS',LCS],['LCP',LCP],['CBLOL',CBLOL]].map(([n,l])=>{const t=pick(l.slice(0,3))[0];return`${n} ${badge(t,'s')}${t}`}).join(' · ');
   S.step='flow';S.next='plan2';show({eyebrow:`${S.year} 전반기 결산`,title:S.half.won.length?'트로피가 있는 봄':'전반기 종료',
-   body:`${exp}${broke}<div>${tags(S.half1)||'<p>아직 손에 잡힌 것은 없다.</p>'}</div><p class="dim">팬 ${fmt(S.fans)} (${fanUp>=0?'+':''}${fanUp.toLocaleString()})</p>${S.ewcYear===S.year?'<p>1·2라운드 4위 안에 들어 <b>EWC</b>에 출전한다.</p>':''}${community(S.rank12)}<p class="dim">해외 리그 1위: ${news}</p>`});
+   body:`${exp}${broke}<div>${tags(S.half1)||'<p>아직 손에 잡힌 것은 없다.</p>'}</div><p class="dim">팬 ${fmt(S.fans)} (${fanUp>=0?'+':''}${fanUp.toLocaleString()})</p>${S.ewcYear===S.year?`<p>${ovs()?'스플릿 2':'1·2라운드'} 4위 안에 들어 <b>EWC</b>에 출전한다.</p>`:''}${community(S.rank12)}<p class="dim">해외 리그 1위: ${news}</p>`});
  },
  ewc(){
   S.seen=[];if(S.ewcYear!==S.year)return GO.r34();
@@ -537,8 +540,8 @@ const GO={
  ewcQF(){match('EWC','8강',intlOpp(),0,'ewcSF','r34')},
  ewcSF(){match('EWC','4강',intlOpp(),0,'ewcF','r34')},
  ewcF(){match('EWC','결승',intlOpp(0,0,1),1,'r34','r34')},
- r34(){regular(2,7,'3·4라운드');S.rank34=S.rank;S.step='flow';S.next='allpro';
-  show({eyebrow:`${S.year} 후반기 · 정규 시즌 3·4라운드`,title:`정규 시즌 최종 ${S.rank}위`,timeline:S.tl,body:tableHtml(S.tb),opts:[{id:'next',label:'정규 시즌 시상식',main:1}]});
+ r34(){regular(2,7,ovs()?'스플릿 3':'3·4라운드');S.rank34=S.rank;S.step='flow';S.next='allpro';
+  show({eyebrow:`${S.year} 후반기 · ${R34()}`,title:`${SEASON()} 최종 ${S.rank}위`,timeline:S.tl,body:tableHtml(S.tb),opts:[{id:'next',label:ovs()?'스플릿 3 시상식':'정규 시즌 시상식',main:1}]});
  },
  allpro(){
   /* 같은 포지션 10명을 평점으로 줄 세운다 */
@@ -672,7 +675,7 @@ const GO={
 };
 
 /* ── 국제전 대진 엔진: 내 경기는 직접, 나머지는 자동 진행 ── */
-const PI_NODES=[['P1','플레이-인 1라운드',0,1],['P2','플레이-인 1라운드',2,3],['PW','플레이-인 승자전','W:P1','W:P2'],['PL','플레이-인 패자전','L:P1','L:P2'],['PX','플레이-인 최종전','L:PW','W:PL']];
+const PI_NODES=[['P1','플레이-인 1라운드',0,1],['P2','플레이-인 1라운드',2,3],['PW','플레이-인 승자전','W:P1','W:P2'],['PL','플레이-인 패자전','L:P1','L:P2'],['PX','플레이-인 패자조 결승','L:PW','W:PL'],['PF','플레이-인 결승','W:PW','W:PX']];
 function topTeams(lg,n){return S.str[lg].map((v,i)=>({n:LG[lg][i][0],s:v+R(-2,3),lg})).filter(t=>!(lg===S.lg&&t.n===tn())).sort((a,b)=>b.s-a.s).slice(0,n)}
 function regionRep(k){const t=topTeams(k,2);return chance(.65)?t[0]:t[1]}
 function fsGuess(){const w=[['LCK',.3],['LPL',.3],['LEC',.2],['LCP',.1],['LCS',.1]];let r=Math.random();for(const[k,p]of w){if((r-=p)<0)return k==='LCS'?'LCP':k}return'LCK'}
@@ -686,7 +689,7 @@ function ibRun(){
   const nd=ib.nodes[ib.i],a=ibSrc(nd[2]),b=ibSrc(nd[3]),ta=ib.teams[a],tb=ib.teams[b];
   if(!ib.dead&&(a===ib.me||b===ib.me)){ib.cur=nd;ib.opp=a===ib.me?b:a;const o=ib.teams[ib.opp];
    if(ib.finalId===nd[0]||ib.comp==='월즈'){
-    if(ib.log&&ib.log.length){const tl=ib.log;ib.log=[];S.step='flow';S.next='ibGo';return show({eyebrow:`${S.year} 전반기 · ${ib.comp}`,title:'결승 진출',timeline:[...tl,{t:`결승 상대는 ${o.n}.`,k:'ev'}]})}
+    if(ib.log&&ib.log.length){const tl=ib.log;ib.log=[];S.step='flow';S.next='ibGo';return show({eyebrow:`${S.year} ${ib.comp==='EWC'?'후반기':'전반기'} · ${ib.comp}`,title:'결승 진출',timeline:[...tl,{t:`결승 상대는 ${o.n}.`,k:'ev'}]})}
     return match(ib.comp,nd[1],{n:o.n,s:o.s},ib.finalId===nd[0]?1:0,'ibWin','ibLose',1)}
    /* 결승 전의 경기는 선택지 없이 바로 시뮬레이션한다 */
    const[x,y]=series(wp(myPower(),o.s),3);(ib.log=ib.log||[]).push(line(nd[1],o.n,x,y));
@@ -697,13 +700,23 @@ function ibRun(){
 }
 function ibDone(){
  const ib=S.ib,r=ib.res;
- const wrap=(c,title)=>{S.step='flow';S.next=ib.after;const lg=ib.log||[];ib.log=[];show({eyebrow:`${S.year} 전반기 · ${ib.comp}`,title,timeline:lg.length?lg:undefined,body:`<p>우승: ${badge(c.n,'s')}<b>${c.n}</b></p>`})};
+ const wrap=(c,title)=>{S.step='flow';S.next=ib.after;const lg=ib.log||[];ib.log=[];show({eyebrow:`${S.year} ${ib.comp==='EWC'?'후반기':'전반기'} · ${ib.comp}`,title,timeline:lg.length?lg:undefined,body:`<p>우승: ${badge(c.n,'s')}<b>${c.n}</b></p>`})};
+ if(ib.kind==='fsGrp'){
+  const g=[ib.teams[r.GW.w],ib.teams[r.GD.w]],o=S.fsOther.adv,lg=ib.log||[];ib.log=[];
+  const names=a=>a.map(t=>`${badge(t.n,'s')}${t.n}`).join(' · ');
+  const info=`<p class="dim">내 조: ${names(S.fsMine.t)}</p><p class="dim">다른 조: ${names(S.fsOther.t)}</p><p class="dim">4강: ${names([...g,...o])}</p>`;
+  const seeds=[g[0],o[0],g[1],o[1]];
+  if(ib.dead){const f=(a,b)=>{const[x,y]=series(wp(a.s,b.s),3);return x>y?a:b},c=f(f(seeds[0],seeds[3]),f(seeds[1],seeds[2]));S.fsWin=['LCK','LPL','LEC','LCP'].includes(c.lg)?c.lg:'LCP';S.fsY=S.year;
+   S.step='flow';S.next='r12';return show({eyebrow:`${S.year} 전반기 · 퍼스트 스탠드`,title:'조별 탈락',timeline:lg.length?lg:undefined,body:react('퍼스트 스탠드','out')+info})}
+  S.fs={seeds};S.step='flow';S.next='fsKO';
+  return show({eyebrow:`${S.year} 전반기 · 퍼스트 스탠드`,title:'4강 진출',timeline:lg.length?lg:undefined,body:`<p>조별 ${ib.teams[r.GW.w].me?'1':'2'}위로 4강 토너먼트에 오른다.</p>`+info})
+ }
  if(ib.kind==='fsKO'){
   const c=ib.teams[r.F.w];S.fsWin=['LCK','LPL','LEC','LCP'].includes(c.lg)?c.lg:'LCP';S.fsY=S.year;
   return ib.dead?wrap(c,'대회 종료'):GO[ib.after]();
  }
  if(ib.kind==='msiPI'){
-  const q=[ib.teams[r.PW.w],ib.teams[r.PX.w]];S.msi.q=q;
+  const q=[ib.teams[r.PF.w]];S.msi.q=q;
   if(ib.me<0)return;
   if(ib.dead)return GO.halfEnd();
   S.step='flow';S.next='msiBR';
@@ -714,7 +727,7 @@ function ibDone(){
 
 /* 정규 시즌: 구간별로 승패를 쌓으며 바에 표시 */
 function regular(h,weeks,label){
- const avg=T().reduce((a,b)=>a+b,0)/T().length;const rec=L().map((t,i)=>{const old=h===2&&S.tb&&S.tb.find(x=>x.n===t[0]);return{n:t[0],me:i===S.team,w:old?old.w:0,l:old?old.l:0,d:old?(old.d||0):0}});
+ const avg=T().reduce((a,b)=>a+b,0)/T().length;const rec=L().map((t,i)=>{const old=h===2&&!ovs()&&S.tb&&S.tb.find(x=>x.n===t[0]);return{n:t[0],me:i===S.team,w:old?old.w:0,l:old?old.l:0,d:old?(old.d||0):0}});
  const tl=[];
  for(let k=1;k<=weeks;k++){
   let mw=0;
@@ -729,7 +742,7 @@ function tableHtml(tb){return`<div class="scroll"><table><tr><th>순위</th><th>
 function intlRun(name,need,out,final){
  S.seen=[];const tl=[{t:`${name} 개막. 세계의 강팀이 모였다.`,k:'ev'},flavor()];let ok=true;
  for(const r of name==='EWC'?['8강','4강']:['첫 경기','4강']){const o=intlOpp(0,0,r==='4강');S.seen.push(o.n);const[a,b]=series(wp(myPower(),o.s),need);tl.push(line(r,o.n,a,b));if(a<b){ok=false;break}tl.push(flavor())}
- S.step='flow';S.next=ok?final:out;show({eyebrow:`${S.year} 전반기 · ${name}`,title:ok?'결승 진출':'국제 무대 탈락',timeline:tl,body:ok?`<p class="dim">결승 상대가 정해졌다.</p>`:react(name,'out')});
+ S.step='flow';S.next=ok?final:out;show({eyebrow:`${S.year} ${name==='EWC'?'후반기':'전반기'} · ${name}`,title:ok?'결승 진출':'국제 무대 탈락',timeline:tl,body:ok?`<p class="dim">결승 상대가 정해졌다.</p>`:react(name,'out')});
 }
 
 /* ───── 한 경기(시리즈) ───── */
@@ -1130,7 +1143,7 @@ function medalSvg(h){let o='';const cx=7.5,cy=15.5;
  const rib=['....EEE..LLL....','.....EEELLL.....','......EELL......'];rib.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')o+=`<rect x="${x}" y="${y+4}" width="1.02" height="1.02" fill="${TPAL[ch]}"/>`}));
  for(let y=7;y<24;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-cx,y-cy);if(d<=7.4){const c=d>6.2?TPAL.g:d>4.3?TPAL.G:d>3.3?TPAL.g:TPAL.Y;o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`}}
  return`<svg viewBox="0 0 16 24" height="${h}" width="${Math.round(h*16/24)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
-function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':k==='LCK 우승'?'lck':isLeague(k)?'league':isCup(k)?'cup':'league'}
+function trophyKind(k){return k==='월즈 우승'?'worlds':k==='MSI 우승'?'msi':k==='EWC 우승'?'ewc':k==='퍼스트 스탠드 우승'?'first':k==='아시안게임 금메달'?'gold':k==='LCK 우승'?'lck':isLeague(k)?'league':k==='LCK컵 우승'?'cup':'league'}
 function trophySvg(k,h){const t=trophyKind(k);return t==='gold'?medalSvg(h):t==='ewc'?pixSvg(ewcRows(),1,h):t==='first'?pixSvg(FIRSTROWS,0,h,FIRSTPAL):t==='cup'?pixSvg(cupRows(),1,h,CUPPAL):pixSvg(TPX[t],0,h)}
 function cupSvg(col){return trophySvg('LCK 우승',48)}
 function teamCol(n){const hue=((ALL.findIndex(t=>t[0]===n))*67+15)%360;return TCOL[n]||[`hsl(${hue} 62% 56%)`,`hsl(${hue} 55% 38%)`]}
@@ -1138,7 +1151,7 @@ function careerTeams(){const m=new Map();(S.hist||[]).forEach(h=>{const t=String
 function trophyWall(){const RK={worlds:0,msi:1,ewc:2,first:3,lck:4,league:4,cup:5,gold:6},L=[...S.trophies].sort((a,b)=>RK[trophyKind(a.k)]-RK[trophyKind(b.k)]||a.y-b.y),n=L.length,h=n<=6?64:n<=12?48:n<=20?38:n<=32?30:24;
  return`<div class="twall"><div class="tchips">${careerTeams().map(t=>`<span class="tchip" style="background:${t.c};border-color:${t.cd}" title="${esc(t.n)}">${esc(t.a)} ${t.y}년</span>`).join('')}</div><div class="tav">${avatar(S.av,110)}<span class="pbadge">${posTag(S.pos,26)}</span></div><div class="tcase">${n?L.map(x=>`<span class="tr" title="${x.y} ${x.k}">${trophySvg(x.k,h)}</span>`).join(''):'<span class="dim">빈 진열장</span>'}</div></div>`}
 function shelf(){if(!S.trophies.length)return'<p class="dim">진열장이 비어 있다.</p>';return`<div class="shelf">${S.trophies.map(x=>`<figure>${trophySvg(x.k,48)}<figcaption>${x.y}<br>${x.k.replace(' 우승','').replace(' 금메달',' 금')}</figcaption></figure>`).join('')}</div>`}
-const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵',k=>/컵 파이널 MVP$/.test(k)]];
+const FMVP=[['월즈',k=>k==='월즈 파이널 MVP'],['MSI',k=>k==='MSI 파이널 MVP'],['EWC',k=>k==='EWC 파이널 MVP'],['퍼스트 스탠드',k=>k==='퍼스트 스탠드 파이널 MVP'],['리그',k=>/^(LCK|LPL|LEC|LCS|LCP|CBLOL) 파이널 MVP$/.test(k)],['컵·스플릿 1',k=>/(컵|스플릿 1) 파이널 MVP$/.test(k)]];
 function cab(items){return`<div class="cab">${items.map(([l,n])=>`<div class="${n?'':'zero'}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
 /* 연차, 이력, 팬 수에 맞춘 헌정 다큐 제목. 팬이 많을수록 희귀한 표현 */
 const DOCU={dynasty:['{y}년의 왕조','{y}년, 왕좌에 앉은 이름','협곡을 지배한 {y}년','시대의 이름, {y}년의 왕조'],special:['{y}년의 특별함','{y}년, 특별했던 이름','모두가 기억하는 {y}년의 특별함','단 하나뿐이었던 {y}년'],loyal:['{y}년의 헌신','{y}년, 한 팀의 얼굴','깃발을 지킨 {y}년','구단의 심장, {y}년의 헌신'],back:['{y}년의 귀환','군 복무를 건너온 {y}년','돌아온 에이스, {y}년의 귀환','기다림이 만든 {y}년의 전설'],challenge:['{y}년의 도전','{y}년, 도전을 멈추지 않은 이름','국경을 넘은 {y}년의 도전','세계가 지켜본 {y}년의 도전'],wander:['{y}년의 방랑','{y}년, 여러 유니폼을 입은 이름','어디서든 빛난 {y}년','유랑 에이스, {y}년의 기록'],steady:['{y}년의 꾸준함','{y}년, 한결같은 이름','리그를 버틴 {y}년의 꾸준함','협곡의 등대, {y}년의 꾸준함'],flash:['짧았던 {y}년의 열정','{y}년, 반짝였던 유망주','{y}년 만에 남긴 인상','너무 짧아 더 선명한 {y}년']};
